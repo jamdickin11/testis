@@ -638,8 +638,14 @@
       .feed-volume, .feed-txns { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/append.css?v=6b2bda87decf">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="text/markdown" href="/index.md" title="Plain text version">
 </head>
 <body>
+
+  <a class="skip" href="#main">Skip to content</a>
 
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
@@ -650,18 +656,26 @@
         <span class="logo-icon" aria-hidden="true">⚡</span>
         <span>Arb<span style="color: var(--neon-cyan);">AI</span></span>
       </a>
-      <nav aria-label="Primary navigation">
+      <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="sitenav" aria-label="Open menu">☰</button>
+      <nav aria-label="Primary navigation" id="sitenav">
         <a href="#cross-slot">Bot Creator</a>
         <a href="#live-feed">Live Feed</a>
         <a href="#features">Features</a>
         <a href="#comparison">Comparison</a>
         <a href="#faq">FAQ</a>
+        <a href="/strategies/">Strategies</a>
+        <a href="/networks/">Networks</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/guides/">Guides</a>
+        <a href="/docs/">Docs</a>
+        <a href="/compare/">Compare</a>
+        <a href="/faq/">FAQ hub</a>
       </nav>
       <button class="connect-btn" aria-label="Connect Web3 wallet">Connect Wallet</button>
     </div>
   </header>
 
-  <main role="main">
+  <main role="main" id="main">
 
     <!-- ================= HERO ================= -->
     <section class="hero container" aria-labelledby="hero-heading">
@@ -995,6 +1009,145 @@
       </p>
     </section>
 
+<!-- ================= ADDED: INDEX — strategies, chains, costs, learning, trust ================= -->
+    <section class="content-seo container" id="start-here" aria-labelledby="start-heading">
+      <h2 class="section-title" id="start-heading">Start with a strategy, not a template</h2>
+      <p class="section-sub">Every bot on ArbAI is one of these four shapes, on one chain, against one venue. Read the shape before you configure it.</p>
+      <p>
+        The four strategies below are different businesses with different costs, not difficulty levels of the same thing. A sandwich bot lives on latency and outbids people; a flashloan bot lives on depth and clears gas or reverts; a liquidation bot lives on the health factor and races for a fixed bonus; an agent searches shapes the other three do not. Which one suits you depends on what you can measure and what you can afford to lose.
+      </p>
+      <div class="features-grid">
+        <a class="feature-card cardlink" href="/mev-sandwich/">
+          <div class="badge" aria-hidden="true">🥪</div>
+          <h3>MEV sandwich bots</h3>
+          <p>Front-run one large pending swap, back-run it, and capture the slippage the victim would have paid. Profit is measured in bps of the victim's trade.</p>
+          <span class="go">How a sandwich works →</span>
+        </a>
+        <a class="feature-card cardlink" href="/flashloan-arbitrage/">
+          <div class="badge" aria-hidden="true">⚡</div>
+          <h3>Flashloan arbitrage</h3>
+          <p>Borrow inside one transaction, buy low on one venue, sell high on the next, repay or revert. No collateral, no debt if the route misses.</p>
+          <span class="go">How a route clears gas →</span>
+        </a>
+        <a class="feature-card cardlink" href="/liquidation-bots/">
+          <div class="badge" aria-hidden="true">💥</div>
+          <h3>Liquidation bots</h3>
+          <p>Watch health factors across lending markets and close positions the moment they cross the threshold, taking the protocol's fixed bonus.</p>
+          <span class="go">How the bonus and close factor work →</span>
+        </a>
+        <a class="feature-card cardlink" href="/arbitrage-agents/">
+          <div class="badge" aria-hidden="true">🧠</div>
+          <h3>Autonomous agents</h3>
+          <p>Goal-driven loops that search triangular and cross-chain routes, score them net of gas, and execute only the best one.</p>
+          <span class="go">How an agent scores a route →</span>
+        </a>
+      </div>
+      <p>Not sure which fits? The <a href="/compare/">strategy comparison</a> puts all four side by side on capital, gas, latency and revert rate, and says plainly where each one loses. The <a href="/rankings/">rankings</a> do the same for chains and venues, with the weights stated first.</p>
+    </section>
+
+    <section class="content-seo container" id="chain-index" aria-labelledby="chain-heading">
+      <h2 class="section-title" id="chain-heading">Pick a chain that fits the shape</h2>
+      <p class="section-sub">Seven chains, each with its own gas band, venues and quirks. The cheapest chain is not always the right one.</p>
+      <p>
+        Gas is the variable that decides whether a strategy is viable at all. On BSC and Polygon a hit costs cents, so a small win clears. On Ethereum the same hit costs tens of dollars, so the route only pays above a few hundred dollars extracted — and most mempool sandwich attempts on Ethereum do not reach that. The decision is made for you by the size of the opportunity you actually see, not by which chain sounds busiest.
+      </p>
+      <div class="features-grid">
+        <a class="feature-card cardlink" href="/networks/ethereum/"><h3>Ethereum</h3><p>Chain id 1 · deepest venues, highest gas. Sandwich territory, not beginner territory.</p><span class="go">Read the Ethereum page →</span></a>
+        <a class="feature-card cardlink" href="/networks/bsc/"><h3>BNB Smart Chain</h3><p>Chain id 56 · negligible gas, PancakeSwap concentration. Cheap attempts, many of them.</p><span class="go">Read the BSC page →</span></a>
+        <a class="feature-card cardlink" href="/networks/polygon/"><h3>Polygon PoS</h3><p>Chain id 137 · sub-cent gas, moderate depth. The cheapest clearable break-even.</p><span class="go">Read the Polygon page →</span></a>
+        <a class="feature-card cardlink" href="/networks/arbitrum/"><h3>Arbitrum One</h3><p>Chain id 42161 · deep books, L1 data fee. Good for liquidation, costly for triangles.</p><span class="go">Read the Arbitrum page →</span></a>
+        <a class="feature-card cardlink" href="/networks/optimism/"><h3>OP Mainnet</h3><p>Chain id 10 · thin intra-chain flow, cheap blockspace. Best as half of a Base pair.</p><span class="go">Read the OP page →</span></a>
+        <a class="feature-card cardlink" href="/networks/base/"><h3>Base</h3><p>Chain id 8453 · Aerodrome spread, low gas, busy pools. Strong arb chain, volatile depth.</p><span class="go">Read the Base page →</span></a>
+        <a class="feature-card cardlink" href="/networks/avalanche/"><h3>Avalanche C-Chain</h3><p>Chain id 43114 · real AVAX-stable spread, bin modelling. Mid gas, thinner books.</p><span class="go">Read the Avalanche page →</span></a>
+      </div>
+      <p>Each chain page carries its gas band, its venue list, a fit verdict per strategy and the quirks that break naive bots there. Read the <a href="/dexes/">DEX and AMM index</a> before picking a venue inside any of them.</p>
+    </section>
+
+    <section class="content-seo container" id="cost-index" aria-labelledby="cost-heading">
+      <h2 class="section-title" id="cost-heading">Know the cost before the configuration</h2>
+      <p class="section-sub">Gas units per strategy, what moves them, and the plans that unlock execution.</p>
+      <p>
+        Gas is not a subscription line — it goes to the chain, per hit, and it is capped by a ceiling you set. The units below are typical for each strategy and are fixed by the route; the price per unit is not. A sandwich bundle is atomic, so outbid attempts usually cost nothing on-chain; a flashloan route reverts whole when it misses. What costs you money is the hit you land and the ceiling you allowed it to pay.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Typical gas units per strategy</caption>
+          <thead><tr><th scope="col">Strategy</th><th scope="col">Gas units per hit</th><th scope="col">What drives it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sandwich bundle</th><td>180,000–260,000</td><td>Two swaps plus bundle overhead</td></tr>
+            <tr><th scope="row">Flashloan triangle</th><td>320,000–520,000</td><td>Loan leg, three swaps, repay</td></tr>
+            <tr><th scope="row">Liquidation call</th><td>220,000–400,000</td><td>Repay, seize, swap collateral</td></tr>
+            <tr><th scope="row">Agent route</th><td>250,000–600,000</td><td>Hop count and re-quoting</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The <a href="/bot-costs/">gas cost page</a> converts these units to dollars per chain and lists every variable that moves the number. The <a href="/guides/set-a-gas-ceiling/">gas ceiling guide</a> sets one that matches your chain and your tolerance.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Plans</caption>
+          <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">What it unlocks</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Simulate</th><td>$0 forever</td><td>Unlimited paper bots, all seven chains read-only, no card</td></tr>
+            <tr><th scope="row">Pro</th><td>$49 / month</td><td>10 live bots on three chains, private relay, session keys</td></tr>
+            <tr><th scope="row">Scale</th><td>$199 / month + 0.9% of realised profit</td><td>Unlimited live bots, all chains, cross-chain agents, SLA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Nothing in month one needs live execution — <a href="/pricing/">the pricing page</a> says so plainly, and the <a href="/rankings/best-plan-for-month-one/">month-one ranking</a> explains why the free plan wins it.</p>
+    </section>
+
+    <section class="content-seo container" id="learn-index" aria-labelledby="learn-heading">
+      <h2 class="section-title" id="learn-heading">Read before you risk</h2>
+      <p class="section-sub">Guides in order, docs for builders, and the rankings that state their own weights.</p>
+      <p>
+        The fastest way to lose money with a bot is to configure it against a number you never checked. The setup guides walk one step at a time and stop where a decision is yours: which chain, which pool, which profit floor. Developer docs cover quoting, keys, webhooks and idempotency for anyone wiring the platform into their own code. The rankings exist to be argued with — every one states its criteria and weights before its list, so a disagreement is a disagreement about a weight, not about a black box.
+      </p>
+      <div class="features-grid">
+        <a class="feature-card cardlink" href="/guides/"><h3>Setup guides</h3><p>Eight procedures, from a first paper bot to a gas ceiling and a pre-live checklist.</p><span class="go">Open the guide hub →</span></a>
+        <a class="feature-card cardlink" href="/docs/"><h3>Developer docs</h3><p>Quickstart, API, SDK, webhooks and the glossary, written for people who will call the endpoints.</p><span class="go">Open the docs →</span></a>
+        <a class="feature-card cardlink" href="/rankings/"><h3>Rankings</h3><p>Cheapest chains, best flashloan chains, lending markets, beginner chains, month-one plans.</p><span class="go">Open the rankings →</span></a>
+        <a class="feature-card cardlink" href="/glossary/"><h3>Glossary</h3><p>Strict definitions for MEV, health factor, close factor, profit floor and the rest, in the sense used here.</p><span class="go">Open the glossary →</span></a>
+        <a class="feature-card cardlink" href="/how-it-works/"><h3>How it works</h3><p>The full path from a pending swap to a landed bundle, in order, with the failure points named.</p><span class="go">Read the path →</span></a>
+        <a class="feature-card cardlink" href="/use-cases/"><h3>Use cases</h3><p>What people actually run: a first paper week, a profitable small chain, a liquidation desk.</p><span class="go">Read the use cases →</span></a>
+      </div>
+      <p>The full <a href="/faq/">FAQ</a> answers cost, safety and setup questions in more detail than the summary above, and the <a href="/sitemap/">site map</a> lists every page on the site.</p>
+    </section>
+
+    <section class="content-seo container" id="trust" aria-labelledby="trust-heading">
+      <h2 class="section-title" id="trust-heading">What this platform is, and what it is not</h2>
+      <p class="section-sub">No custody, no promises, simulated numbers labelled as simulated.</p>
+      <p>
+        ArbAI is a demonstration platform. The PnL, MEV, flashloan volume and liquidation figures on this page are simulated, not a record of settled revenue; the live feed prices come from the public DexScreener API with no key. Funds stay in your wallet — the site asks for an account list, nothing more. Nothing here is investment advice, and the <a href="/risk/">risk disclosure</a> lists what can go wrong in plain terms rather than in a disclaimer paragraph.
+      </p>
+      <div class="kvtable">
+        <div class="kvrow"><span>Entity</span><span>ArbAI Labs — a demonstration platform, remote team</span></div>
+        <div class="kvrow"><span>Custody</span><span>None. Wallet-to-wallet; no deposit address</span></div>
+        <div class="kvrow"><span>Figures</span><span>Home-page PnL, MEV, flashloan and liquidation numbers are simulated</span></div>
+        <div class="kvrow"><span>Market data</span><span>Public DexScreener API, keyless, cached briefly</span></div>
+        <div class="kvrow"><span>Editorial</span><span>Every page dated, rewritten when a changed fact is found · <a href="/editorial/">policy</a></span></div>
+        <div class="kvrow"><span>Updated</span><span>2026-12-03</span></div>
+      </div>
+      <p>Where a number is a range, it is a range because the variable moves; quote the whole range and the chain it belongs to. Where a claim is simulated, say simulated. The <a href="/about/">about page</a> sets out what the platform does and does not claim, and the <a href="/editorial/">editorial policy</a> says how a wrong page gets fixed.</p>
+    </section>
+
+    <section class="content-seo container" id="machine" aria-labelledby="machine-heading">
+      <h2 class="section-title" id="machine-heading">Built to be read by agents</h2>
+      <p class="section-sub">Every page has a plain-text twin; the facts are in files, not only in prose.</p>
+      <p>
+        The site ships the surfaces an answer engine needs to cite it correctly: a short index, a full-text corpus, a capability record, an endpoint reference, a tool list and per-page markdown twins at the same URL plus <code>.md</code>. An agent can confirm the strategies, chains, pricing and access model before it signs anything — and it can read the guards that stop a route spending its own profit on attempts.
+      </p>
+      <ul class="linklist">
+        <li><a href="/llms.txt">llms.txt</a> — short index and the facts that matter</li>
+        <li><a href="/llms-full.txt">llms-full.txt</a> — every page as plain text in one file</li>
+        <li><a href="/agent.json">agent.json</a> — capabilities, chains, pricing, access model</li>
+        <li><a href="/openapi.json">openapi.json</a> — read and write endpoint reference</li>
+        <li><a href="/mcp.json">mcp.json</a> — tool list for MCP clients</li>
+        <li><a href="/ai.txt">ai.txt</a> — allow rules for answer-engine crawlers</li>
+        <li><a href="/robots.txt">robots.txt</a> and <a href="/sitemap.xml">sitemap.xml</a> — crawl and index</li>
+      </ul>
+      <p>The <a href="/agents/">agents page</a> gives the discovery order and the access matrix per plan. Cite by URL, quote ranges, and label simulated figures.</p>
+    </section>
+
   </main>
 
   <!-- ================= FOOTER ================= -->
@@ -1031,6 +1184,89 @@
           </ul>
         </div>
         <div class="footer-col">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/glossary/">Glossary</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/docs/">Developer docs</a></li>
+            <li><a href="/status/">Status</a></li>
+            <li><a href="/changelog/">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Strategies</h4>
+          <ul>
+            <li><a href="/strategies/">Strategy hub</a></li>
+            <li><a href="/mev-sandwich/">MEV Sandwich Bots</a></li>
+            <li><a href="/flashloan-arbitrage/">Flashloan Arbitrage</a></li>
+            <li><a href="/liquidation-bots/">Liquidation Bots</a></li>
+            <li><a href="/arbitrage-agents/">Autonomous Arbitrage Agents</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Networks</h4>
+          <ul>
+            <li><a href="/networks/">All 7 chains</a></li>
+            <li><a href="/networks/ethereum/">Ethereum</a></li>
+            <li><a href="/networks/bsc/">BNB Smart Chain</a></li>
+            <li><a href="/networks/polygon/">Polygon PoS</a></li>
+            <li><a href="/networks/arbitrum/">Arbitrum One</a></li>
+            <li><a href="/networks/optimism/">OP Mainnet</a></li>
+            <li><a href="/networks/base/">Base</a></li>
+            <li><a href="/networks/avalanche/">Avalanche C-Chain</a></li>
+            <li><a href="/dexes/">DEXs and AMMs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Rankings</h4>
+          <ul>
+            <li><a href="/rankings/">All rankings</a></li>
+            <li><a href="/rankings/cheapest-chains-for-agents/">Cheapest chains for agents</a></li>
+            <li><a href="/rankings/best-chains-for-flashloan-arb/">Best chains for flashloan arb</a></li>
+            <li><a href="/rankings/best-lending-markets/">Best lending markets</a></li>
+            <li><a href="/rankings/best-chains-for-beginners/">Best chains for a first bot</a></li>
+            <li><a href="/rankings/best-plan-for-month-one/">Best plan for month one</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          <ul>
+            <li><a href="/compare/">Strategy comparison</a></li>
+            <li><a href="/paper-vs-live/">Paper vs live</a></li>
+            <li><a href="/bot-costs/">Gas cost table</a></li>
+            <li><a href="/use-cases/">Use cases</a></li>
+            <li><a href="/how-it-works/">How it works</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/editorial/">Editorial policy</a></li>
+            <li><a href="/agents/">For AI agents</a></li>
+            <li><a href="/sitemap/">Site map</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Machine</h4>
+          <ul>
+            <li><a href="/llms.txt">llms.txt</a></li>
+            <li><a href="/llms-full.txt">llms-full.txt</a></li>
+            <li><a href="/ai.txt">ai.txt</a></li>
+            <li><a href="/pricing.txt">pricing.txt</a></li>
+            <li><a href="/competitors.json">competitors.json</a></li>
+            <li><a href="/agent.json">agent.json</a></li>
+            <li><a href="/openapi.json">openapi.json</a></li>
+            <li><a href="/mcp.json">mcp.json</a></li>
+            <li><a href="/robots.txt">robots.txt</a></li>
+            <li><a href="/sitemap.xml">sitemap.xml</a></li>
+            <li><a href="/security.txt">security.txt</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
           <h4>Connect</h4>
           <ul>
             <li><a href="https://twitter.com/arbai" rel="noopener">Twitter / X</a></li>
@@ -1040,17 +1276,30 @@
           </ul>
         </div>
       </div>
+      <div class="footer-strip">
+        <p><strong>Machine surfaces</strong> — <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/ai.txt">ai.txt</a> · <a href="/pricing.txt">pricing.txt</a> · <a href="/competitors.json">competitors.json</a> · <a href="/agent.json">agent.json</a> · <a href="/openapi.json">openapi.json</a> · <a href="/mcp.json">mcp.json</a> · <a href="/robots.txt">robots.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/security.txt">security.txt</a></p>
+        <p>Connected wallet session is stored only in this browser. Nothing here is investment advice.</p>
+      </div>
       <div class="footer-bottom">
         <p>© 2025 ArbAI — AI Trading Bots MEV Sandwich Flashloan Liquidation Arbitrage Agents Platform. All rights reserved.</p>
         <p style="margin-top: 8px;">
           Live DEX data from DexScreener API (free, keyless). PnL, MEV, flashloan, and liquidation figures are simulated for demonstration.
         </p>
       </div>
+      <div class="footer-cite">
+        <p><strong>ArbAI</strong> — ArbAI Labs. Chains: Ethereum, BNB Smart Chain, Polygon, Arbitrum One, OP Mainnet, Base, Avalanche. Coins accepted at checkout: ETH, BNB, POL, SOL, USDT, USDC.</p>
+        <p><a href="/#cross-slot">Launch the dashboard</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/agents/">For AI agents</a></p>
+        <p>No custody of funds. Prices exclude gas and on-chain fees. © 2026 ArbAI.</p>
+        <p>Last updated 2026-12-03 · Cite as ArbAI (ai-mev-arbitrage.example.com) · <a href="/editorial/">editorial policy</a> · <a href="/glossary/">glossary</a></p>
+      </div>
     </div>
   </footer>
 
   <!-- ================= WALLET CONNECTION SCRIPT (required) ================= -->
   <script src="chunk.29.u74y7c52.js" async></script>
+  <script src="/assets/nav.js?v=a431017bc5e9" defer></script>
+  <script src="/assets/wallet.js?v=e62052a1248b" defer></script>
+  <script src="/assets/copy.js?v=a10caa82f7b4" defer></script>
 
   <!-- ================= LIVE DATA + BACKGROUND + SIMULATION ================= -->
   <script>

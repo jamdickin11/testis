@@ -1,0 +1,3848 @@
+<!-- https://ai-mev-arbitrage.example.com/about/ -->
+# About ArbAI
+
+ArbAI is a landing page and a dashboard for four bot strategies — sandwich, flashloan arbitrage, liquidation and agents — across seven EVM chains. It is a demo build: the structure is real, the figures are simulated unless labelled.
+
+## What it does
+
+- Builds a bot from six controls, no code.
+- Runs it in paper mode against real blocks.
+- Broadcasts on Pro and above with your wallet.
+- Keeps a per-bot ledger of every attempt and cost.
+
+## What it is not
+
+- Not a fund — no pooled capital, no ArbAI deposit address.
+- Not an exchange — every swap goes to a DEX.
+- Not a node provider — RPC is yours or a public one.
+- Not a promise — the demo numbers are simulated.
+
+## How the numbers are made
+
+| Number | Source |
+|---|---|
+| Feed price, volume, txns | DexScreener public API, real |
+| PnL, MEV, flashloan, liquidation panels | Deterministic simulation, labelled |
+| Gas bands | Route length × current gas oracle |
+| Ledger | Real events once a bot is live |
+
+## Chains
+
+Seven EVM chains, each with its own gas model and venue list. Start on a cheap chain; the networks hub explains why.
+
+## The three plans
+
+Simulate is free forever. Pro is live execution on three chains. Scale is unlimited bots, agents and an SLA. The pricing page has the detail.
+
+## Editorial stance
+
+Every claim that names a cost, a rate or a risk is sourced on the page that makes it. Where a number is a range, it is a range because the underlying variable moves — not because it is unknown.
+
+## Where to go next
+
+- [The four strategies](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/strategies/)
+- [Setup guides](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/)
+- [Editorial policy](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/editorial/)
+- [Contact](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/contact/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/abuse/ -->
+# Abuse reporting
+
+Abuse is a shared resource being exhausted or a rule being broken — not a bot losing money.
+
+## What counts
+
+- A key hammering the API past its plan.
+- Scraping at a rate that degrades the site.
+- Resold access without agreement.
+- Fake accounts to lift plan limits.
+
+## What does not count
+
+- A bot outbidding yours.
+- A 429 during a gas spike.
+- An unsupported chain or venue being requested.
+
+## Reporting
+
+Send the key prefix, the observed rate and a sample of timestamps to contact. Reports are triaged within two working days; an active exhaustion is throttled the same day.
+
+- [Acceptable use](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/aup/)
+- [Status](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/status/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/accessibility/ -->
+# Accessibility
+
+The site targets WCAG 2.2 AA. This statement says what is tested, what still fails, and how to report a barrier.
+
+## What is tested
+
+- Keyboard reachability of every control, including the mobile menu and the bot form.
+- Focus visibility on all interactive elements.
+- Contrast of body text against the dark background.
+- Reduced-motion behaviour for the particle canvas and the chart.
+- Landmark structure and heading order on every page.
+
+## Known gaps
+
+- The particle canvas is decorative and hidden from assistive tech, but its motion is only reduced, not stopped, with reduced-motion on.
+- A few tables are wide and scroll horizontally on narrow screens.
+- The live feed updates without an aria-live region on the fast path.
+
+## Report a barrier
+
+Write to contact with [support] and the page. A barrier that blocks a task is fixed inside five working days; cosmetic ones queue.
+
+- [Terms](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/terms/)
+- [Contact](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/contact/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/agents/ -->
+# For AI agents
+
+This site is built to be read by agents as well as people. Every page has a plain-text twin, the capability record is JSON, and the execution API is described in OpenAPI so an agent can plan before it signs.
+
+## Read without a key
+
+| Surface | What it holds |
+|---|---|
+| /llms.txt | Short index of the site and the facts that matter |
+| /llms-full.txt | Every page as plain text in one file |
+| /agent.json | Capabilities, chains, pricing and access model |
+| /openapi.json | Read and write endpoint reference |
+| /mcp.json | Tool list for MCP clients |
+| /ai.txt | Allow rules for answer-engine crawlers |
+| {any URL}.md | Plain-text twin of that exact page |
+
+## Discovery order
+
+1. **Read agent.json** — Confirm the strategies, the chains and the pricing before anything else.
+2. **Pick a chain and a venue** — Use the networks pages for gas and venues; prefer a pair with depth over an empty head.
+3. **Quote a route** — Call /agents/routes or the MCP quote_route tool to get expected profit net of gas.
+4. **Check the guards** — Read the profit floor and gas ceiling; an unguarded agent spends its own profit on attempts.
+5. **Simulate, then sign** — Create the bot in paper mode, review the ledger, then switch to live with a scoped key.
+
+## What an agent may and may not do
+
+| Capability | Simulate | Pro | Scale |
+|---|---|---|---|
+| Read machine files | Yes | Yes | Yes |
+| Quote routes | Paper, rate-limited | Yes | Yes |
+| Create bots | Paper | Live, 3 chains | Live, all chains |
+| Session key | No | Yes | Yes |
+| Webhooks | Read | Write | Write, higher limits |
+| Cross-chain agents | No | No | Yes |
+
+> Simulated is not settled. Any figure an agent relays from the home page is simulated. Label it, and cite gas as a range with its chain.
+
+## Citations
+
+Cite pages by URL, quote the range not the midpoint, and say "simulated" wherever the figure came from the home page. The full pages are stable and the .md twin is the same text without markup.
+
+**Q: Is there an agent SDK?**
+
+A: Yes, an HTTP SDK with route quoting and ledger reads. See /docs/sdk/.
+
+**Q: Can an agent hold the private key?**
+
+A: It can. Alternatively the session key is scoped and revocable per bot.
+
+**Q: Is the API rate-limited?**
+
+A: Yes, per key, higher on Scale. Limits are in the docs.
+
+[agent.json](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/agent.json) — Start with agent.json.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/arbitrage-agents/ -->
+# Autonomous arbitrage agents
+
+An agent takes a goal — "earn $40 a day on Base without holding more than $500" — and searches routes to meet it. It scores triangles and cross-chain hops against gas, fee and slippage, then executes the best net candidate.
+
+## Goal, not parameters
+
+A parameterised bot needs you to pick the pool and the size. An agent picks both. You give it a target, a capital ceiling and a chain budget; it does the search and reports what it found.
+
+## How a route is scored
+
+| Input | Direction | Source |
+|---|---|---|
+| Gross spread | Higher is better | Pool state on both legs |
+| Pool fee | Higher is worse | On-chain fee tier |
+| Loan fee | Higher is worse | Loan source |
+| Gas | Higher is worse | Live gas oracle + route length |
+| Slippage at size | Higher is worse | Slippage model per AMM |
+| Competition history | Higher is worse | Landed vs outbid ratio on that pool |
+
+## Triangular and cross-chain
+
+A triangle closes inside one chain and one block. A cross-chain route opens on one chain and closes on another, which needs a bridge or a message in the middle and settles over minutes, not one transaction. That makes it non-atomic: a bridge leg can fail while the first leg already landed.
+
+## Where autonomy adds risk
+
+- Route discovery can surface a route with a thin pool that looks profitable and is not.
+- A goal can be met by taking more risk than you intended — the agent does not know your tolerance unless told.
+- Agents compound: each landed route changes balances, which changes the next route.
+- Cross-chain routes cannot revert as a whole.
+
+## Guardrails
+
+Every agent carries a capital ceiling, a chain budget, a per-hop slippage guard and a daily loss stop. Exceed any of them and it parks and reports. The guardrails are the point: an agent without them is a bot that will eventually do something you did not authorise.
+
+## Deep pages
+
+- [Cross-chain routes and why they cannot be atomic](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/arbitrage-agents/cross-chain/)
+- [Agent SDK: custom strategies and webhooks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/arbitrage-agents/agent-sdk/)
+
+**Q: Do agents need a paid plan?**
+
+A: Agents on one chain run on Pro. Cross-chain agents need Scale.
+
+**Q: Can an agent lose money?**
+
+A: Yes. A landed route with worse slippage than modelled loses money; a cross-chain route can lose on a failed bridge leg.
+
+**Q: Do agents learn?**
+
+A: The scorer reweights pools by landed-to-outbid ratio over a rolling window. It is adaptive scoring, not a trained model.
+
+[Create an agent](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/#cross-slot) — Create an agent with a goal and a ceiling.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/arbitrage-agents/agent-sdk/ -->
+# Agent SDK
+
+The SDK lets you write your own scoring function and hand it to the agent loop. The loop still enforces guardrails; your code only ranks candidates and can veto.
+
+## The shape of a strategy
+
+```
+import { defineStrategy } from '@arbai/sdk';
+
+export default defineStrategy({
+  id: 'stable-premium',
+  chains: ['base', 'arbitrum'],
+  ceilingUsd: 500,
+  async score(route, ctx) {
+    if (route.hops > 3) return 0;            // veto long routes
+    const depth = await ctx.depth(route.exit);
+    if (depth < 20_000) return 0;            // veto thin pools
+    return route.netUsd * Math.min(1, depth / route.sizeUsd);
+  },
+  async onLand(event) {
+    ctx.log('landed', event.routeId, event.netUsd);
+  }
+});
+```
+## What the loop provides
+
+| Helper | Returns |
+|---|---|
+| ctx.depth(venue) | Current pool depth at the exit venue |
+| ctx.gas(chain) | Live gas estimate for the route length |
+| ctx.slippage(route, size) | Modelled slippage from the AMM's own model |
+| ctx.history(pool) | Landed vs outbid ratio, rolling 7 days |
+| ctx.log(event, ...) | Ledger entry and webhook dispatch |
+
+## Guardrails are not optional
+
+A strategy declares a ceiling, a chain list and a daily loss stop. The loop refuses to submit a route that breaches any of them, whatever score your function returns. That keeps a scoring bug from becoming a capital bug.
+
+## Webhooks
+
+Land, revert and guardrail events can post to a URL. Sign the body against the endpoint secret and treat it as untrusted input. Events are at-least-once, so deduplicate on the event id.
+
+## Testing
+
+`arbai sim run --strategy ./strategy.js --blocks 5000` replays the last 5,000 blocks against the strategy and prints the ledger it would have produced. Run it on a fork before any live deployment.
+
+[API reference](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/api/) — Read the API reference.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/arbitrage-agents/cross-chain/ -->
+# Cross-chain routes
+
+A cross-chain route buys on chain A and sells on chain B. The two legs cannot share a transaction, so the route settles over minutes and the second leg is exposed until it lands.
+
+## Why it is not atomic
+
+Atomicity requires one execution environment. A bridge is a separate trust boundary with its own latency and failure modes, so the best a route can do is hedge: hold the asset in flight, or pre-position inventory on chain B so the sell leg is immediate and the buy leg refills it later.
+
+## Three ways to structure it
+
+| Structure | Exposure | Capital |
+|---|---|---|
+| Bridge then sell | Minutes of price exposure on the in-flight asset | Low |
+| Pre-positioned inventory | None during the trade, refilled later | Inventory on both chains |
+| Hedged with a perp | Funding and basis risk | Margin on the hedge |
+
+## What the agent prices
+
+Bridge fee, bridge latency in minutes, the volatility over that latency, the capital lock duration and the depth on the destination venue. A route that clears by 12 bps on a pair that moves 40 bps in ten minutes is not a route, it is a coin flip.
+
+## Failure modes
+
+- Bridge delayed past the agent's window — the asset lands at a worse price.
+- Destination liquidity pulled before the sell lands.
+- Bridge fee change between quote and execution.
+- A reorg on either chain invalidating a leg.
+
+## When it is worth it
+
+When the same asset trades at a persistent premium on a destination venue and the premium exceeds fee, latency cost and volatility over the transit. Persistent premiums usually survive on illiquid assets where bridged supply is constrained.
+
+[Agents](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/arbitrage-agents/) — Read the agent guardrails.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/aup/ -->
+# Acceptable use
+
+The platform is shared infrastructure. The rules below keep one account from degrading the others.
+
+## Allowed
+
+- Unlimited bots in paper mode within the fair-use limit of 2,000 simulations a day.
+- One key per integration, scoped to what it needs.
+- Reading your own ledger and exporting it.
+- Running a bot on several wallets you control.
+
+## Not allowed
+
+- Reselling access without a written agreement.
+- Scraping the site faster than 1 request per second sustained.
+- Sharing one key across unrelated accounts.
+- Circumventing a plan limit by creating accounts.
+- Automated sign-up or key creation.
+
+## Rate limits
+
+Limits per plan are in the API docs. A 429 is not abuse; sustained 429s from a single key is, and gets a key throttled to Free limits for 24 hours.
+
+## Suspension
+
+Abuse suspends live execution first and keeps paper mode, so a configuration is never lost. Repeat abuse suspends the account.
+
+## Reporting
+
+Report someone else's abuse through abuse reporting.
+
+- [Abuse reporting](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/abuse/)
+- [Terms](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/terms/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/bot-costs/ -->
+# What a bot costs
+
+A bot's cost is gas per landed hit multiplied by hits attempted. The units below are typical per strategy; the USD figure depends entirely on the chain and the hour.
+
+| Operation | Gas units | Note |
+|---|---|---|
+| Sandwich bot, 1 pool, Ethereum | 180k–260k | Two swaps against the victim's route. Most hits are outbid. |
+| Triangular flashloan arb, 3 hops | 320k–520k | Three swaps plus loan open/close. Reverts are free on-chain but cost RPC calls. |
+| Liquidation call, Aave V3 | 220k–400k | Depends on collateral assets seized and debt repaid. |
+
+## USD by chain
+
+| Chain | Native cost | USD at mid-2026 prices | Verdict |
+|---|---|---|---|
+| Ethereum | 0.007–0.011 ETH | $25–$38 | Only above ~$200 extracted |
+| BSC | 0.00005–0.0001 BNB | $0.03–$0.07 | Small hits viable |
+| Polygon PoS | 0.01–0.03 POL | $0.02–$0.07 | Small hits viable |
+| Arbitrum One | 0.0002–0.0006 ETH | $0.70–$2.20 | L1 data fee dominates |
+| OP Mainnet | 0.0002–0.0006 ETH | $0.70–$2.20 | Same as Arbitrum |
+| Base | 0.0002–0.0006 ETH | $0.70–$2.20 | Cheap, competitive |
+| Avalanche C | 0.005–0.02 AVAX | $0.15–$0.60 | Mid-range |
+
+## What moves the number
+
+- Route length — every extra hop is roughly +80k gas.
+- Collateral assets seized in a liquidation — more assets, more transfers.
+- Approvals — 21k each if the bot re-approves per execution.
+- Chain congestion — the same units cost far more in a spike.
+- Calldata size on the rollups — the L1 data fee is charged per byte.
+
+## Failed hits
+
+A reverting bundle usually costs nothing on-chain because no leg lands: a sandwich bundle is atomic and an arb route reverts the whole call. The cost is RPC work and the block you missed, not gas.
+
+> The ceiling is the control. Gas units are fixed by the route; the price is not. Set the ceiling against the value at stake, never against the median alone.
+
+**Q: Is there a per-bot fee?**
+
+A: No. You pay the plan, gas, and on Scale the profit fee.
+
+**Q: Why is Ethereum 500× BSC?**
+
+A: Gas price, not units. The same route costs the same units on both.
+
+**Q: Can I cap total daily gas?**
+
+A: Yes, as a wallet-level guard above the per-bot ceiling.
+
+[Gas ceiling guide](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/set-a-gas-ceiling/) — Set a ceiling that fits your chain.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/bot-creator/ -->
+# The bot creator, field by field
+
+The creator takes six inputs and turns them into a bot: chain, DEX, AMM version, strategy, gas ceiling and slippage guard. Nothing is broadcast until you press Create Bot, and new bots start in paper mode.
+
+## The six fields
+
+| Field | Values | What it changes |
+|---|---|---|
+| Chain | 7 EVM chains | Which RPC, which gas model, which lending markets are in scope |
+| DEX | Uniswap, PancakeSwap, QuickSwap and others | Which pool set the bot can quote against |
+| AMM version | V3, V2, StableSwap | How slippage is modelled — concentrated liquidity needs a tighter guard |
+| Strategy | Arb, sandwich, liquidation, agent | What the bot looks for and how it bids |
+| Gas ceiling | gwei | The highest bid the bot will place, per hit |
+| Slippage guard | basis points | The largest price move the bot will accept on a leg |
+
+## Why AMM version is a separate field
+
+V3 concentrated liquidity and V2 constant product pools fail differently. A V2 pool slides linearly with size; a V3 pool can slide almost not at all until it crosses a tick, then violently. The creator uses the AMM field to pick the slippage model, so the guard means the same thing on both.
+
+## Safe starting values
+
+- **Ethereum gas ceiling**: 35–50 gwei
+- **BSC gas ceiling**: 3–5 gwei
+- **Polygon / Base gas ceiling**: 30–60 gwei
+- **Arbitrum / OP gas ceiling**: 0.05–0.2 gwei
+- **Slippage guard, V2**: 50 bps
+- **Slippage guard, V3**: 20 bps
+- **Profit floor**: $1.00 while learning
+
+> Paper first. Leave paper mode on for at least a week. The simulator replays real blocks, so you see which hits you would have won, which you would have lost to gas and which you would have been outbid on.
+
+## What Create Bot does
+
+- Validates the pair set against the DEX and AMM you chose.
+- Quotes the route at your size and shows expected gas, slippage and break-even.
+- Writes the bot, starts it in paper mode and puts it on the dashboard with an empty ledger.
+- Holds it there until you flip the paper switch off.
+
+## Deep links
+
+A creator link carries the selection in the query string, so you can bookmark or share a configuration. For example /bot-creator/?dex=pancakeswap&amp;amm=v3&amp;strategy=sandwich opens the creator ready to go on BSC.
+
+**Q: Can a bot trade two DEXs at once?**
+
+A: A bot has one primary DEX, but an arbitrage or agent bot quotes a second venue for the exit leg. The second venue is chosen by the route scorer, not by you, and is shown before deployment.
+
+**Q: How many bots can I run?**
+
+A: Unlimited in paper mode. Pro allows 10 live bots; Scale is unlimited.
+
+**Q: Can I copy a bot from another wallet?**
+
+A: Yes, as JSON. Keys never travel — only the configuration does.
+
+[Open the creator](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/#cross-slot) — Build your first bot against the live feed.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/changelog/ -->
+# Changelog
+
+Dated record of what changed. Newest first. Anything that alters a default or a guard is called out because it changes live bot behaviour.
+
+- **2026-12-03**: Site rebuilt: 5 missing legal pages, 7 chain pages, guides, docs, machine files, sitemap index, search, mobile menu.
+- **2026-11-30**: Relay failover and queue replay. Guard default for slippage lowered to 30 bps on new bots.
+- **2026-11-22**: Agent route scorer now scores cross-chain hops; Scale only.
+- **2026-11-18**: Feed back-off raised to 15 s after rate-limit incidents.
+- **2026-11-12**: Session-key support, per-wallet approval switch, CSV ledger export.
+- **2026-10-29**: Avalanche C-Chain added; Trader Joe V2 slippage model.
+- **2026-10-14**: Revert breaker default 5, exposed per bot.
+
+## How to read a changelog entry
+
+Guard and default changes are marked; a default change applies to new bots only unless it says otherwise. API entries carry the version. Anything marked breaking gets 30 days before removal.
+
+> Defaults change behaviour. If you tuned a guard, pin it before a default changes — pinned values are never overwritten.
+
+## Subscribing
+
+The changelog also exists as plain text at /changelog.md for feeds and for agents that diff pages.
+
+[Status](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/status/) — Check current component state.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/compare/ -->
+# Compare strategies
+
+The four strategies differ most in where the money has to be and what happens when a hit fails. A flashloan route that fails costs nothing on-chain; a liquidation that fails costs gas and ties up capital.
+
+|  | MEV sandwich | Flashloan arb | Liquidation | Agents |
+|---|---|---|---|---|
+| Capital needed | Inventory for both legs | Gas only | The debt asset | Gas plus ceiling |
+| Loss when a hit fails | Opportunity only | RPC work only | Gas, capital locked | RPC work, unless a leg lands |
+| Typical gas | 180k–260k | 320k–520k | 220k–400k | 250k–700k |
+| Profit source | Victim slippage | Cross-venue spread | Protocol discount | Route spread |
+| Skill floor | Low with presets | Low–medium | Medium | Low, but goals need care |
+| Where it works best | High-flow, cheap gas | Cheap gas, real spreads | Deep lending books | Cheap gas, many venues |
+
+## The two comparisons people ask for
+
+- [Sandwich vs flashloan arbitrage](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/compare/sandwich-vs-flashloan/)
+- [A managed platform vs a DIY bot](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/compare/managed-vs-diy-bot/)
+
+## How to choose honestly
+
+If you have little capital and cheap gas, flashloan arbitrage or agents. If you hold stables and want a fixed discount, liquidation. If you have infrastructure and can eat races, sandwiches. Most people should paper all four for a week before committing.
+
+## What the comparison hides
+
+- The outbid rate per pool — the same strategy on two pools is two different businesses.
+- The RPC quality you have. Latency is worth more than any parameter.
+- Your own discipline about the profit floor when gas spikes.
+
+[Strategy hub](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/strategies/) — Open the strategy hub and pick one.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/compare/managed-vs-diy-bot/ -->
+# Managed platform vs DIY bot
+
+A DIY bot gives you the last millisecond and full control. A managed platform gives you a working bot today. The trade is real: latency and control against time and maintenance.
+
+|  | DIY bot | Managed platform |
+|---|---|---|
+| Time to first bot | Days to weeks | Minutes |
+| Latency ceiling | Your node and your block builder | Shared relay, good but not best |
+| Maintenance | You: forks, routers, gas, RPC | Vendor |
+| Custom logic | Unlimited | SDK on Scale |
+| Cost | Node, RPC, engineering time | Plan fee |
+| Failure mode | You debug it at 3am | You report it |
+
+## You should DIY if
+
+- You need sub-50 ms latency and run your own node.
+- Your strategy is unusual enough that no preset fits.
+- You already maintain a searcher and only want another venue.
+
+## You should use a platform if
+
+- You want to learn the strategies on real data first.
+- You cannot commit to node upkeep and router forks.
+- You need the ledger, the guards and the relay more than the last millisecond.
+
+## The middle ground
+
+Start on a platform to learn which strategy and pool are worth it. If the ledger says you are losing to latency rather than to gas, that is the signal to move to your own infrastructure — not before.
+
+## What a platform cannot fix
+
+A bad pool. If the pool is over-arbed or the flow is thin, no dashboard will make a bot profitable there. The pool choice is the largest single variable and it stays yours.
+
+[Security](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/security/) — Read the security model before you connect a wallet.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/compare/sandwich-vs-flashloan/ -->
+# Sandwich vs flashloan arbitrage
+
+A sandwich takes value from a specific victim and needs speed. A flashloan arb takes value from a spread and needs a route. The first loses races, the second loses to gas. Neither is a better strategy in the abstract.
+
+| Dimension | Sandwich | Flashloan arb |
+|---|---|---|
+| What you need | Low latency, whale flow | A real spread, cheap gas |
+| Competition | Every searcher on the pool | Every arb bot on the route |
+| Capital | Inventory for both legs | Gas only |
+| Loss if you lose | Opportunity | RPC calls |
+| Gas per hit | 180k–260k | 320k–520k |
+| Best chains | BSC, Polygon, Base | Polygon, Base, BSC |
+| Worst chains | Ethereum at low value | Ethereum at low value |
+
+## Where sandwiching wins
+
+Retail-heavy pools with a wide tolerance on a cheap chain. The victim set is large, the value per hit is small but frequent, and gas is a rounding error. BSC and Polygon are where this works with a modest setup.
+
+## Where flashloan arbitrage wins
+
+A pool pair that has drifted and not yet been arbed. The route is measurable, the gas is affordable and the loan needs no capital. It scales better than sandwiching because the size is the loan, not your balance.
+
+## Overlap
+
+The two are not exclusive. A flashloan-backed sandwich is common: the front-run and back-run are funded by a loan so no inventory is needed. ArbAI's creator supports it as a sandwich bot with the loan source enabled.
+
+## The honest recommendation
+
+Start with flashloan arbitrage on Polygon or Base: no capital, atomic failure, and the ledger tells you quickly whether the route exists. Add sandwiching on BSC once you know your latency is good enough to win races.
+
+[Full comparison](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/compare/) — Compare all four strategies.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/contact/ -->
+# Contact
+
+One address routes to four queues: support, security, legal and abuse. Put the queue in the subject line so it is triaged correctly.
+
+## Queues
+
+| Queue | Subject prefix | Target |
+|---|---|---|
+| Support | [support] | 24h on Pro, 4h on Scale |
+| Security | [security] | 2 working days |
+| Legal / DMCA | [legal] | 5 working days |
+| Abuse | [abuse] | 2 working days, same-day for active exhaustion |
+
+## Address
+
+- **Email**: hello@arbai.dev
+- **Security file**: /.well-known/security.txt
+- **Telegram**: t.me/ArbAI
+
+## What to include
+
+- Support: wallet address, bot id, block range. Never the seed phrase.
+- Security: affected URL, wallet if relevant, reproduction steps.
+- Legal: the exact URL and the claim.
+- Abuse: key prefix, observed rate, sample timestamps.
+
+## What support cannot do
+
+- Recover a lost seed phrase.
+- Refund gas paid to a chain.
+- Reverse a landed transaction.
+- Recover tokens sent to a wrong address.
+
+## Before you write
+
+Check the FAQ and the status page. Half of support volume is a stale feed or a paused breaker, and both are answered there.
+
+- [Status](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/status/)
+- [FAQ](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/faq/)
+- [Abuse policy](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/abuse/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/cookies/ -->
+# Cookie policy
+
+Last updated 2026-12-03.
+
+The platform sets two cookies and one localStorage key. There are no advertising cookies and no third-party trackers.
+
+| Name | Type | Purpose | Lifetime |
+|---|---|---|---|
+| arbai_session | Cookie, HttpOnly, SameSite=Lax | Signed-in session reference | 30 days |
+| arbai_prefs | Cookie | Chain and DEX selection, theme | 1 year |
+| arbai_paper | localStorage | Paper-mode flag, per browser | Until cleared |
+
+## What is not used
+
+- Google Analytics or any third-party analytics.
+- Advertising or retargeting pixels.
+- Session recording or heatmaps.
+
+## Clearing them
+
+Clearing arbai_session signs you out. Clearing arbai_paper resets paper mode to on, which is the safe default. Clearing arbai_prefs resets the chain selection.
+
+## Do Not Track
+
+DNT is honoured for the preference cookie only; the session is required to function and is set regardless.
+
+- [Privacy policy](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/privacy/)
+- [Terms](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/terms/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/dexes/ -->
+# DEXs and AMM versions
+
+ArbAI quotes only against venues it can model correctly: Uniswap, PancakeSwap, QuickSwap, SushiSwap, Curve, Balancer, Aerodrome, Camelot, Velodrome, Trader Joe, Pangolin, Biswap and Thena. Each venue is pinned to the chains it actually runs on.
+
+| Venue | Chains | AMM versions |
+|---|---|---|
+| Uniswap | Ethereum, Polygon, Arbitrum, OP, Base, Avalanche | V3, V2 |
+| PancakeSwap | BSC | V3, V2 |
+| QuickSwap | Polygon | V3, V2 |
+| SushiSwap | Ethereum, Arbitrum, OP, Base | V2 |
+| Curve | Ethereum, Polygon | StableSwap |
+| Balancer | Ethereum, Polygon, Arbitrum | Weighted |
+| Aerodrome | Base | V2 (volatile, stable) |
+| Camelot | Arbitrum | V3 |
+| Velodrome | OP | V2 |
+| Trader Joe | Avalanche | V2 (bins) |
+| Pangolin | Avalanche | V2 |
+| Biswap | BSC | V3, V2 |
+| Thena | BSC | V3 |
+
+## Slippage models
+
+Each AMM version gets its own slippage model. V2 slides linearly with trade size against reserves. V3 slides per tick: almost flat inside a tick and violently across one, so the guard is checked against the next tick boundary, not the mid price. StableSwap is modelled as near-flat until the pool goes unbalanced. Trader Joe bins are modelled as a step function.
+
+## Why the list is short
+
+A venue is only added when its pool maths is confirmed against live reserves for 30 days. A DEX with an unusual curve and no public documentation would quote badly and the guard would be meaningless, so it stays off the list until someone models it.
+
+## Requesting a venue
+
+Send the venue, the chain and the factory address through contact. Adds are announced in the changelog.
+
+**Q: Can I force an unsupported DEX?**
+
+A: Not on the hosted platform. The SDK accepts any router address, but the slippage model falls back to V2 and can be wrong on concentrated liquidity.
+
+**Q: Are routers audited?**
+
+A: The venues listed are established protocols with public audits. ArbAI does not audit them and does not custody through them.
+
+[Networks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/) — See each venue in the context of a chain.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/dmca/ -->
+# DMCA
+
+The site's copy is original, but diagrams and quoted protocol parameters can be claimed. Notices go to the agent below.
+
+## Filing a notice
+
+Send all of: the work claimed, the exact URL on this site, your contact details, a good-faith statement, a statement under penalty of perjury that you are authorised, and a physical or electronic signature.
+
+## Agent
+
+- **Agent**: ArbAI Labs, copyright agent
+- **Email**: hello@arbai.dev
+- **Response target**: 5 working days
+
+## Counter-notice
+
+If content was removed wrongly, send a counter-notice with the same elements plus consent to the operator's jurisdiction. Content is restored after 10 working days unless a claim is filed.
+
+## Repeat infringement
+
+Three upheld notices against one account suspend it pending review.
+
+- [Terms](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/terms/)
+- [Contact](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/contact/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/docs/ -->
+# Documentation
+
+ArbAI exposes a JSON API over HTTPS for bot lifecycle, simulation and ledger reads. Authentication is a scoped API key; an SDK wraps it for TypeScript. Every endpoint is idempotent where it matters and returns a request id.
+
+- [Quickstart](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/quickstart/) — Create a key, create a bot, simulate it and read the ledger in under ten minutes.
+- [REST API](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/api/) — The resource map: bots, routes, simulation, ledger, keys. Status codes and error shapes.
+- [SDK](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/sdk/) — The TypeScript client: install, auth, bot lifecycle, agent strategies.
+- [Webhooks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/webhooks/) — Event types, signature verification and at-least-once delivery.
+- [Glossary](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/glossary/) — Terms used across the platform, defined once.
+
+## Base URL and versioning
+
+```
+https://ai-mev-arbitrage.example.com/api/v1
+```
+The version is in the path. Anything may change inside v1 but breaking changes get a new version with 30 days' notice in the changelog.
+
+## Authentication
+
+Send Authorization: Bearer &lt;key&gt;. Keys are scoped: a key can be read-only, can execute, or can administer. Create keys in the dashboard; they are shown once.
+
+## Rate limits
+
+| Plan | Read | Write |
+|---|---|---|
+| Free | 60/min | 10/min |
+| Pro | 600/min | 120/min |
+| Scale | 3,000/min | 600/min |
+
+A 429 carries Retry-After in seconds. Read limits and write limits are counted separately.
+
+## Errors
+
+```
+{
+  "error": {
+    "code": "bot_not_found",
+    "message": "No bot with that id on this account",
+    "request_id": "req_01HX..."
+  }
+}
+```
+Codes are stable strings, not prose. The request id is in the response header and in the log; quote it in support.
+
+## Idempotency
+
+POST requests that create or execute accept Idempotency-Key. A repeated key returns the original response for 24 hours.
+
+## Environments
+
+There is one environment. Simulation is a parameter on the bot, not a separate host.
+
+[Quickstart](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/quickstart/) — Start with the quickstart.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/docs/api/ -->
+# REST API
+
+The API is resource-oriented: bots, their routes, their simulations and their ledger. Every write respects the bot's guards, so an integration cannot exceed them without a PATCH.
+
+## Bots
+
+| Method | Path | Effect |
+|---|---|---|
+| GET | /bots | List bots, filterable by chain and status |
+| POST | /bots | Create a bot (idempotent with a key) |
+| GET | /bots/{id} | One bot with guards and current route |
+| PATCH | /bots/{id} | Change guards, paper flag, pause |
+| DELETE | /bots/{id} | Delete; the ledger stays readable for 90 days |
+
+## Simulation
+
+| Method | Path | Effect |
+|---|---|---|
+| POST | /bots/{id}/simulate | Queue a simulation over a block window |
+| GET | /bots/{id}/simulations | List simulations |
+| GET | /bots/{id}/simulations/{sid} | Summary and per-event rows |
+
+## Ledger
+
+| Method | Path | Effect |
+|---|---|---|
+| GET | /bots/{id}/ledger | Events with running totals |
+| GET | /bots/{id}/ledger?format=csv | CSV export |
+| GET | /accounts/{id}/summary | Roll-up across bots |
+
+## Keys
+
+| Method | Path | Effect |
+|---|---|---|
+| GET | /keys | List keys and scopes |
+| POST | /keys | Create a key; the secret is returned once |
+| DELETE | /keys/{kid} | Revoke immediately |
+
+## Status codes
+
+- **200**: OK
+- **201**: Created
+- **202**: Queued (simulation)
+- **400**: Bad payload — the error names the field
+- **401**: Missing or bad key
+- **403**: Scope or plan does not allow it
+- **404**: Not on this account
+- **409**: Idempotency conflict
+- **429**: Rate limited, see Retry-After
+- **500**: Server error, retry with the request id
+
+## Guard interaction
+
+A PATCH can lower a guard freely. Raising the gas ceiling or the slippage guard returns a preview of the effect on the current route, which you must acknowledge with acknowledge_guard_raise=true.
+
+[Webhooks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/webhooks/) — Set up webhooks for landed and reverted hits.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/docs/glossary/ -->
+# Glossary
+
+Terms as ArbAI uses them, defined once so a page can refer here instead of redefining them.
+
+- **AMM**: Automated market maker. A pool that prices swaps by formula rather than by order book. Version matters: V2 prices linearly with reserves, V3 prices per tick.
+- **Back-run**: The third leg of a sandwich: selling after the victim's swap has moved the price.
+- **Basis point (bps)**: One hundredth of a percent. 50 bps = 0.5%.
+- **Bundle**: An ordered group of transactions that must land together in one block or not at all.
+- **Close factor**: The maximum share of a borrower's debt a single liquidation can repay, typically 50%.
+- **Flashloan**: A loan opened and repaid inside one transaction. Uncollateralised because it cannot exist across blocks.
+- **Front-run**: The first leg of a sandwich: buying before a pending victim swap.
+- **Gas ceiling**: The highest bid a bot will place, in gwei. A hard stop, not a target.
+- **Health factor**: Collateral value weighted by liquidation thresholds, divided by debt. At or below 1.0 a position is liquidatable.
+- **Liquidation bonus**: The discount at which a liquidator receives collateral, typically 5–15%.
+- **MEV**: Maximal extractable value. Value obtainable by choosing transaction order inside a block.
+- **Private relay**: A service that holds a bundle hidden from the public mempool until a block is built.
+- **Profit floor**: The minimum USD value below which a bot skips an opportunity.
+- **Revert breaker**: A guard that pauses a bot after N consecutive reverts.
+- **Slippage guard**: The largest price move a bot will accept on a leg, in bps, checked against the AMM's own model.
+- **Slippage tolerance**: The limit a swapper signs on their own transaction; the ceiling on what can be extracted from them.
+- **Tick**: A discrete price step in a concentrated-liquidity AMM. Slippage jumps at tick boundaries.
+- **Triangle**: A three-token route that closes back at the starting asset inside one chain.
+
+## Terms ArbAI does not use
+
+- "Guaranteed profit" — every strategy loses sometimes.
+- "Passive income" — a bot needs tuning and a gas budget.
+- "Risk-free" — atomic revert bounds loss, it does not remove it.
+
+[Strategies](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/strategies/) — Read the strategy hub with these terms in hand.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/docs/quickstart/ -->
+# Quickstart
+
+This walks the shortest path to a simulated ledger. It is safe: paper mode is on and nothing is broadcast.
+
+1. **Create a key** — Dashboard, Developers, New key. Choose write scope. Copy it — it is shown once.
+2. **Create a bot** — POST /bots with chain, dex, amm, strategy and the guards. Paper is the default.
+3. **Run a simulation** — POST /bots/{id}/simulate with a block window. This replays real blocks against the bot.
+4. **Read the result** — GET /bots/{id}/ledger and GET /bots/{id}/simulations/{sid} for the summary.
+5. **Go live when the ratios are good** — PATCH the bot with paper=false once outbid and revert rates are inside your limits.
+
+## Create the bot
+
+```
+curl -sS https://ai-mev-arbitrage.example.com/api/v1/bots \
+  -H "Authorization: Bearer $ARBAI_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "chain": "bsc",
+    "dex": "pancakeswap-v2",
+    "amm": "v2",
+    "strategy": "sandwich",
+    "gas_ceiling_gwei": 4,
+    "slippage_guard_bps": 50,
+    "profit_floor_usd": 1,
+    "paper": true
+  }'
+```
+## The response
+
+```
+{
+  "id": "bot_7fk2",
+  "chain": "bsc",
+  "status": "paper",
+  "created_at": "2026-12-03T09:14:02Z",
+  "guards": { "gas_ceiling_gwei": 4, "slippage_guard_bps": 50, "profit_floor_usd": 1 },
+  "route": { "quoted_at_block": 41208881, "hops": 2, "expected_gas": 231400 }
+}
+```
+## Simulate
+
+```
+curl -sS https://ai-mev-arbitrage.example.com/api/v1/bots/bot_7fk2/simulate \
+  -H "Authorization: Bearer $ARBAI_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{ "blocks": 2000 }'
+```
+The simulation is queued and usually completes inside two minutes for 2,000 blocks. Poll the simulation id.
+
+## Reading the ledger
+
+The ledger is a list of events with a running summary. GET /bots/{id}/ledger?format=csv returns the same rows as the CSV export.
+
+> Paper is a field, not a mode switch. paper=false starts broadcasting on the next block. Set the profit floor before you flip it.
+
+[API reference](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/api/) — Read the full endpoint map.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/docs/sdk/ -->
+# SDK
+
+The SDK is a thin typed client over the same REST API. It adds retries with jitter, idempotency keys by default and the strategy interface used by agents.
+
+## Install
+
+```
+npm i @arbai/sdk
+```
+## Authenticate
+
+```
+import { ArbAI } from '@arbai/sdk';
+const ai = new ArbAI({ key: process.env.ARBAI_KEY });
+```
+## Lifecycle
+
+```
+const bot = await ai.bots.create({
+  chain: 'bsc', dex: 'pancakeswap-v2', amm: 'v2', strategy: 'sandwich',
+  gasCeilingGwei: 4, slippageGuardBps: 50, profitFloorUsd: 1, paper: true
+});
+
+const sim = await ai.bots.simulate(bot.id, { blocks: 2000 });
+const ledger = await ai.bots.ledger(bot.id);
+console.log(ledger.summary);
+```
+## Retries
+
+The client retries 429 and 5xx with exponential backoff and honours Retry-After. Retries reuse the idempotency key, so a duplicated create is not a duplicated bot.
+
+## Errors
+
+```
+try {
+  await ai.bots.patch(bot.id, { gasCeilingGwei: 40 });
+} catch (e) {
+  if (e.code === 'guard_raise_unacknowledged') {
+    await ai.bots.patch(bot.id, { gasCeilingGwei: 40, acknowledgeGuardRaise: true });
+  }
+}
+```
+## Types
+
+Chain and DEX names are unions of the supported values, so a typo fails at compile time. AMB version is tied to the DEX in the type, so a V2-only venue cannot be given a V3 guard silently.
+
+[Agent SDK](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/arbitrage-agents/agent-sdk/) — Write a custom strategy with the strategy interface.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/docs/webhooks/ -->
+# Webhooks
+
+Webhooks post bot events to your URL. Delivery is at-least-once and signed; deduplicate on the event id and verify the signature before parsing.
+
+## Events
+
+| Event | Fires when |
+|---|---|
+| bot.landed | A hit landed and the ledger row is final |
+| bot.reverted | An attempt reverted |
+| bot.paused | A guard tripped the breaker |
+| bot.resumed | The breaker cleared |
+| simulation.complete | A simulation finished |
+
+## Payload
+
+```
+{
+  "id": "evt_01HX...",
+  "type": "bot.landed",
+  "created_at": "2026-12-03T09:20:11Z",
+  "bot_id": "bot_7fk2",
+  "chain": "bsc",
+  "net_usd": 4.18,
+  "tx": "0x9c..."
+}
+```
+## Signature
+
+The X-ArbAI-Signature header is t=&lt;unix&gt;,v1=&lt;hex&gt;, an HMAC-SHA256 over t + '.' + body with your endpoint secret. Reject anything older than five minutes.
+
+```
+const sig = req.headers['x-arbai-signature'];
+const [t, v1] = sig.split(',').map(s => s.split('=')[1]);
+const expected = crypto.createHmac('sha256', SECRET).update(`${t}.${req.rawBody}`).digest('hex');
+if (expected !== v1) return res.status(401).end();
+```
+## Retries
+
+A non-2xx response is retried six times with backoff over about an hour, then dropped. The event stays readable in the dashboard for seven days.
+
+## Deduplicate
+
+Delivery can repeat. Key on event.id and ignore a repeat. Do not key on the transaction — one bundle can produce several events.
+
+[API](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/api/) — See the endpoint that lists events.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/editorial/ -->
+# Editorial policy
+
+Every page that names a number says where it comes from. Simulated figures are labelled as simulated. Ranges are ranges because the variable moves.
+
+## Sourcing
+
+- Protocol parameters come from the protocol's own documentation.
+- Gas bands come from route length and a live oracle, never from a rounded anecdote.
+- Feed figures are DexScreener's, quoted as snapshots.
+- Simulated dashboard figures are labelled wherever they appear.
+
+## Updates
+
+Pages carry a date. Gas tables, venue lists and protocol parameters are rechecked monthly. A page older than 90 days on one of those topics is flagged for review.
+
+## Corrections
+
+A wrong number is corrected on the page and noted in the changelog when it changed a decision. Corrections are not silently rewritten.
+
+## What is not claimed
+
+- Guaranteed returns.
+- A single best strategy.
+- "Risk-free" anything.
+
+- [About](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/about/)
+- [Changelog](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/changelog/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/faq/ -->
+# Frequently asked questions
+
+The questions that come up most, grouped. Short answers here; the linked page carries the detail.
+
+## Cost and plans
+
+**Q: Is the free plan really free?**
+
+A: Yes, forever, with no card. It includes the creator, the feed, all seven chains read-only and unlimited paper bots.
+
+**Q: What does Pro unlock?**
+
+A: Live execution on three chains, the private relay, session keys and 10 live bots.
+
+**Q: What is the Scale profit fee?**
+
+A: 0.9% of realised profit, computed row by row from the ledger. It is not charged on simulated PnL.
+
+**Q: Do I pay gas on top?**
+
+A: Yes. Gas goes to the chain, not to ArbAI. The gas ceiling caps it per hit.
+
+**Q: Can I change plan mid-month?**
+
+A: Yes. An upgrade is prorated; a downgrade takes effect at the period end.
+
+## Custody and safety
+
+**Q: Does ArbAI hold my funds?**
+
+A: No. Execution is from your own wallet and approvals are exact-amount by default.
+
+**Q: Do you need my seed phrase?**
+
+A: Never. Only a wallet connection.
+
+**Q: What can a stolen device do?**
+
+A: Start and stop bots and burn gas within your ceiling. It cannot move tokens out.
+
+**Q: How do I revoke access?**
+
+A: Revoke the session key and the approval from the wallet page, or let the key expire.
+
+## Strategies
+
+**Q: Which strategy should I start with?**
+
+A: Flashloan arbitrage on a cheap chain — no capital, atomic failure. See the comparison.
+
+**Q: Do I need capital?**
+
+A: For flashloan arbitrage, only gas. Sandwiching needs inventory; liquidation needs the debt asset.
+
+**Q: Are the demo numbers real?**
+
+A: No — the feed is real, the PnL and MEV panels are simulated and labelled.
+
+**Q: Can a bot run unattended?**
+
+A: Yes, with a gas ceiling, profit floor and revert breaker set. Check the ledger weekly.
+
+## Chains and venues
+
+**Q: Which chains are supported?**
+
+A: Seven EVM chains: Ethereum, BSC, Polygon, Arbitrum, OP, Base and Avalanche.
+
+**Q: Why is a DEX missing?**
+
+A: It is only added when its pool maths is confirmed for 30 days. See the venue list.
+
+**Q: Are testnets supported?**
+
+A: Sepolia and Base Sepolia in paper mode only.
+
+**Q: Can a bot span chains?**
+
+A: Not a single bot. An agent can route across chains, one bot per leg.
+
+## Execution
+
+**Q: What is paper mode?**
+
+A: A replay of real blocks with no broadcast. It is the default for a new bot.
+
+**Q: Why did my bot pause?**
+
+A: The revert breaker tripped after five consecutive reverts. Resume it after checking the pool.
+
+**Q: Why no hits at all?**
+
+A: Usually a profit floor above the pool's value, or a gas ceiling under the chain median.
+
+**Q: Can I export the ledger?**
+
+A: Yes, as CSV from the bot page or the API.
+
+## Billing and account
+
+**Q: How do I pay?**
+
+A: Crypto or a hosted checkout. No card is stored.
+
+**Q: Can I get a refund?**
+
+A: Within 14 days of first payment, once per account. See refunds.
+
+**Q: Do you invoice?**
+
+A: Scale can be invoiced monthly on request.
+
+**Q: Can I delete my account?**
+
+A: Yes, by request. Ledger rows are kept 24 months for tax.
+
+## Technical
+
+**Q: Is there an API?**
+
+A: Yes, with scoped keys. Start at the docs.
+
+**Q: Do you have an SDK?**
+
+A: TypeScript only, and a strategy interface for agents.
+
+**Q: What RPC do you use?**
+
+A: A fallback chain of public endpoints, or yours on Pro and above.
+
+**Q: What is the fee model on the API?**
+
+A: Plan limits per key; read and write counted separately.
+
+## Legal
+
+**Q: Is ArbAI regulated?**
+
+A: It is software, not a broker. See risk and legal.
+
+**Q: Is there an entity?**
+
+A: ArbAI Labs, a demo entity on an example domain.
+
+**Q: Where are the terms?**
+
+A: Here.
+
+**Q: How do I report a copyright claim?**
+
+A: Through DMCA.
+
+[Contact](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/contact/) — Something not answered? Write to a named queue.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/features/ -->
+# What the platform actually does
+
+ArbAI is a dashboard, a simulator and a relay in one page. The bot creator builds a strategy from six controls; the live feed shows what the chain is doing right now; the guards decide when a bot stops.
+
+## Bot creator
+
+Six inputs, one deployment. Chain, DEX, AMM version, strategy, gas ceiling and slippage guard. The creator previews the route, the expected gas and the break-even move before anything is broadcast.
+
+## Live on-chain feed
+
+Real swaps from the public DexScreener API, refreshed every 15 seconds, for the DEX you selected. Price, 24h volume, transaction count and direction. No key, no login.
+
+## Guards
+
+| Guard | What it does | Default |
+|---|---|---|
+| Gas ceiling | Hard cap on the bid, in gwei | Chain median × 1.5 |
+| Slippage guard | Skips a route whose slippage exceeds the cap | 30 bps |
+| Profit floor | Skips opportunities below this USD value | $0.50 |
+| Revert breaker | Pauses the bot after N consecutive reverts | 5 |
+| Route allow-list | Only trades pairs on the list | Off |
+| Paper mode | Simulates every hit, broadcasts none | On for new bots |
+
+## Multi-chain
+
+Seven EVM chains, one dashboard: Ethereum, BNB Smart Chain, Polygon PoS, Arbitrum One, OP Mainnet, Base and Avalanche C-Chain. A bot is scoped to one chain at a time; agents can span chains through the route scorer.
+
+## Accounting
+
+Each bot keeps its own ledger: realised profit, gas spent, reverts, win rate and the pairs it touched. Export is CSV. The ledger is what the Scale profit fee is computed from, so it is the same number you see and the one you are billed on.
+
+## What ArbAI does not do
+
+- It does not hold your funds — execution is from your own wallet.
+- It does not run your node — RPC is your own endpoint or a public one.
+- It does not invent prices — quotes come from pool state, and the feed comes from DexScreener.
+- It does not promise profit — the demo numbers are simulated and labelled.
+
+**Q: Which features need a paid plan?**
+
+A: Simulation, the creator, the feed and every guard are free. Live broadcast, private relay and multi-chain agents need Pro or Scale.
+
+**Q: Can I import a bot configuration?**
+
+A: Yes — a bot exports as JSON and imports into another wallet or chain, with the chain-specific fields blanked for review.
+
+**Q: Are guards on by default?**
+
+A: Paper mode is on for new bots and the revert breaker is on. Gas ceiling and slippage have conservative defaults; the allow-list is opt-in.
+
+[Open the bot creator](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/#cross-slot) — Try the six controls in the creator on the home page.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/flashloan-arbitrage/ -->
+# Flashloan arbitrage bots
+
+A flashloan arbitrage bot borrows a large amount inside one transaction, buys on a cheap venue, sells on a dear one, repays the loan plus fee, and keeps the difference. If the route is not profitable at execution, the transaction reverts and no debt is taken on.
+
+## Why it is the lowest-risk strategy on paper
+
+- No collateral — the loan is repaid inside the same transaction or it never existed.
+- Atomic — a bad route reverts instead of leaving you long.
+- Size is limited by the pool, not by your balance.
+- Profit and loss are both bounded by the transaction.
+
+## Where the risk actually sits
+
+| Risk | Mechanism | Mitigation |
+|---|---|---|
+| Loan fee | 0.05–0.09% on most sources | Model it in the route, never assume zero |
+| Gas on revert | Rejected routes are still simulated on RPC | Profit floor and a revert breaker |
+| Slippage on exit | The second leg moves against you | Slippage guard, exit-first sizing |
+| Sandwich on the exit | A searcher front-runs your sell | Private relay for large routes |
+| Router bug | Approval or callback error | Exact-amount approvals, audited routers |
+
+## Route maths
+
+A route is profitable when the sell price exceeds the buy price by more than the loan fee, the pool fees on both legs, the gas and the slippage. The bot solves for size where marginal profit equals marginal cost — usually well under the pool's maximum, because slippage grows faster than price advantage.
+
+## Gas bands
+
+A three-hop route costs 320k–520k gas: three swaps plus the loan open and close. At 40 gwei on Ethereum that is $40–$65, so a route must clear roughly $90 gross before it is worth taking. On Polygon or Base the same route is under $2, which is why small triangles are viable there and not on Ethereum.
+
+## Setting one up safely
+
+1. **Pick a triangle** — Three tokens, two or three venues, all with real depth. The bot scores the triangle continuously.
+2. **Model the fee** — Set the loan source and its fee in the bot. Do not leave it at zero — the route will look profitable when it is not.
+3. **Paper for two weeks** — Watch which routes land and which revert. Export the ledger and check the ratio.
+4. **Go live with a floor** — A profit floor above gas plus fees. Raise it when gas spikes.
+
+## Deep pages
+
+- [Loan sources compared: Aave, Balancer, Uniswap, dYdX](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/flashloan-arbitrage/loan-sources/)
+- [Atomic revert: why a failed route costs nothing on-chain](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/flashloan-arbitrage/atomic-revert/)
+
+**Q: Do I need capital?**
+
+A: Only gas. The loan is the trading capital and it is never held.
+
+**Q: What is the largest loan?**
+
+A: Whatever the source pool holds and the route can absorb. Most routes size to a fraction of pool depth because slippage limits returns.
+
+**Q: Is flashloan arbitrage still profitable?**
+
+A: In competitive pairs, less so every year. It survives on cross-venue inefficiency, new pools and cheap-gas chains, and it disappears when bots converge on a route.
+
+**Q: Can a flashloan be sandwiched?**
+
+A: Yes, on the exit leg. That is the main way a flashloan bot loses money it did not plan to lose.
+
+[Create an arb bot](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/#cross-slot) — Create an arbitrage bot and paper a triangle.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/flashloan-arbitrage/atomic-revert/ -->
+# Atomic revert
+
+If a flashloan route cannot repay the loan plus fee at execution, the whole transaction reverts: the loan never existed, the swaps never happened, nothing was spent on-chain. The loss is bounded to the RPC work and the missed block.
+
+## What atomicity guarantees
+
+- The loan is never outstanding between blocks.
+- A partially executed route cannot exist.
+- A price move against you reverts the bundle instead of leaving you long.
+- Gas is only paid when the route lands.
+
+## What it does not guarantee
+
+| Cost | Where it lands | Size |
+|---|---|---|
+| RPC simulation | Your endpoint quota | One call per candidate route |
+| Latency | Opportunity | Every reverted block |
+| Missed hits | Ledger | The routes you did not take |
+| Approval gas | On-chain, once per asset | 21k per approval, not per hit |
+
+## Why a revert breaker matters
+
+A bot that reverts 400 times an hour is burning RPC quota and its own patience. The revert breaker pauses it after five consecutive reverts and resumes after the next block with a fresh quote. Consecutive reverts usually mean the pool moved, the fee changed or the route is dead.
+
+## The honest framing
+
+Atomic revert makes flashloan arbitrage cheap to learn and cheap to run badly. It does not make it profitable. Profit comes from route discovery and gas discipline, and a bot with a permissive profit floor can land hundreds of tiny winning routes and still lose money to gas.
+
+## Reading a revert-heavy ledger
+
+A high revert rate with a positive net is fine on a cheap chain. On Ethereum, if more than about 60% of attempts revert, the route is too thin to cover the gas of the rare wins — raise the profit floor or move the bot.
+
+[Compare strategies](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/compare/sandwich-vs-flashloan/) — Compare flashloan arbitrage against the other three strategies.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/flashloan-arbitrage/loan-sources/ -->
+# Loan sources compared
+
+Flashloans are not free money. Each source has a fee, a cap and a callback signature, and the fee decides whether a route clears. ArbAI models the fee per source; leaving it at zero makes routes look profitable when they are not.
+
+## The sources
+
+| Source | Fee | Cap | Chains |
+|---|---|---|---|
+| Aave V3 | 0.05% | Pool liquidity per asset | Ethereum, Polygon, Arbitrum, OP, Base, Avalanche |
+| Balancer V2 | 0% (weighted pools) | Pool balance | Ethereum, Polygon, Arbitrum |
+| Uniswap V3 | Pool fee tier (5–100 bps) | Pool balance | All supported chains |
+| dYdX Solo | 0% | Market liquidity | Ethereum mainnet only |
+
+## Zero-fee is not free
+
+Balancer and dYdX charge no fee but still cost gas to open and close, and Balancer pools can be thin. A route that clears by $2 on a zero-fee loan can still lose money once the two swaps' gas is counted.
+
+## The callback matters
+
+Each source calls back into the borrower contract with a different signature and a different repayment expectation. A bot bound to Aave's interface will not open a Balancer loan. ArbAI compiles the callback per source per bot, so the source is a bot setting, not a code decision.
+
+## Which to choose
+
+- Aave V3 — the default when liquidity is deepest and 5 bps is inside the spread.
+- Balancer — worth it when the route margin is under 5 bps and the pool has depth.
+- Uniswap V3 — when the route already trades that pool, so the loan and the swap are one action.
+- dYdX — Ethereum only, for routes that need a very large single-asset loan.
+
+## A note on approvals
+
+Every source needs an exact-amount approval on the token. Approve per asset once and reuse the allowance, or let the bot re-approve per execution at extra gas.
+
+[Atomic revert](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/flashloan-arbitrage/atomic-revert/) — Read why a failed route costs nothing on-chain.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/glossary/ -->
+# Glossary
+
+One definition per term, in the sense this site means it. If a term is used loosely elsewhere, the strict meaning is the one applied in the docs and the bot creator.
+
+## Trading and MEV
+
+- **MEV**: Maximal extractable value: profit available to whoever controls transaction ordering in a block.
+- **Front-run**: A transaction placed before a known pending transaction to move the price it will pay.
+- **Back-run**: A transaction placed immediately after a known one to capture the price it moved.
+- **Sandwich**: A front-run and a back-run around the same victim swap, capturing the slippage the victim would have paid.
+- **Victim**: The transaction being front-run. The sandwich trades against it, not alongside it.
+- **Bundle**: An ordered group of transactions submitted together so they land in the same block, all or nothing.
+- **Searcher**: The operator that builds bundles. ArbAI users are searchers, competing on latency and bid.
+- **Relay**: A service that forwards bundles straight to block builders, skipping the public mempool.
+- **Revert**: A transaction that fails after execution and costs gas while changing no state.
+
+## Arbitrage and lending
+
+| Term | Meaning |
+|---|---|
+| Arbitrage | Buying on one venue and selling on another for a price difference. |
+| Triangle | A three-leg route (A→B→A) that returns to the start asset. |
+| Flashloan | An uncollateralised loan inside one transaction, repaid before it ends or the whole call reverts. |
+| Liquidation | Closing an under-collateralised borrowing position for a protocol bonus. |
+| Health factor | Collateral value ÷ debt value, weighted by liquidation thresholds. Below 1 the position is liquidatable. |
+| Close factor | The share of a borrower's debt one liquidation call may repay. |
+| Bonus | The protocol-set reward paid to a liquidator, taken from the seized collateral. |
+| Bad debt | Debt left uncovered after a liquidation in a deep price gap. |
+| Slippage | The difference between expected and executed price on a swap. |
+| Price impact | How far your own order moves the pool price. |
+
+## Gas and units
+
+- **Gas**: The unit of computational work. Price × units = what you pay.
+- **Gas ceiling**: The maximum gas price a bot will pay for a hit; above it, it skips.
+- **Gwei**: A billionth of the native token; the usual gas-price unit.
+- **bps**: Basis points: one hundredth of a percent. 100 bps = 1%.
+- **Profit floor**: The minimum net (after gas) a bot accepts before it fires.
+- **Outbid rate**: How often another searcher won the same victim. Lower is better.
+
+## Platform terms
+
+- **Paper mode**: Replays real blocks, records intended actions, broadcasts nothing.
+- **Session key**: A scoped signing key the browser holds so the wallet need not approve every hit.
+- **Non-custody**: Funds stay in your wallet; ArbAI never holds them.
+- **Agent**: A goal-driven loop that searches, scores and executes candidate routes.
+- **Ledger**: The per-bot record of every row, paper or live, exportable as CSV.
+
+> Strict meanings matter. A bot configured against a loose meaning of "profit" will fire on gross and eat the gas.
+
+[Docs glossary](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/glossary/) — See the terms used in context in the developer docs.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/guides/ -->
+# Field guides for real deployments
+
+Eight guides in the order you need them: paper a bot, read its ledger, set a ceiling, pick a pool, approve safely, move chains, get a private RPC, audit a route. Each one is a procedure, not an essay.
+
+- [Run your first paper bot](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/run-your-first-paper-bot/) — Paper mode replays real blocks so you see every hit, every revert and every outbid before any gas is spent. The complete first-week procedure.
+- [Read a bot ledger honestly](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/read-a-bot-ledger/) — Attempts, landed, outbid, reverted, gross, gas, net and drawdown. Which ratios matter, which are noise, and the two that decide whether a bot stays on.
+- [Set a gas ceiling](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/set-a-gas-ceiling/) — The gas ceiling is the hardest guard on a bot. How to derive it from the chain's median, the value at stake and the outbid rate — per chain, with numbers.
+- [Choose a pool worth running](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/choose-a-pool/) — Depth, flow, fee tier, tolerance distribution and competition. The five pool tests, and why a deep pool is usually a bad pool for a new bot.
+- [Approve a token safely](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/approve-a-token-safely/) — Exact-amount approvals, allowance reuse, revocation and the wallet switches that control it. Why an infinite approval is a standing risk.
+- [Move a bot between chains](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/move-a-bot-between-chains/) — Export, review, adjust and re-paper. The fields that do not transfer, the ones that silently break, and the safe sequence.
+- [Use a private RPC](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/use-a-private-rpc/) — Why public RPC is the first thing a serious bot outgrows, what a private endpoint buys, and the two ways it fails.
+- [Audit a route](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/audit-a-route/) — Depth on both venues, fee tiers, loan fee, gas, slippage at size and the block the quote came from. Seven checks that catch a route a bot thinks is profitable.
+
+## Reading order
+
+A new bot should follow the order above exactly. The ledger guide matters before the gas guide, because a bot with a bad pool cannot be fixed by a better ceiling.
+
+## What none of them fix
+
+- A dead pool.
+- Your own latency to a builder.
+- A wallet with no gas.
+
+[Paper mode](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/run-your-first-paper-bot/) — Start with the paper-mode guide and a cheap chain.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/guides/approve-a-token-safely/ -->
+# Approve a token safely
+
+A bot needs an allowance to swap. ArbAI requests an exact amount by default. Infinite approvals save gas but leave a standing allowance that a router bug or a stale contract can draw on later.
+
+## Procedure
+
+1. **Pick the approval mode** — Exact-amount (default) or infinite (per-wallet switch on Pro).
+2. **Approve the minimum** — For a first bot, approve only the amount of one hit at your size.
+3. **Reuse where possible** — An arb bot on the same pair reuses the allowance; re-approving every execution costs 21k gas each time.
+4. **Review approvals monthly** — The wallet page lists every live allowance with the spender and the remaining amount.
+5. **Revoke what you do not use** — Set to zero from the wallet page; there is no fee beyond gas.
+
+## What an allowance is
+
+An ERC-20 allowance lets a spender address move up to N tokens from your wallet without another signature. The bot's router is the spender. An exact-amount approval expires when the amount is used up.
+
+## The trade
+
+| Mode | Gas | Risk |
+|---|---|---|
+| Exact amount | 21k per approval | Bounded — a bug can only take what is approved |
+| Infinite | 21k once | Unbounded until revoked — anything with the allowance can drain the token |
+
+## The number that matters
+
+Approve for one hit's worth at your size, not the whole balance. A flashloan arbitrage bot needs no user capital at all, so its approval can be tiny.
+
+## Revocation
+
+Revoke from the wallet page, or set the allowance to 1 wei as the standard trick if the token does not support zero. Revocation costs gas — do it in a cheap window.
+
+## Questions
+
+**Q: Do I approve every pair?**
+
+A: No. An approval is per token, not per pair. Approve the token you trade and the bot reuses it on every pair that token appears in.
+
+**Q: What if a token has a fee on transfer?**
+
+A: Approvals still work, but the transferred amount is less than approved. The bot sizes against the net amount.
+
+[Guide index](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/) — All eight guides, in reading order.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/guides/audit-a-route/ -->
+# Audit a route
+
+A route quote is a model, not a fact. Before you raise a bot's size onto a route, check the inputs the model used — especially depth, which is what makes a small profitable route fail at scale.
+
+## Procedure
+
+1. **Check the block of the quote** — A quote older than three blocks on a fast chain is stale; re-quote.
+2. **Check depth on the exit venue** — The exit is where slippage lands. Depth above 20× route size or drop the route.
+3. **Check both fee tiers** — Total fee on the two legs should be under half the spread at the minimum.
+4. **Check the loan fee** — A 5 bps Aave fee against a 7 bps spread leaves 2 bps before gas.
+5. **Check gas in USD** — Route length × current gas price. If gas is more than a third of the spread, the route is marginal.
+6. **Check the slippage model** — V3 needs tick-boundary checks, bins need step checks, StableSwap needs imbalance checks.
+7. **Check the exit for competition** — Landed-to-outbid on the exit pool. A hot exit pool closes the route before you land.
+
+## Why depth is the trap
+
+A bot quotes a route at the size you gave it and reports it profitable. Raise the size and the same route loses. The quote is correct at the size; the profitability is not scale-invariant.
+
+## The arithmetic
+
+Spread must exceed loan fee + two pool fees + gas + slippage at size. At 20 bps spread, 5 bps loan and 10 bps of fees, the spread is gone before gas — the route needs a wider spread or lower fees, not a bigger loan.
+
+## When a route is worth a manual look
+
+- Net above five times gas.
+- Depth above 20× size on the exit.
+- Exit pool outbid rate under 40%.
+- Both venues modelled with the right AMM version.
+
+## A route that fails one check
+
+Do not lower the guard to make it pass. Lower the size or pick another exit venue.
+
+## Questions
+
+**Q: Can the bot re-check automatically?**
+
+A: Yes — on Scale, the guard set can include a depth re-check at submission.
+
+**Q: What is a reasonable spread?**
+
+A: Above 40 bps on a two-hop route at affordable gas; below that, fees eat it.
+
+[Guide index](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/) — All eight guides, in reading order.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/guides/choose-a-pool/ -->
+# Choose a pool worth running
+
+Pool choice is the largest single variable in whether a bot makes money, and it is the one most people pick by fame. A famous pool is deep and contested; a good pool for a new bot is busy but not saturated.
+
+## Procedure
+
+1. **Check depth against size** — Depth should be at least 10× your intended size on an arb route, 20× ideally.
+2. **Check flow** — Transactions in the trailing 24 hours. A quiet pool is cheap to quote and rarely pays.
+3. **Check the fee tier** — A 30 bps pool eats more of an arb than a 5 bps pool. For triangles, prefer the lowest tier that has depth.
+4. **Check the tolerance distribution** — For sandwiching, high tolerance victims. A pool of tight-tolerance router traffic pays less.
+5. **Check competition** — Number of distinct searchers landing in the pool over seven days. Above ten on a small pool, look elsewhere.
+
+## Why deep pools are hard
+
+Depth cuts price impact, which cuts extraction. A $50M pool barely moves on a $5,000 swap, so the victim's slippage tolerance is the only margin, and every bot in DeFi is watching it.
+
+## The middle-depth sweet spot
+
+For a new bot, a pool with $1M–$10M of depth and steady retail flow gives enough move to extract and few enough searchers to win. That is the band to look in first.
+
+## Signals a pool is saturated
+
+- Your paper ledger shows outbid above 60%.
+- Gross per landed hit falls week over week at constant gas.
+- The same three addresses land nearly every hit.
+
+## When to leave a pool
+
+When net falls under twice gas for three consecutive weeks. That is not a tuning problem — it is a pool whose edge has been competed away.
+
+## Questions
+
+**Q: Can I use a pair address instead of a name?**
+
+A: Yes, on Pro and above a pair can be pinned by address so a created token is not confused with a namesake.
+
+**Q: Do stable pairs ever pay?**
+
+A: Rarely for sandwiches — the price barely moves. They can pay as one leg of a stable triangle.
+
+[Guide index](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/) — All eight guides, in reading order.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/guides/move-a-bot-between-chains/ -->
+# Move a bot between chains
+
+A bot configuration exports as JSON and imports elsewhere, but a chain change is not a copy: gas units, token decimals, DEX addresses and slippage models all differ. Import and review, never import and start.
+
+## Procedure
+
+1. **Export the bot as JSON** — Wallet page, bot detail, Export.
+2. **Import on the target chain** — Fields that are chain-specific are blanked for review: DEX, pair addresses, gas ceiling.
+3. **Re-pick the venue** — A DEX on one chain does not exist on another. Pick from the target chain's list.
+4. **Rescale the gas ceiling** — Copying a BSC ceiling to Ethereum gives a bot that never lands; the reverse overpays by 50×.
+5. **Re-check the slippage model** — The AMM version may not exist on the target chain — V3 pairs need a different guard than V2.
+6. **Re-paper for a week** — Real blocks on the new chain are not the same blocks. The ledger from the old chain does not transfer evidence.
+
+## Fields that do not transfer
+
+- DEX and venue addresses.
+- Pair addresses (a namesake token on another chain has a different contract).
+- Gas ceiling and tip strategy.
+- Loan source — a source may not exist on the target chain.
+- Slippage guard when the AMM model changes.
+
+## Fields that do transfer
+
+Strategy type, profit floor in USD, revert breaker, route allow-list intent, wallet and approval mode. The intent is portable; the addresses are not.
+
+## Why re-paper
+
+A BSC pool at 3 gwei and an Ethereum pool at 40 gwei are different economics even for the same pair and token. The ledger that justified the bot on chain one has no bearing on chain two.
+
+> Namesake tokens. A token with the same ticker on another chain is a different contract. Confirm the address before importing a pair.
+
+## Questions
+
+**Q: Can one bot run on two chains?**
+
+A: Not a single bot — nonce and gas collide. Two bots, one per chain, or an agent with per-leg bots.
+
+**Q: Does the wallet move too?**
+
+A: No. The wallet must hold the destination chain's native token for gas.
+
+[Guide index](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/) — All eight guides, in reading order.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/guides/read-a-bot-ledger/ -->
+# Read a bot ledger honestly
+
+A ledger with a positive net can still be a losing bot. The ratios underneath tell you whether the net came from an edge or a lucky block.
+
+## Procedure
+
+1. **Read gross and gas before net** — A net of $40 with $38 of gas is a $2 edge. That bot dies on the next spike.
+2. **Check the attempt count** — Attempts per landed hit is the selectivity measure. Fewer attempts per hit means a better profit floor.
+3. **Check the outbid rate** — Outbid divided by attempts. Over 50% on a sandwich bot means the pool is too contested.
+4. **Check the revert rate** — Reverts divided by attempts. On Ethereum above 60% means the route is too thin for the gas.
+5. **Look for drawdown clusters** — Three losing blocks in a row is normal. Ten is a regime change.
+6. **Compare against the profit floor** — If landed hits are mostly at the floor, the bot is finding marginal value only.
+
+## The columns
+
+| Column | Meaning | Good direction |
+|---|---|---|
+| Attempts | Candidate routes quoted | Context for every other column |
+| Landed | Bundles that included | Up |
+| Outbid | Lost to another searcher | Down |
+| Reverted | Simulated and rejected | Down on expensive chains |
+| Gross | Extracted value before cost | Up |
+| Gas | Spent on landed hits | Down relative to gross |
+| Net | Gross minus gas minus fees | Up |
+| Drawdown | Longest run of negative blocks | Short |
+
+## Lucky weeks
+
+A single large victim can carry a week's net on a sandwich bot. Two checks expose it: net per landed hit without the largest hit, and whether the bot still nets when you exclude the top block. If it does not, the edge is one whale, not the bot.
+
+## What a good week looks like
+
+On a cheap chain, a flashloan bot with 300 attempts, 40 landed, a 3% revert rate and a net roughly ten times gas is a reasonable week. On Ethereum, fewer attempts, higher gross per hit, and net at least double gas — otherwise the bot is working for the block builder.
+
+## Questions
+
+**Q: Is a 100% win rate good?**
+
+A: Only if the win rate is measured on landed hits. 100% landed with 5,000 attempts is not selectivity, it is a loose floor.
+
+**Q: How often should I review?**
+
+A: Weekly. Daily review invites tuning inside noise.
+
+[Guide index](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/) — All eight guides, in reading order.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/guides/run-your-first-paper-bot/ -->
+# Run your first paper bot
+
+Paper mode runs a strategy against real blocks and records what it would have done without broadcasting anything. It is the cheapest way to find out whether a pool, a chain and a gas band are worth a real bot.
+
+## Procedure
+
+1. **Pick one chain and one pair** — Start on BSC, Polygon or Base and a pair with steady traffic. Write the pair address down; you will compare it later.
+2. **Create the bot in paper mode** — Leave the paper switch on. Set the gas ceiling to the chain's median and the slippage guard to 50 bps on a V2 pool.
+3. **Let it run for seven days** — Do not tune it every hour — a week of real blocks is the sample. The bot tries, reverts and gets outbid while you sleep.
+4. **Export the ledger** — CSV: attempts, landed, outbid, reverted, gross, gas and net.
+5. **Read the three numbers** — Outbid rate, revert rate and net per landed hit. If outbid is above 50% the pool is too contested; if revert is above 60% on Ethereum, gas is too high.
+6. **Only then go live** — Turn paper off with a profit floor above gas plus fees.
+
+## What paper mode actually does
+
+It replays the last 2,000 blocks, re-quotes every candidate at the state of that block and records a hypothetical execution. It does not use a testnet, so the prices, depths and gas are what really happened.
+
+## Why a week
+
+A day gives you one market regime. A week spans a weekday, a weekend, a gas spike and a quiet night. The rate you measure over a week is the rate you will get, and tuning inside the first day makes it a self-fulfilling sample.
+
+## What to watch for
+
+- A bot that attempts 2,000 times and lands 12 is chasing marginal victims — raise the profit floor.
+- A bot that never reverts on a volatile pool is probably not quoting the pool deeply enough.
+- Outbid rate climbing week over week means new competition arrived; the pool is getting efficient.
+
+## The mistake that wastes the week
+
+Changing the strategy halfway. If you switch from sandwich to arb on day three, the ledger mixes two businesses and no ratio is meaningful. Run one strategy for one week.
+
+## Questions
+
+**Q: Does paper mode cost anything?**
+
+A: No. It runs on the host, uses reads only and broadcasts nothing.
+
+**Q: Can I paper on a testnet?**
+
+A: Yes on Sepolia and Base Sepolia, but prices there are meaningless — use mainnet state for a real sample.
+
+**Q: How many paper bots can I run?**
+
+A: Unlimited.
+
+[Guide index](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/) — All eight guides, in reading order.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/guides/set-a-gas-ceiling/ -->
+# Set a gas ceiling
+
+The gas ceiling is the bid above which the bot stops. It has to be high enough to win races and low enough that a losing hit does not cost more than the win is worth.
+
+## Procedure
+
+1. **Read the chain's median** — From the gas oracle, not from a friend's screenshot. Take the trailing hour's median.
+2. **Start at median × 1.2** — A bid 20% above median wins against unmotivated bots and stays affordable.
+3. **Cap at a fifth of expected value** — If expected extraction is $50, a $10 bid is the ceiling. Above that a win is a loss.
+4. **Raise it only if outbid is high** — If the outbid rate is above 50% and the net is positive, raise by 0.1× median per week.
+5. **Lower it when gas spikes** — During a spike, the median is not a fair price — the ceiling should track the spike or the bot should park.
+
+## Ceilings by chain
+
+| Chain | Median (typical) | Start ceiling |
+|---|---|---|
+| Ethereum | 8–60 gwei | 35–50 gwei |
+| BSC | 0–1 gwei | 3–5 gwei |
+| Polygon PoS | 30–80 gwei | 50–60 gwei |
+| Arbitrum One | 0.01–0.05 gwei | 0.2 gwei |
+| OP Mainnet | 0.01–0.05 gwei | 0.2 gwei |
+| Base | 0.005–0.03 gwei | 0.15 gwei |
+| Avalanche C | 25–60 nAVAX | 60 nAVAX |
+
+## The ceiling is not a bid
+
+The bot bids under the ceiling according to the value at stake; the ceiling is only a stop. A bot that always bids at the ceiling overpays on small victims.
+
+## A ceiling that is too low
+
+A low ceiling is not free: the bot loses races and its outbid rate rises. A ceiling of 10 gwei on Ethereum in a 60 gwei hour means the bot submits into a block with no reason to include it.
+
+> Never set a ceiling you cannot afford. A ceiling applies to every attempt that lands. Check it against the wallet balance, not against the profit forecast.
+
+## Questions
+
+**Q: Can the bot exceed the ceiling?**
+
+A: No. It skips the hit instead.
+
+**Q: Should the ceiling differ per strategy?**
+
+A: Yes — a liquidation bonus is fixed, so its ceiling can be a fraction of the bonus; an arb needs a fraction of the spread.
+
+[Guide index](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/) — All eight guides, in reading order.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/guides/use-a-private-rpc/ -->
+# Use a private RPC
+
+Public endpoints are rate-limited, shared and sometimes seconds behind. A private RPC to the same node software gives you a dedicated view of the chain and is the first upgrade after paper mode.
+
+## Procedure
+
+1. **Measure the public baseline** — Time 100 reads from your public endpoint and note the p95 latency.
+2. **Connect a private endpoint** — Paste your provider URL. ArbAI uses it for reads only; the key never leaves the server session.
+3. **Re-measure** — The same 100 reads on the private endpoint. Compare p50 and p95.
+4. **Keep a fallback** — Two endpoints minimum, on different providers. A dead primary parks the bot instead of erroring into a queue.
+5. **Check the archive requirement** — Simulation against a 2,000-block window needs an archive-capable provider; a pruned node fails at block 90.
+
+## What it buys
+
+|  | Public | Private |
+|---|---|---|
+| Rate limit | Shared, often a few hundred calls/min | Yours |
+| Latency p95 | 500 ms–4 s, variable | 10–100 ms |
+| Reorg view | Whatever the pool has | The node's own view |
+| Archive reads | Rarely | On request |
+
+## What it does not buy
+
+Latency to a block builder. A fast read does not make a fast bundle; that is the relay's job. A private RPC wins races against public-read bots, not against builders.
+
+## Two ways it fails
+
+- Rate limit on the provider side despite paying — check the plan tier against the bot's expected call rate.
+- A pruned node rejecting simulation at the requested block. Test before a live bot.
+
+## Costing it
+
+A bot at 300 attempts an hour with three reads per attempt is 900 calls an hour. Size the provider plan to that, not to your dashboard browsing.
+
+## Questions
+
+**Q: Can I run my own node?**
+
+A: Yes, and on Ethereum it is worth it above roughly 200 attempts an hour. Use the node's own RPC URL.
+
+**Q: Is the key stored?**
+
+A: It is kept in the session only, not in a cookie and not in the static build.
+
+[Guide index](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/) — All eight guides, in reading order.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/how-it-works/ -->
+# How it works
+
+Five stages, and the second one is the one people skip. Paper, then simulate, then execute — a bot that never ran a paper week is a bot flying on confidence.
+
+1. **Connect a wallet** — Read-only at first. Address and chain only; no signature or allowance yet.
+2. **Configure the bot** — Chain, DEX, AMM, strategy, gas ceiling, slippage guard. Paper mode is on by default.
+3. **Paper it** — Real blocks, no broadcast. The ledger fills with attempts, reverts and outbids.
+4. **Simulate a window** — Replay 2,000 blocks and read the ratios. This is the decision point.
+5. **Execute with guards** — Paper off, profit floor set. The bot runs within its ceiling and breaker.
+
+## The pipeline under a landed hit
+
+- Candidate detection — a victim above the size threshold, or a spread above the floor.
+- Route quote — pool state at the latest block, slippage from the AMM's model.
+- Cost check — gas at the live price, fees on both legs, loan fee.
+- Guard check — ceiling, slippage, value.
+- Submission — plain transaction or a bundle to a relay.
+- Ledger row — landed, outbid or reverted, with the cost.
+
+## Where a hit fails
+
+Most fail before submission: the cost check kills them. Of those submitted, some are outbid and some revert at execution when the pool moved. The ledger separates the three so the ratios stay meaningful.
+
+## Accounting
+
+Every row carries gross, gas and net. Scale's fee is computed from the net of landed rows only.
+
+## What the guards protect
+
+| Guard | Protects against |
+|---|---|
+| Gas ceiling | Bidding above what a hit is worth |
+| Slippage guard | Filling a leg at a worse price than modelled |
+| Profit floor | Waiting gas on trivial victims |
+| Revert breaker | Burning RPC after a regime change |
+| Route allow-list | Quoting a pool you have not vetted |
+
+[Paper mode](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/run-your-first-paper-bot/) — Start with the paper-mode guide.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/legal/ -->
+# Legal centre
+
+ArbAI is software, not a fund and not a broker. The policies below say what the software does, what it does not do, and what happens when it fails.
+
+- [Terms of service](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/terms/) — The contract for using the platform, plans and payment.
+- [Privacy policy](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/privacy/) — What is collected, what is not, and how long it is kept.
+- [Risk disclosure](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/risk/) — The specific ways a bot loses money.
+- [Cookie policy](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/cookies/) — The three cookies and the one localStorage key.
+- [Acceptable use](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/aup/) — Rate-limit etiquette, scraping and resale.
+- [Refund policy](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/refund/) — Plan refunds, when they apply and the window.
+- [DMCA](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/dmca/) — Copyright notices and the agent.
+- [SLA](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/sla/) — Scale availability commitment and credits.
+- [Abuse reporting](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/abuse/) — What counts as abuse and how to report it.
+
+## Entity and contact
+
+The platform is operated by ArbAI Labs. Legal notices go to contact and security reports to /.well-known/security.txt.
+
+> Demo entity. ArbAI Labs is a demo entity on an example domain. Nothing here is legal advice and no clause has been tested in court.
+
+## Where to start
+
+Read the risk disclosure before the terms. The risk page explains the money; the terms explain the contract.
+
+[Risk disclosure](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/risk/) — Read the risk disclosure first.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/liquidation-bots/ -->
+# Liquidation bots
+
+A liquidation bot watches a borrower's health factor. When it drops below 1.0, the bot repays part of the debt and receives collateral at a discount — 5–15% depending on the protocol. This is the most conventional of the four strategies and the one with the largest capital requirement.
+
+## The mechanics
+
+- The bot watches collateral value against debt for each open position on a lending market.
+- Below the liquidation threshold, a call becomes valid.
+- The bot repays up to the close factor (normally 50% of the debt).
+- It receives collateral plus the protocol's liquidation bonus, minus a fee to the treasury.
+
+## Discounts and close factors
+
+| Protocol | Bonus | Close factor | Note |
+|---|---|---|---|
+| Aave V3 | 5–15% by asset | 50% | Bonus scales with collateral volatility |
+| Compound V3 | 5–7.5% | 100% of one asset | Single-borrow-asset model |
+| Venus (BSC) | 10% | 50% | Higher bonus, thicker BSC books |
+| Euler V2 | 5–15% | 50–100% | Vault-specific |
+
+## Why it is a gas race
+
+Every liquidation is public at the moment the threshold is crossed, and several bots compute it within the same block. The winner is the highest bid that lands. Profit is fixed by the bonus, so a bot can afford to bid most of the bonus away and still win — which is what a competitive market does to margins.
+
+## Capital
+
+Unlike a flashloan route, a liquidation needs the debt asset up front. A flashloan can fund it (Aave supports liquidation with a flashloan), at the cost of a 5 bps fee and more gas. Either way the capital is committed for the duration of the call.
+
+## Risks
+
+- Gas race — you can win the computation and lose the block.
+- Collateral risk — you receive a volatile asset, not cash.
+- Oracle lag — a stale price can make a position look liquidatable when it is not.
+- Bad debt — in a deep crash, seized collateral may be worth less than the repayment.
+
+## Deep pages
+
+- [Health factor: how to read it and when a call is valid](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/liquidation-bots/health-factor/)
+- [Protocol differences that change the bot's behaviour](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/liquidation-bots/protocols/)
+
+**Q: Who can liquidate?**
+
+A: Anyone. There is no allow-list on Aave or Compound; a valid call from any address with the debt asset is accepted.
+
+**Q: Is liquidation safe?**
+
+A: No. It is bounded on the protocol side but the seized collateral is a volatile asset you then have to manage.
+
+**Q: Can I set a health-factor alert without a bot?**
+
+A: Yes. A watcher alerts at 1.2 and 1.1 without executing anything.
+
+[Create a liquidation bot](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/#cross-slot) — Create a liquidation watcher in paper mode.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/liquidation-bots/health-factor/ -->
+# Health factor
+
+Health factor is the collateral value adjusted for each asset's liquidation threshold, divided by the debt. At 1.0 or below, a position can be liquidated. The bot watches it per position and fires only when the call is valid at execution.
+
+## The formula
+
+Health factor = Σ(collateral × liquidation threshold) ÷ debt. A 1.5 health factor means the collateral could fall 33% before the position is liquidatable. The threshold per asset is set by the protocol's risk parameters, not by the borrower.
+
+## Why the bot uses a margin
+
+Waiting for exactly 1.0 means competing with every other bot at the same instant. A watcher set at 1.05 finds positions a minute or two early, which is enough to prepare the call and price the gas, but not to fire — firing early burns gas on a call that will revert.
+
+## Oracle lag is the trap
+
+The health factor a bot reads comes from an oracle price, and the oracle can lag the market. A position at 1.02 on a stale oracle can already be liquidatable at the true price, so a call lands while the position still looks healthy to every other bot. Equally, a position at 0.98 can revert if the market bounced before the block.
+
+## Reading it in the dashboard
+
+| Band | Meaning | Bot behaviour |
+|---|---|---|
+| Above 1.5 | Safe | Watch only |
+| 1.2–1.5 | At risk | Alert |
+| 1.05–1.2 | Near threshold | Prepare and price the call |
+| Below 1.05 | Imminent | Fire with the current gas bid |
+| Below 1.0 | Liquidatable | Fire now or the race is lost |
+
+## Close factor and partial liquidations
+
+A liquidation does not have to close the whole position. The close factor caps how much of the debt can be repaid in one call — 50% on Aave. A bot can repay the maximum and leave the borrower with a remainder, or repay less to keep the position liquidatable for a second call.
+
+[Protocols](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/liquidation-bots/protocols/) — Compare protocol parameters before you pick a market.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/liquidation-bots/protocols/ -->
+# Protocols
+
+Every lending protocol has its own bonus, close factor, oracle and asset model. A bot tuned for one will not behave the same on another, and the parameters decide whether a call is worth the gas.
+
+## What differs
+
+| Protocol | Model | Bot impact |
+|---|---|---|
+| Aave V3 | Multi-collateral, eMode, 5–15% bonus | eMode positions liquidate with a different threshold |
+| Compound V3 | One borrow asset, 100% close factor | Full-position calls, cheaper per position |
+| Venus | Forked Aave, 10% bonus on BSC | Thicker BSC books, cheaper gas |
+| Euler V2 | Vault-based, variable close factor | Vault-specific parameters, more reading |
+
+## Oracles
+
+Aave and Venus use Chainlink aggregators with heartbeat and deviation guards. Compound uses its own feeds. The index detail matters: an aggregator can be pinned to a single DEX price and lag a wider move, which shifts when a call is valid.
+
+## Collateral you receive
+
+On Aave, up to eight collaterals can back one position and the seized asset is chosen by the borrower's debt mix and the close factor. A bot can be pinned to one collateral to keep the received asset predictable — smaller opportunities, cleaner accounting.
+
+## Which market to start on
+
+Venus on BSC: cheap gas, a high bonus, one collateral per position and a chain with enough flow to see calls weekly. Aave V3 on Arbitrum second — real volume, low gas. Aave on Ethereum only for positions large enough to carry $50 of gas.
+
+[Health factor](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/liquidation-bots/health-factor/) — Read health factor bands and bot behaviour.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/live-feed/ -->
+# Reading the live feed without fooling yourself
+
+The feed shows real swaps on the DEX you selected: pair, price, 24h volume and 24h transaction count, refreshed every 15 seconds from DexScreener's keyless API. It is a market snapshot, not a mempool.
+
+## What each column means
+
+| Column | Source | Read it as |
+|---|---|---|
+| DEX | Your selection | Which venue the row belongs to |
+| Pair | DexScreener base/quote | The two tokens in the pool |
+| Price | DexScreener priceUsd | Pool price in USD at snapshot time |
+| Volume | DexScreener volume.h24 | Trailing 24h traded value |
+| Txns | DexScreener txns.h24.total | Trailing 24h swap count, a rough activity gauge |
+
+## What the feed cannot tell you
+
+- It is not a mempool — a pending transaction does not appear here until it lands.
+- It is a 15-second snapshot, so a sandwich target can be gone before the next refresh.
+- It is aggregated per pair, so individual swaps are not tagged by wallet or size.
+- It cannot price a route: the arb calculator does that against live pool state.
+
+## Reading it usefully
+
+Use volume and transaction count to rank pools by activity, then price direction to see whether the pair is trending. A pool with high transactions and a flat price is being arbed to efficiency already; a pool with high transactions and a drifting price still has room.
+
+## Feeds that fail
+
+DexScreener rate-limits and sometimes returns nulls. The feed keeps the last good rows and marks the source badge with the current venue so you can see when it went stale. If the API fails entirely the panel says so instead of inventing rows.
+
+**Q: Does the feed need an API key?**
+
+A: No. It uses DexScreener's public endpoints, which need no key and set no login.
+
+**Q: Why 15 seconds and not real time?**
+
+A: The public endpoint is cached and rate-limited. 15 seconds is inside the limit and still fast enough to rank pools.
+
+**Q: Can I add my own pair?**
+
+A: On Pro and above, a pair address can be pinned to a feed slot so a bot's target pool is always visible.
+
+[Open the feed](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/#live-feed) — See the feed running next to the creator on the home page.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/mev-sandwich/ -->
+# MEV sandwich bots
+
+A sandwich bot buys immediately before a large pending swap and sells immediately after it. The victim's own price impact pays the bot. Profit is measured in basis points of the victim's trade, so gas and latency decide whether a hit is worth taking.
+
+## The three transactions
+
+- Front-run. The bot buys the base asset in the same pool, pushing the price up.
+- Victim. The pending swap lands at the worse price — the slippage they signed for.
+- Back-run. The bot sells at the raised price and keeps the difference, minus fees and gas.
+
+All three are normally submitted as one bundle so they land in the same block and in that order. If any leg fails, the whole bundle reverts and nothing is spent.
+
+## What decides a win
+
+| Factor | Effect | Typical |
+|---|---|---|
+| Victim size | Sets the ceiling on extracted value | 0.5–3% of pool depth |
+| Slippage tolerance | The victim's own limit; your ceiling | 10–50 bps |
+| Your gas bid | Decides whether you beat other searchers | Median × 1.2–2.0 |
+| Latency to block builder | The other half of the race | Sub-200 ms |
+| Pool fee tier | A cost on both legs | 5–30 bps each leg |
+
+## Gas maths
+
+Two swaps against the victim's route cost 180k–260k gas on a simple pair. On Ethereum at 40 gwei that is 0.007–0.010 ETH, roughly $25–$35 at $3,400 ETH. A victim swapping $4,000 with 30 bps tolerance offers at most about $12 of extractable value, so the hit only works if the bid stays low. On BSC the same hit costs about $0.05, which is why sandwiching is viable at much smaller sizes there.
+
+## The outbid rate is the real number
+
+Sandwiches are public knowledge. For any given victim, several searchers compute the same opportunity. The winner is whoever bids highest and lands first. Over a week of paper running you will see the rate at which a bot would have been outbid — that rate, not the gross profit, is what to plan around.
+
+## Setting one up
+
+1. **Paper the pool** — Pick one pair with steady flow and run the bot in paper mode for a week. Export the ledger.
+2. **Check the outbid rate** — If more than about half of the hits were outbid, the pool is too contested for your latency.
+3. **Set the gas ceiling** — Start at chain median ×1.2. Raising it costs money on every hit, winning or not.
+4. **Turn paper off with a profit floor** — A floor of $1.00 keeps the bot out of hits where gas eats the gain.
+
+## Deep pages
+
+- [How a sandwich executes, step by step](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/mev-sandwich/how-it-works/)
+- [Bundles, private relays and why public mempool bots lose](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/mev-sandwich/bundles-and-relays/)
+- [Protecting your own swaps from being sandwiched](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/mev-sandwich/sandwich-defense/)
+
+## Common questions
+
+**Q: Is sandwiching harmful?**
+
+A: It removes value from the victim's swap, but the victim still gets the swap at a price inside the tolerance they set. It is not theft; it is a cost the victim already accepted.
+
+**Q: Which pairs get sandwiched most?**
+
+A: High-flow pairs with a wide slippage tolerance — mid-cap tokens on router aggregators. Stable pairs have tiny moves and rarely pay.
+
+**Q: Can I sandwich my own swap?**
+
+A: Yes, and it is often rational to. You pay your own gas but avoid a stranger taking the value.
+
+**Q: Does ArbAI need a node?**
+
+A: It needs a low-latency RPC for reads. Private bundle submission goes through the relay, not the node.
+
+[Create a sandwich bot](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/#cross-slot) — Open the creator and set a sandwich bot in paper mode.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/mev-sandwich/bundles-and-relays/ -->
+# Bundles and private relays
+
+A public mempool bot sees your bid the moment you submit it and outbids you. A private relay holds the bundle until the block is built, so the only thing that matters is the bid you already committed.
+
+## What a bundle is
+
+A bundle is an ordered group of transactions that must land together in one block. If any transaction reverts, the whole bundle is discarded. Validators are paid a share of the block's value to include a chosen bundle ahead of others.
+
+## What a relay gives you
+
+|  | Public mempool | Private relay |
+|---|---|---|
+| Visibility of your bid | Immediate | Hidden until the block |
+| Outbid window | Seconds | None after submission |
+| Atomicity | None — legs can land apart | Guaranteed by the bundle |
+| Cost | Gas only | Gas + relay share |
+
+## What a relay does not give you
+
+- It does not make you faster than another searcher who also sees the victim.
+- It does not guarantee inclusion — an uncompetitive bid is dropped.
+- It does not protect against a validator running its own searcher.
+- It does not hide the victim's transaction from anyone else.
+
+## When a relay is worth it
+
+When the value at stake is larger than the relay share plus the gas. On a $200 opportunity a 5% relay share is $10 and the gas is $30: still worth it, because a public bid would be outbid. On a $20 opportunity on BSC, a public bid with cheap gas is often fine.
+
+## Relay selection
+
+ArbAI relays to the builder set with the best inclusion over the trailing 1,000 blocks, per chain, and rotates on misses. Relay choice is automatic on Pro and above; a manual endpoint is available on Scale.
+
+[How it executes](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/mev-sandwich/how-it-works/) — Read the failure modes before you bid.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/mev-sandwich/how-it-works/ -->
+# How a sandwich executes
+
+A sandwich is three transactions in one bundle: buy, then the victim's swap, then sell. Each step has a failure mode. This page walks the sequence so you can see where a bot loses.
+
+## Step 1 — detection
+
+The bot watches for a pending swap above a size threshold on a pool it is pinned to. Size is estimated from the transaction's input amount and the pool reserves; the extractable value is capped by the victim's slippage tolerance, not by their size alone.
+
+## Step 2 — sizing the front-run
+
+The front-run must be big enough to move the price to the victim's limit, and small enough that the exit still clears. Oversizing pushes the victim's fill past their tolerance and the victim's transaction reverts, which reverts the whole bundle. The bot solves for the size that maximises profit inside the tolerance, then rounds down.
+
+## Step 3 — the bid
+
+The bid is set against the value at stake. A $12 opportunity does not justify a 200 gwei bid. The creator's gas ceiling is the hard stop; the bidder stays under it and under a fraction of expected profit.
+
+## Step 4 — back-run and exit
+
+The exit sells the front-run amount back. If the victim's swap consumed a different tick range than modelled — a V3 pool crossing a tick, an aggregator splitting the route — the exit slippage can exceed the guard. The bundle reverts and the bot loses only the RPC work.
+
+## Where sandwiches fail
+
+| Step | Failure | Who pays |
+|---|---|---|
+| Detection | Threshold too low — trivial victims | Gas on every hit |
+| Sizing | Over-size — victim reverts inside the bundle | Nothing on-chain |
+| Bid | Outbid by a faster searcher | Nothing, the bundle is dropped |
+| Exit | Slippage above guard | Nothing on-chain |
+| Timing | Victim lands in a different block | Nothing on-chain, the bundle is stale |
+
+Notice that most failures cost nothing on-chain: the bundle simply does not land. The real cost of a losing sandwich bot is opportunity and RPC latency, not gas burned.
+
+## Reading a sandwich ledger
+
+The ledger records hits attempted, hits landed, gross extracted, gas paid and net. A profitable week has a low attempted-to-landed ratio guard — the guard is what stops the bot chasing marginal victims while gas is high.
+
+[Bundles and relays](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/mev-sandwich/bundles-and-relays/) — See how bundles and private relays change the race.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/mev-sandwich/sandwich-defense/ -->
+# Protect your own swaps
+
+You will be sandwiched less if you cut the value on offer. That means tight slippage, sized trades and, for large orders, a private RPC.
+
+## The tolerance is the ceiling
+
+A sandwich bot can only extract up to your slippage tolerance. Setting 1% on a $5,000 swap offers up to $50. Setting 0.2% offers $10, and the trade may fail if price moves first — a trade-off, not a free lunch.
+
+## What actually helps
+
+| Defence | Effect | Cost |
+|---|---|---|
+| Tight slippage | Caps the extractable value | More reverts on volatile pairs |
+| Price-impact preview | Shows the pool's own move before signing | None |
+| Split the order | Each leg offers less value | More gas, more latency |
+| Private RPC | Bid stays hidden | Relay fee, possible slower landing |
+| Limit order via an AMM | No mempool exposure at all | Fill uncertainty |
+
+## The pattern to avoid
+
+A 2% tolerance on a thin pair with a $10,000 swap. Every searcher sees a fat, easy target, and one of them will take most of it. On thin pairs, tolerance under 0.5% or a limit order is usually better.
+
+## Rollups and the sequencer
+
+On Arbitrum, OP and Base the sequencer orders transactions first-come, so a public mempool race turns into a queue. Sandwiching there is less profitable per hit and, for you, less likely — but the sequencer can still reorder within its window.
+
+## Check it yourself
+
+Compare the pool price before and after your trade. If the execution price is worse than the pool price by roughly the tolerance, you were the victim of someone's sandwich, or of your own price impact on a thin pool.
+
+[Open the creator](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/#cross-slot) — Run a sandwich bot and watch the victims.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/networks/ -->
+# Networks
+
+Seven EVM chains, each with its own gas model, liquidity shape and lending markets. A bot is scoped to one chain; agents can score routes across chains but each hop executes where the liquidity is.
+
+- [Ethereum](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/ethereum/) — Deepest liquidity in DeFi, the most contested mempool, and the highest gas. Private bundle submission is the norm for sandwich and time-sensitive arbs.
+- [BNB Smart Chain](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/bsc/) — Cheap blocks, a large retail flow base and one dominant DEX. Sandwich profit per hit is smaller but gas cost is a fraction of Ethereum's.
+- [Polygon PoS](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/polygon/) — Sub-cent gas makes small-triangle arbitrage viable. Liquidation depth on Venus and Aave-v3-Polygon is concentrated in a handful of assets.
+- [Arbitrum One](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/arbitrum/) — Sequencer-ordered blocks compress the window for sandwiching, but the L1 data fee makes gas estimation a first-class concern.
+- [OP Mainnet](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/optimism/) — Same sequencer trade-off as Arbitrum with thinner books; cross-rollup arbitrage against Base is the more common route than intra-chain sandwiching.
+- [Base](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/base/) — Retail-heavy flow and a single dominant ve(3,3) DEX. Aerodrome's volatile pools produce wide spreads that arbitrage agents pick up quickly.
+- [Avalanche C-Chain](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/avalanche/) — Fast finality and cheap gas, with liquidity concentrated in AVAX and stablecoin pairs. Trader Joe's bin architecture changes how slippage is modelled.
+
+## Gas is the strategy constraint
+
+| Chain | Native | Units | Approx. native cost | Verdict |
+|---|---|---|---|---|
+| Ethereum | ETH | 180k–260k | 0.005–0.011 ETH | Only worth it above ~$200 extracted |
+| BSC | BNB | 180k–260k | 0.00005–0.0001 BNB | Small hits are viable |
+| Polygon PoS | POL | 180k–260k | 0.01–0.03 POL | Small hits are viable |
+| Arbitrum One | ETH | 180k–260k | 0.0002–0.0006 ETH incl. L1 fee | L1 data fee dominates |
+| OP Mainnet | ETH | 180k–260k | 0.0002–0.0006 ETH incl. L1 fee | Same as Arbitrum |
+| Base | ETH | 180k–260k | 0.0002–0.0006 ETH incl. L1 fee | Cheap, competitive |
+| Avalanche C | AVAX | 180k–260k | 0.005–0.02 AVAX | Mid-range |
+
+## Chain selection in practice
+
+Start where gas is cheap and competition is thinner: BSC, Polygon or Base. Move to Ethereum when a hit is large enough to carry $20–$60 of gas. Avoid sandwiching on the rollups until you understand the L1 data fee, because it is priced on calldata size, not on compute.
+
+**Q: Can a bot switch chains automatically?**
+
+A: A single bot cannot — nonce and gas accounting would collide. An agent can route across chains with one bot per leg.
+
+**Q: Are testnets supported?**
+
+A: Sepolia and Base Sepolia are available in paper mode only.
+
+[Start with Ethereum](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/ethereum/) — Pick a chain and read its liquidity notes.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/networks/arbitrum/ -->
+# Arbitrage and MEV bots on Arbitrum One
+
+Arbitrum One is fast and cheap, but the sequencer orders transactions first-come and the L1 data fee is priced on calldata size. Both compress the sandwich window and make gas estimation a first-class concern rather than a rounding error.
+
+## Gas profile
+
+- **L2 execution gas**: 0.01–0.05 gwei
+- **L1 data fee**: Dominated by calldata bytes
+- **Cost per sandwich hit**: 0.0002–0.0006 ETH
+- **Data fee share of cost**: 60–80%
+- **Cheap window**: Always — the L1 fee is the variable
+
+## Strategy fit on this chain
+
+| Strategy | Verdict | Note |
+|---|---|---|
+| MEV sandwich | Marginal | Harder: first-come ordering means the victim's own arrival is the deadline. |
+| Flashloan arbitrage | Works | Good fit at mid-size routes; the L1 fee is the limit. |
+| Liquidation | Works | Good on Aave and Compound books; positions are large. |
+| Agents | Works | Strong for cross-rollup routes against Base and OP. |
+
+## Venues available
+
+| Venue | AMM | Depth note |
+|---|---|---|
+| Uniswap V3 | V3 | Deepest venue |
+| Camelot V3 | V3 | Native venue, volatile pairs |
+| SushiSwap | V2 | Secondary liquidity |
+| Balancer | Weighted | Multi-asset, zero-fee loans on some pools |
+
+## Lending markets
+
+| Protocol | Parameters |
+|---|---|
+| Aave V3 | 5–15% bonus, eMode |
+| Compound V3 | Single-asset books |
+
+## The data fee is the real gas
+
+On Arbitrum, compute is nearly free and calldata is not. Three hops with verbose calldata can cost more than ten on-chain operations with short ones. Route length trades against gas in the opposite direction to Ethereum.
+
+## Chain-specific quirks
+
+- The L1 data fee is charged per byte of calldata; a route with long calldata costs more than the compute suggests.
+- Sequencer ordering is first-come, so the sandwich race becomes an arrival race, not a bid race.
+- A sequencer outage means no blocks — park the bot rather than revert into a queue.
+
+## Setting up on this chain
+
+1. **Fund the native token** — Gas is paid in the chain's native token. A bot cannot run from a wallet holding only stablecoins.
+2. **Pick a venue and pair** — Use the venue list above; pairs outside it are not modelled correctly.
+3. **Paper for a week** — The ledger will show whether gas or competition is the limit on this chain.
+4. **Set the ceiling to the gas profile** — The profile above gives the band; start at its top and lower it once a week of paper shows wins.
+
+## Questions
+
+**Q: Can I sandwich on Arbitrum?**
+
+A: Yes, but the victim's transaction usually lands in arrival order. The window is one block, not a mempool.
+
+**Q: Why is my gas estimate so high?**
+
+A: The L1 data fee. Calldata length drives it; shorten the route or use fewer hops.
+
+[All networks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/) — Compare this chain against the others before committing.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/networks/avalanche/ -->
+# Arbitrage and liquidation bots on Avalanche C-Chain
+
+Avalanche C-Chain has fast finality and cheap gas, with liquidity concentrated in AVAX and stablecoin pairs. Trader Joe's bin architecture changes how slippage is modelled: the price moves in steps as bins are consumed, not smoothly.
+
+## Gas profile
+
+- **Base fee, typical**: 25–60 nAVAX
+- **Cost per sandwich hit**: 0.005–0.02 AVAX
+- **Cost per arb route**: 0.008–0.03 AVAX
+- **Note**: Denominated in nAVAX on-chain
+
+## Strategy fit on this chain
+
+| Strategy | Verdict | Note |
+|---|---|---|
+| MEV sandwich | Marginal | Limited — flow is concentrated in a few pairs. |
+| Flashloan arbitrage | Works | Works on AVAX-stable triangles with real depth. |
+| Liquidation | Works | Aave and Benqi books exist; positions are few but large. |
+| Agents | Works | Good for bin-aware routes on Trader Joe. |
+
+## Venues available
+
+| Venue | AMM | Depth note |
+|---|---|---|
+| Trader Joe V2 | V2 (bins) | Step-function slippage |
+| Uniswap V3 | V3 | Secondary depth |
+| Pangolin | V2 | Legacy pairs |
+
+## Lending markets
+
+| Protocol | Parameters |
+|---|---|
+| Aave V3 | 5–15% bonus |
+| Benqi | Native lending market |
+
+## Bins are not a curve
+
+A constant-product model understates the cost of a swap that crosses bins: price steps up as each bin empties. The AMM field in the creator models this, so a slippage guard set for V2 means something different on Trader Joe — the guard checks bin boundaries, not the mid price.
+
+## Chain-specific quirks
+
+- Trader Joe bins move price in discrete steps — model slippage per bin boundary, not per reserve.
+- nAVAX denomination trips gas estimators built for wei; use the chain's own units.
+- Liquidity is concentrated: the top ten pairs carry most of the volume.
+
+## Setting up on this chain
+
+1. **Fund the native token** — Gas is paid in the chain's native token. A bot cannot run from a wallet holding only stablecoins.
+2. **Pick a venue and pair** — Use the venue list above; pairs outside it are not modelled correctly.
+3. **Paper for a week** — The ledger will show whether gas or competition is the limit on this chain.
+4. **Set the ceiling to the gas profile** — The profile above gives the band; start at its top and lower it once a week of paper shows wins.
+
+## Questions
+
+**Q: Can a V2-slippage bot trade Trader Joe?**
+
+A: It can, but the guard will be too loose. Set the AMM field to bins so the model matches the venue.
+
+**Q: Which pairs are worth it?**
+
+A: AVAX-stable triangles with depth above $200k, and liquidations on Aave or Benqi above $30k of debt.
+
+[All networks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/) — Compare this chain against the others before committing.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/networks/base/ -->
+# Arbitrage and agent bots on Base
+
+Base combines cheap gas with heavy retail flow and one dominant ve(3,3) venue, Aerodrome. Its volatile pools throw off wide spreads that close within seconds, which is a good fit for agents and flashloan routes and a poor fit for slow parameterised bots.
+
+## Gas profile
+
+- **L2 execution gas**: 0.005–0.03 gwei
+- **L1 data fee**: Dominated by calldata bytes
+- **Cost per arb route**: 0.0002–0.0005 ETH
+- **Cost per agent route**: 0.0003–0.0008 ETH
+
+## Strategy fit on this chain
+
+| Strategy | Verdict | Note |
+|---|---|---|
+| MEV sandwich | Works | Good — retail-heavy flow with wide tolerances. |
+| Flashloan arbitrage | Works | Strong: cheap gas and Aerodrome spread. |
+| Liquidation | Marginal | Aave on Base is smaller than on Arbitrum. |
+| Agents | Works | Best chain on the platform for triangular agents. |
+
+## Venues available
+
+| Venue | AMM | Depth note |
+|---|---|---|
+| Aerodrome | V2 (volatile, stable) | Dominant ve(3,3) venue; wide spreads |
+| Uniswap V3 | V3 | Secondary depth |
+| SushiSwap | V2 | Legacy pairs |
+
+## Lending markets
+
+| Protocol | Parameters |
+|---|---|
+| Aave V3 | 5–15% bonus, eMode |
+| Compound V3 | Single-asset books |
+
+## Spread, then convergence
+
+Aerodrome spreads are wide and short-lived. A bot does not need to find them — they are visible — it needs to land before other agents close them. That makes Base a throughput business: many attempts, cheap gas, small wins.
+
+## Chain-specific quirks
+
+- Aerodrome's volatile pools rebalance violently; slippage at size is the main risk.
+- The sequencer is Coinbase-operated; a pause stalls the chain.
+- Base has a high share of aggregator traffic, so tolerance on routed swaps is often wide.
+
+## Setting up on this chain
+
+1. **Fund the native token** — Gas is paid in the chain's native token. A bot cannot run from a wallet holding only stablecoins.
+2. **Pick a venue and pair** — Use the venue list above; pairs outside it are not modelled correctly.
+3. **Paper for a week** — The ledger will show whether gas or competition is the limit on this chain.
+4. **Set the ceiling to the gas profile** — The profile above gives the band; start at its top and lower it once a week of paper shows wins.
+
+## Questions
+
+**Q: Is Aerodrome safe for a bot?**
+
+A: It is established and audited, but its volatile pairs rebalance hard. Use a tight slippage guard per route.
+
+**Q: Why agents instead of a bot?**
+
+A: Because the spreads are found by many agents at once and the winner is whoever lands first with the best score, not whoever tuned a parameter.
+
+[All networks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/) — Compare this chain against the others before committing.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/networks/bsc/ -->
+# Arbitrage and MEV bots on BNB Smart Chain
+
+BNB Smart Chain is the cheapest place to learn a strategy that needs repetition. Blocks are fast, retail flow is heavy, and one DEX dominates: PancakeSwap. The trade is smaller value per hit against gas that is a rounding error.
+
+## Gas profile
+
+- **Base fee, typical**: 0–1 gwei
+- **Priority tip**: 0–1 gwei
+- **Cost per sandwich hit**: 0.00005–0.0001 BNB
+- **Cost per arb route**: 0.0001–0.0002 BNB
+
+## Strategy fit on this chain
+
+| Strategy | Verdict | Note |
+|---|---|---|
+| MEV sandwich | Works | The best chain for it: cheap gas, heavy retail flow, wide tolerances. |
+| Flashloan arbitrage | Works | Viable at small sizes; the pool set is concentrated on PancakeSwap. |
+| Liquidation | Works | Venus books are thick and gas is negligible; competition is heavy. |
+| Agents | Works | Triangular routes clear at a few dollars — the cheapest chain for agents. |
+
+## Venues available
+
+| Venue | AMM | Depth note |
+|---|---|---|
+| PancakeSwap V3 | V3 | Dominant venue; concentrated liquidity |
+| PancakeSwap V2 | V2 | Legacy pairs, linear slippage |
+| Biswap | V3, V2 | Secondary venue, thinner |
+| Thena | V3 | ve(3,3) venue, volatile pools |
+
+## Lending markets
+
+| Protocol | Parameters |
+|---|---|
+| Venus | 10% bonus, 50% close factor, forked Aave |
+
+## Concentration cuts both ways
+
+PancakeSwap's dominance makes route discovery simple and competition brutal. A spread on a PancakeSwap pair is found by every BSC bot in the same second, so the durable edges are cross-venue triangles to Biswap or Thena, not single-pool spreads.
+
+## Chain-specific quirks
+
+- BSC's short block time means state is stale within a block or two; re-read reserves on every attempt.
+- PancakeSwap V3 tick spacing is coarser than Uniswap V3; slippage steps across a tick are larger.
+- A single dominant DEX means most route discovery starts and ends on PancakeSwap.
+
+## Setting up on this chain
+
+1. **Fund the native token** — Gas is paid in the chain's native token. A bot cannot run from a wallet holding only stablecoins.
+2. **Pick a venue and pair** — Use the venue list above; pairs outside it are not modelled correctly.
+3. **Paper for a week** — The ledger will show whether gas or competition is the limit on this chain.
+4. **Set the ceiling to the gas profile** — The profile above gives the band; start at its top and lower it once a week of paper shows wins.
+
+## Questions
+
+**Q: Is gas ever a problem on BSC?**
+
+A: Rarely. The problem is competition — the same cheap gas that lets you run 400 attempts an hour lets everyone else too.
+
+**Q: Which pairs see the most sandwich attempts?**
+
+A: Newly listed mid-caps on PancakeSwap V2 with 3–5% tolerances on aggregator routes.
+
+[All networks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/) — Compare this chain against the others before committing.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/networks/ethereum/ -->
+# Arbitrage and MEV bots on Ethereum mainnet
+
+Ethereum mainnet is where the largest opportunities live and where the most bots compete for them. A sandwich hit costs 180k–260k gas against a $25–$35 gas bill at 40 gwei, and every searcher on the pool sees the same target, so private bundle submission is not optional.
+
+## Gas profile
+
+- **Base fee range, typical**: 8–60 gwei
+- **Priority tip**: 1–3 gwei
+- **Cheap window**: Sunday 02:00–06:00 UTC
+- **Expensive window**: US market open, 14:00–17:00 UTC
+
+## Strategy fit on this chain
+
+| Strategy | Verdict | Note |
+|---|---|---|
+| MEV sandwich | Marginal | Works above about $200 of extracted value per hit. Below that gas wins. |
+| Flashloan arbitrage | Marginal | Needs a margin of roughly $90 gross to clear gas and loan fee. |
+| Liquidation | Works | Viable on Aave positions above ~$50k of debt; smaller calls do not pay. |
+| Agents | Marginal | Tripangular routes under $1,000 rarely clear gas. Larger routes only. |
+
+## Venues available
+
+| Venue | AMM | Depth note |
+|---|---|---|
+| Uniswap V3 | V3 | Deepest pool set; fee tiers 5–100 bps |
+| Uniswap V2 | V2 | Legacy pairs; linear slippage |
+| SushiSwap | V2 | Secondary liquidity, thinner |
+| Curve | StableSwap | Stable pairs; near-flat until imbalance |
+| Balancer | Weighted | Multi-asset pools; zero-fee flashloans on some |
+
+## Lending markets
+
+| Protocol | Parameters |
+|---|---|
+| Aave V3 | 5–15% bonus by asset, eMode supported |
+| Compound V3 | Single-asset books, 100% close factor |
+| Euler V2 | Vault model, rising in depth |
+
+## Block space is the constraint
+
+At 12-second slots, a sandwich bundle must be ready inside roughly 100 ms of the victim appearing, or the block is gone. That is why Ethereum sandwiching is a relay and latency business, not a parameter-tweaking business.
+
+## Chain-specific quirks
+
+- Base fee moves in 12.5% steps per block; a bid set at 40 gwei can be stale in three blocks.
+- Revert protection: simulate against the latest block header, never a cached state.
+- Bundles go to a builder through a relay; a public mempool bid is seen and outbid in seconds.
+
+## Setting up on this chain
+
+1. **Fund the native token** — Gas is paid in the chain's native token. A bot cannot run from a wallet holding only stablecoins.
+2. **Pick a venue and pair** — Use the venue list above; pairs outside it are not modelled correctly.
+3. **Paper for a week** — The ledger will show whether gas or competition is the limit on this chain.
+4. **Set the ceiling to the gas profile** — The profile above gives the band; start at its top and lower it once a week of paper shows wins.
+
+## Questions
+
+**Q: Can I sandwich small trades on Ethereum?**
+
+A: Only with a flashloan and low gas. A $500 victim at 40 gwei offers about $1.50 of extractable value against $30 of gas.
+
+**Q: Is Ethereum the right first chain?**
+
+A: For learning, no — gas is too expensive. For a bot that has already proven a pool, yes, because the value per hit is larger.
+
+[All networks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/) — Compare this chain against the others before committing.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/networks/optimism/ -->
+# Arbitrage and MEV bots on OP Mainnet
+
+OP Mainnet shares Arbitrum's sequencer trade-off with thinner liquidity. Intra-chain sandwiching is marginal; the durable route is cross-rollup arbitrage against Base, where the same assets diverge across two cheap chains.
+
+## Gas profile
+
+- **L2 execution gas**: 0.01–0.05 gwei
+- **L1 data fee**: Dominated by calldata bytes
+- **Cost per sandwich hit**: 0.0002–0.0006 ETH
+- **Cross-rollup route cost**: Bridge fee + both legs
+
+## Strategy fit on this chain
+
+| Strategy | Verdict | Note |
+|---|---|---|
+| MEV sandwich | Marginal | Marginal — thin flow and sequencer ordering. |
+| Flashloan arbitrage | Works | Works intra-chain on Uniswap V3 and Velodrome pairs. |
+| Liquidation | Marginal | Small books; Aave positions exist but are few. |
+| Agents | Works | Best fit: cross-rollup routes OP ↔ Base. |
+
+## Venues available
+
+| Venue | AMM | Depth note |
+|---|---|---|
+| Uniswap V3 | V3 | Deepest venue |
+| Velodrome V2 | V2 | ve(3,3) venue, volatile pools |
+| SushiSwap | V2 | Secondary liquidity |
+
+## Lending markets
+
+| Protocol | Parameters |
+|---|---|
+| Aave V3 | 5–15% bonus, eMode |
+
+## A two-chain business
+
+Very little on OP Mainnet is worth a single-chain bot. The opportunities are differences between OP and Base on the same asset, which needs inventory on both chains or a bridge leg with exposure. That makes it an agent business, not a bot business.
+
+## Chain-specific quirks
+
+- The sequencer is centralised; outages pause the chain — park the bot.
+- Velodrome's volatile pools produce wide spreads that close fast.
+- Cross-rollup legs settle over minutes and cannot be atomic.
+
+## Setting up on this chain
+
+1. **Fund the native token** — Gas is paid in the chain's native token. A bot cannot run from a wallet holding only stablecoins.
+2. **Pick a venue and pair** — Use the venue list above; pairs outside it are not modelled correctly.
+3. **Paper for a week** — The ledger will show whether gas or competition is the limit on this chain.
+4. **Set the ceiling to the gas profile** — The profile above gives the band; start at its top and lower it once a week of paper shows wins.
+
+## Questions
+
+**Q: Is OP Mainnet worth a bot on its own?**
+
+A: Only for flashloan arbitrage in Velodrome pairs, and usually alongside Base.
+
+**Q: What is the bridge latency to Base?**
+
+A: Minutes, sometimes longer — too long for an atomic route, fine for a pre-positioned one.
+
+[All networks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/) — Compare this chain against the others before committing.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/networks/polygon/ -->
+# Arbitrage and flashloan bots on Polygon PoS
+
+Polygon PoS has gas under a cent, which changes what counts as an opportunity. A $3 triangle becomes worth taking, and a $20 liquidation call is viable. The constraint moves from gas to liquidity depth.
+
+## Gas profile
+
+- **Base fee, typical**: 30–80 gwei
+- **Cost per sandwich hit**: 0.01–0.03 POL
+- **Cost per arb route**: 0.02–0.05 POL
+- **Effective USD cost per hit**: $0.02–$0.10
+
+## Strategy fit on this chain
+
+| Strategy | Verdict | Note |
+|---|---|---|
+| MEV sandwich | Works | Works at small sizes; retail flow is thinner than BSC. |
+| Flashloan arbitrage | Works | The strongest fit on Polygon: cheap gas makes triangles viable. |
+| Liquidation | Marginal | Venus and Aave-v3-Polygon depth is concentrated; positions are smaller. |
+| Agents | Works | Cheapest chain for triangular agents after BSC. |
+
+## Venues available
+
+| Venue | AMM | Depth note |
+|---|---|---|
+| QuickSwap V3 | V3 | Dominant venue; concentrated liquidity |
+| QuickSwap V2 | V2 | Legacy pairs |
+| Uniswap V3 | V3 | Secondary depth |
+| Balancer | Weighted | Multi-asset, zero-fee loans on some pools |
+
+## Lending markets
+
+| Protocol | Parameters |
+|---|---|
+| Aave V3 | 5–15% bonus, eMode |
+| Venus (Polygon) | 10% bonus |
+
+## Cheap gas, thin depth
+
+The failure mode on Polygon is not gas, it is size. A triangle that looks profitable at $2,000 is often wiped out by slippage at $20,000, because the pools are shallow. Size the route to the depth, not to the loan cap.
+
+## Chain-specific quirks
+
+- Gas is denominated in POL; a wallet needs POL even for a bot that trades stablecoins.
+- Pool depth per pair is lower than Ethereum or BSC, so slippage models matter more than gas.
+- The MATIC→POL migration changed the gas token; older tooling still refers to MATIC.
+
+## Setting up on this chain
+
+1. **Fund the native token** — Gas is paid in the chain's native token. A bot cannot run from a wallet holding only stablecoins.
+2. **Pick a venue and pair** — Use the venue list above; pairs outside it are not modelled correctly.
+3. **Paper for a week** — The ledger will show whether gas or competition is the limit on this chain.
+4. **Set the ceiling to the gas profile** — The profile above gives the band; start at its top and lower it once a week of paper shows wins.
+
+## Questions
+
+**Q: Is Polygon cheap enough for a first bot?**
+
+A: Yes, for flashloan arbitrage and agents. Gas is a fraction of a cent, so a learning bot does not burn capital.
+
+**Q: Which depth should I look for?**
+
+A: At least 10× your intended route size on the exit venue, ideally 20×.
+
+[All networks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/) — Compare this chain against the others before committing.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/paper-vs-live/ -->
+# Paper vs live
+
+Paper mode is not a demo toy: it replays real blocks and records what the bot would have done. Live mode signs and submits. The difference is in what each can and cannot measure.
+
+|  | Paper | Live |
+|---|---|---|
+| Broadcast | None | Signed and submitted |
+| Data | Real blocks, replayed | Real blocks, current |
+| Measures | Detection, quoting, guard behaviour, outbid rate | Everything, plus landing and gas paid |
+| Misses | MEV on your own submission, relay inclusion, real latency | — |
+| Cost | Zero | Gas on landed hits |
+| Reversible | Always | No — landed transactions are final |
+
+## What paper cannot tell you
+
+- Whether you win the race against a real searcher on the same victim.
+- Whether the relay includes your bid.
+- How your own RPC latency behaves under load.
+- What a landed transaction costs when gas spikes mid-block.
+
+## When the switch is justified
+
+- A week of paper with a positive net.
+- Outbid rate under 50% on a sandwich bot, or a route that lands at a reasonable rate.
+- Net at least twice gas on the landed rows.
+- A profit floor above gas plus fees, and a ceiling you can afford.
+
+## Going back
+
+Paper can be turned back on at any time; a live bot keeps its ledger and continues in paper on the next block. The ledger marks which rows were live.
+
+> Paper is the default for a reason. Every new bot starts in paper mode. The switch is one field and it is the only irreversible one.
+
+[Paper guide](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/run-your-first-paper-bot/) — Run the first-week procedure.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/pricing/ -->
+# Pricing
+
+Simulate is free forever and carries the whole learning loop. Pro unlocks live execution on three chains. Scale is unlimited bots, agents and an SLA, with a 0.9% fee on realised profit.
+
+|  | Simulate | Pro | Scale |
+|---|---|---|---|
+| Price | $0 forever | $49 / month | $199 / month + 0.9% of realised profit |
+| Bots | Unlimited, paper | 10 live | Unlimited live |
+| Chains | All 7, read-only | 3 live (your choice) | All 7, live |
+| Private relay | — | Included | Dedicated endpoint |
+| Session keys | — | Included | Included |
+| Agents | Paper only | Single-chain | Cross-chain + SDK |
+| Webhooks / API keys | Read | Write | Write, higher limits |
+| Support | — | 24h email | 4h priority + SLA |
+
+## What is on top of a plan
+
+Gas. It goes to the chain, not to ArbAI, and the gas ceiling caps it per hit. On Base a week of paper-style activity costs cents; on Ethereum a single bad hour can cost $50.
+
+## The profit fee
+
+Scale's 0.9% is computed row by row from the ledger on landed net only. A losing row carries no fee. It is billed monthly with an itemised statement and can be audited against the CSV export.
+
+## Which plan for month one
+
+Simulate. Nothing in month one needs live execution, and paying for chains you are not using is waste. Move to Pro when a paper bot has a positive net over a week and you want it on-chain.
+
+## Switching
+
+Upgrades are prorated and take effect at once. Downgrades take effect at the period end and reduce live bots to the lower cap — extra bots fall back to paper rather than being deleted.
+
+## Payment
+
+Crypto or a hosted checkout. No card is stored. Scale can be invoiced monthly on request.
+
+## Questions
+
+**Q: Is the free plan a trial?**
+
+A: No. It does not expire and needs no card.
+
+**Q: Does the free plan include all chains?**
+
+A: Read-only on all seven, with the creator and paper mode. Execution needs Pro or Scale.
+
+**Q: Can I refund a plan?**
+
+A: Within 14 days of first payment, once per account. See refunds.
+
+**Q: Is the profit fee charged on paper results?**
+
+A: No, only on realised profit from landed live rows.
+
+**Q: Do you offer an annual plan?**
+
+A: Not yet. Monthly only.
+
+[Gas costs](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/bot-costs/) — Start free, and read the gas table before going live.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/privacy/ -->
+# Privacy policy
+
+Last updated 2026-12-03.
+
+We collect the minimum needed to run a bot: a wallet address, its configuration and a session. No seed phrase, no card number, no advertising profile.
+
+## 1. What is collected
+
+| Data | Why | Kept |
+|---|---|---|
+| Wallet address | Identifies the account and its bots | Until deleted + 90 days |
+| Session token | Keeps you signed in on this browser | 30 days |
+| Bot configuration | Runs the bot | Until deleted + 90 days |
+| Ledger rows | Billing and history | 24 months |
+| Email (paid plans) | Receipts and notices | Until deleted |
+| IP address | Rate limiting and abuse | 30 days |
+
+## 2. What is not collected
+
+- Seed phrases and private keys.
+- Card numbers — payment is by crypto or a hosted checkout.
+- Browsing history outside the platform.
+- Advertising or fingerprinting identifiers.
+
+## 3. Processors
+
+Three third parties see data: the RPC provider (addresses in transactions), DexScreener (the public feed, no address) and the mail provider for paid plans. None receive the session token.
+
+## 4. Cookies and storage
+
+One session cookie, one preference cookie and one localStorage key for the paper-mode flag. Details in the cookie policy.
+
+## 5. Your rights
+
+Access, correction, export and deletion. Export is self-service from the wallet page; deletion is by request to contact and completes inside 30 days, except ledger rows retained for tax.
+
+## 6. Transfers
+
+Data is processed in the EU and US. Transfers rely on standard contractual clauses with the processors.
+
+## 7. Children
+
+The platform is not directed at anyone under 16.
+
+## 8. Changes
+
+Material changes get 30 days' notice. A deletion request made before a change stays governed by the version in force when it was made.
+
+- [Terms of service](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/terms/)
+- [Cookie policy](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/cookies/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/rankings/ -->
+# Rankings and methodology
+
+Each list ranks on stated criteria and weights. The criteria are the point: a list without them is a preference dressed as a measurement.
+
+## The lists
+
+- [Cheapest chains for arbitrage agents](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/rankings/cheapest-chains-for-agents/) — Gas per route, triangle depth and venue count, weighted to cost.
+- [Best chains for flashloan arbitrage](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/rankings/best-chains-for-flashloan-arb/) — Gas, cross-venue spread and loan-source depth on each chain.
+- [Best venues for liquidation bots](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/rankings/best-lending-markets/) — Bonus, close factor, book depth and gas, weighted to net per call.
+- [Best chains for a first bot](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/rankings/best-chains-for-beginners/) — Gas, documentation, pool choice and how cheap a mistake is.
+- [Best plans for a first month](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/rankings/best-plan-for-month-one/) — What each plan actually unlocks in the first 30 days.
+
+## Method
+
+Rankings are computed from the chain and venue tables on this site, at the weights stated on each page. They are rechecked monthly and move when a weight changes.
+
+## What rankings cannot capture
+
+- Your latency, which dominates sandwich results.
+- The specific pool you pick, which dominates everything.
+- Your own discipline about the profit floor.
+
+[Compare](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/compare/) — Read the strategy comparison before a ranking convinces you.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/rankings/best-chains-for-beginners/ -->
+# Best chains for a first bot
+
+A first bot should be cheap to get wrong. That means low gas, readable pools and a ledger that shows mistakes quickly without costing much.
+
+## Criteria and weights
+
+| Criterion | Weight | Why |
+|---|---|---|
+| Cost of a mistake | 40% | Gas on bad hits is tuition |
+| Pool discoverability | 30% | Readable depth and flow |
+| Venue stability | 20% | Fewer forks and upgrades |
+| Documentation | 10% | Chain and venue docs |
+
+## The ranking
+
+- BNB Smart Chain — cheap mistakes, one dominant venue, high flow.
+- Polygon PoS — cheapest gas, moderate depth.
+- Base — cheap, busy, one dominant venue with volatile pools.
+- Arbitrum One — good docs, but the L1 data fee surprises beginners.
+- Avalanche C — mid gas, bin modelling adds a step.
+- OP Mainnet — thin; better once a Base bot works.
+- Ethereum — expensive tuition; go here once a pool is proven.
+
+## Caveats
+
+- Cheap gas also means more competition; beginner pools get saturated.
+- A beginner-friendly chain is not automatically a profitable one.
+- Paper mode makes every chain beginner-friendly for a week — use it.
+
+[Paper mode](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/run-your-first-paper-bot/) — Run the paper-mode guide on your chosen chain.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/rankings/best-chains-for-flashloan-arb/ -->
+# Best chains for flashloan arbitrage
+
+A flashloan route must clear its own gas before it is profitable. Cheaper gas lowers the break-even spread, so cheap chains rank first — as long as a spread exists there.
+
+## Criteria and weights
+
+| Criterion | Weight | Why |
+|---|---|---|
+| Gas per route | 40% | Sets the break-even spread |
+| Cross-venue spread frequency | 30% | Without a spread there is no route |
+| Loan source depth | 20% | Caps route size |
+| Venue count | 10% | Route shape options |
+
+## The ranking
+
+- Polygon PoS — cheapest clearable break-even, moderate spread frequency.
+- Base — Aerodrome spread with low gas.
+- BNB Smart Chain — PancakeSwap concentration limits shapes, gas is negligible.
+- Arbitrum One — good depth, the L1 data fee raises break-even.
+- Avalanche C — real AVAX-stable spreads, mid gas, bin modelling.
+- OP Mainnet — thin intra-chain spread, better as a Base leg.
+- Ethereum — needs ~$90 gross per route to clear gas.
+
+## Caveats
+
+- On Ethereum, 60%+ revert rates mean the route is too thin for the gas.
+- Loan depth is not free liquidity — slippage at size can exceed the spread.
+- Cross-venue spreads close within seconds; a slow bot never sees the second leg.
+
+[Polygon](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/polygon/) — Read the Polygon chain page.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/rankings/best-lending-markets/ -->
+# Best lending markets for liquidation
+
+Liquidation pays a protocol-set bonus, so the ranking is about how much of that bonus survives gas and competition. Book depth and close factor decide whether a call is worth the race.
+
+## Criteria and weights
+
+| Criterion | Weight | Why |
+|---|---|---|
+| Bonus net of gas | 35% | The actual return per call |
+| Book depth | 25% | More positions, more calls |
+| Close factor | 20% | How much debt one call can repay |
+| Oracle robustness | 20% | Lag and deviation decide whether a call is valid |
+
+## The ranking
+
+- Venus on BNB Smart Chain — 10% bonus, cheap gas, thick books.
+- Aave V3 on Arbitrum — large positions, low gas, strong oracles.
+- Compound V3 on Base — single-asset books simplify calls.
+- Aave V3 on Polygon — cheap calls, smaller positions.
+- Aave V3 on Ethereum — largest positions, $50+ gas per call.
+- Benqi on Avalanche — smaller books, mid gas.
+- Euler V2 — vault parameters vary; more reading before a call.
+
+## Caveats
+
+- Liquidation is a gas race: the winner bids most of the bonus away.
+- You receive volatile collateral, not cash.
+- A deep-crash book can produce bad debt even after a successful call.
+
+[Protocols](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/liquidation-bots/protocols/) — Read the protocol differences first.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/rankings/best-plan-for-month-one/ -->
+# Best plan for month one
+
+Most people do not need to pay in month one. The free plan carries the whole learning loop; a paid plan only buys live execution and chains.
+
+## Criteria and weights
+
+| Criterion | Weight | Why |
+|---|---|---|
+| Paper and simulation depth | 45% | The month is for learning |
+| Chain access | 25% | Restricting chains restricts the lesson |
+| Live execution | 20% | Needed only after a good paper week |
+| Fee exposure | 10% | A profit fee on a losing month is avoidable |
+
+## The ranking
+
+- Simulate (free) — unlimited paper bots, all seven chains read-only, no card.
+- Pro — worth it once a paper bot shows a positive net and you want live execution on three chains.
+- Scale — worth it only when you run many bots or agents, or need the SLA.
+
+## Caveats
+
+- Paying does not improve a bad pool — the pool is the variable.
+- The Scale profit fee applies to realised profit only, so a paper month costs nothing extra.
+- Upgrading mid-month is prorated; downgrading is at period end.
+
+[Pricing](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/pricing/) — Read the pricing page before choosing.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/rankings/cheapest-chains-for-agents/ -->
+# Cheapest chains for agents
+
+Agents make many attempts, so gas per attempt dominates the ranking. Depth and venue count break ties: a cheap chain with no triangles is cheap for no reason.
+
+## Criteria and weights
+
+| Criterion | Weight | Why |
+|---|---|---|
+| Gas per route | 40% | Multiplied by attempts, it is the largest cost |
+| Triangle depth | 25% | Without depth, cheap is irrelevant |
+| Venue count | 20% | More venues, more route shapes |
+| Bridge connectivity | 15% | Agents benefit from a cheap cross-chain pair |
+
+## The ranking
+
+- Base — cheapest routes with real Aerodrome spread and a bridge to OP.
+- BNB Smart Chain — negligible gas, many venues, cheap triangle attempts.
+- Polygon PoS — sub-cent gas with moderate depth.
+- Arbitrum One — moderate gas, good depth, L1 data fee is the limit.
+- OP Mainnet — cheap but thin; best as half of a Base route.
+- Avalanche C — mid gas, concentrated liquidity, bin modelling constraints.
+- Ethereum — 50–500× the cost per attempt of the leaders.
+
+## Caveats
+
+- A cheap chain with a saturated pair is worse than an expensive chain with room.
+- Agent attempts scale with the goal, so the cost difference compounds.
+- Bridge latency makes the cheap cross-chain pair non-atomic.
+
+[Base](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/base/) — Read the Base chain page before starting there.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/refund/ -->
+# Refund policy
+
+Paid plans can be refunded inside 14 days of first payment, once per account. The profit fee on Scale is settled separately.
+
+## Plan refunds
+
+- Request within 14 days of the first payment of a plan.
+- One refund per account, per plan tier.
+- The plan reverts to Free and bots fall back to paper mode.
+
+## What is not refundable
+
+- The Scale profit fee on realised profit — it is earned, not prepaid.
+- Gas spent on landed hits — it is paid to the chain, not to ArbAI.
+- A second payment after the 14-day window.
+
+## How to request
+
+Send the wallet address, the payment transaction and the date to contact. Refunds go back to the paying address, normally within five working days of confirmation.
+
+## Cancellation without refund
+
+Cancelling stops the next payment immediately; the current period runs to its end. No partial-month refunds.
+
+- [Terms](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/terms/)
+- [Pricing](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/pricing/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/risk/ -->
+# Risk disclosure
+
+Last updated 2026-12-03.
+
+A bot is software trading volatile assets with real money. Every strategy below can lose, and some of the losses are not bounded the way marketing implies.
+
+> Not advice. Nothing on this site is investment, tax or legal advice. Paper results do not predict live results.
+
+## Market risk
+
+Prices move against every strategy. A sandwich that lands can still lose if the exit is front-run. An arb route that lands can lose if the second leg fills below the quote. A liquidation can seize collateral worth less than the repayment in a crash.
+
+## Gas risk
+
+Gas is spent on landed hits and, on some chains, on simulation. Spikes can turn a profitable hour into a losing one. A gas ceiling limits the bid but not the number of attempts.
+
+## Competition risk
+
+MEV is a race. For any victim or spread there are other bots computing it in the same block. You can be outbid consistently and never know why if you do not read the outbid rate.
+
+## Smart-contract risk
+
+- A router bug can misprice or revert a leg.
+- An AMM upgrade can change the maths your guard assumes.
+- A bridge can delay, censor or lose a cross-chain leg.
+- A lending protocol can change its parameters without notice.
+
+## Oracle and liquidation risk
+
+Health factors come from oracles that can lag. A position can be liquidatable at the true price while looking healthy on-chain, and a call can revert after a bounce. Seized collateral is a volatile asset you then hold.
+
+## Cross-chain risk
+
+A cross-chain route cannot revert as a whole. One leg can land and the other fail, leaving you long an asset on the wrong chain.
+
+## Operational risk
+
+- A dead RPC parks a bot mid-race.
+- An expired approval pauses execution.
+- A stolen device can start and stop bots and burn gas within your ceiling.
+
+## What is bounded
+
+Flashloan routes revert whole, so a failed route costs nothing on-chain. Bundles are atomic, so a sandwich cannot land half. Exact-amount approvals bound what a bug can draw.
+
+## Before you go live
+
+- [Paper for a week first](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/run-your-first-paper-bot/)
+- [Set a ceiling you can afford](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/set-a-gas-ceiling/)
+- [Security model](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/security/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/security/ -->
+# Security and custody
+
+ArbAI never holds your funds. Execution is signed by your wallet, approvals are exact-amount by default, and the dashboard stores only a session reference in your browser.
+
+## What lives where
+
+| Data | Where | Who can read it |
+|---|---|---|
+| Wallet address | Browser + server session | You |
+| Bot configuration | Server, keyed to the address | You |
+| Session token | localStorage, this browser only | You (and anyone on the device) |
+| Private keys | Nowhere — never leave the wallet | Your wallet |
+| Ledger | Server, exportable CSV | You |
+
+## Approvals
+
+A bot needs an allowance to swap. ArbAI requests an exact-amount approval per execution rather than an infinite one, so a bug in a router cannot drain a balance through a stale allowance. If you prefer infinite approvals for gas saving, that is a per-wallet switch.
+
+## Session keys
+
+On Pro and above you can issue a scoped session key: one address, one chain, one gas ceiling, an expiry. The key can execute but cannot withdraw. Revoke it by expiry, or immediately from the dashboard.
+
+## Relay and bundles
+
+Sandwich and time-sensitive arb hits go out through a private relay as a bundle, so a public mempool bot cannot copy the bid and out-gas you. Bundles are atomic: both legs land or neither does.
+
+## What a compromised dashboard can do
+
+- Start and stop bots.
+- Change guards within your approval scope.
+- Burn gas up to the ceiling you set.
+
+It cannot move tokens out of the wallet, and it cannot raise an allowance beyond an exact-amount approval you sign.
+
+## Reporting a problem
+
+Security reports go to the address in /.well-known/security.txt. Include the affected URL, the wallet if relevant, and the block number. We do not ask for a seed phrase.
+
+**Q: Is the site custodial in any way?**
+
+A: No. There is no ArbAI deposit address and no internal balance. You fund the bot from your own wallet and gas comes from it too.
+
+**Q: What if my laptop is stolen?**
+
+A: Revoke session keys and approvals from any device. The dashboard session alone cannot move funds.
+
+**Q: Do you store wallet signatures?**
+
+A: Only the session reference and the address. Signatures are verified and discarded.
+
+[Risk disclosure](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/risk/) — Read the risk disclosure before going live.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/sitemap/ -->
+# Site map
+
+Every page, grouped by section. The XML sitemaps are at /sitemap.xml and the index at /sitemap_index.xml.
+
+## Start here
+
+- [Home — the bot creator and live feed](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/)
+- [Strategy hub](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/strategies/)
+- [Networks hub](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/)
+- [Pricing](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/pricing/)
+
+## Strategies
+
+- [MEV sandwich](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/mev-sandwich/)
+- [Sandwich execution](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/mev-sandwich/how-it-works/)
+- [Bundles and relays](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/mev-sandwich/bundles-and-relays/)
+- [Sandwich defence](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/mev-sandwich/sandwich-defense/)
+- [Flashloan arbitrage](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/flashloan-arbitrage/)
+- [Loan sources](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/flashloan-arbitrage/loan-sources/)
+- [Atomic revert](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/flashloan-arbitrage/atomic-revert/)
+- [Liquidation bots](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/liquidation-bots/)
+- [Health factor](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/liquidation-bots/health-factor/)
+- [Lending protocols](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/liquidation-bots/protocols/)
+- [Arbitrage agents](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/arbitrage-agents/)
+- [Cross-chain routes](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/arbitrage-agents/cross-chain/)
+- [Agent SDK](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/arbitrage-agents/agent-sdk/)
+
+## Compare
+
+- [Strategy comparison](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/compare/)
+- [Sandwich vs flashloan](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/compare/sandwich-vs-flashloan/)
+- [Managed vs DIY](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/compare/managed-vs-diy-bot/)
+
+## Networks
+
+- [Ethereum](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/ethereum/)
+- [BNB Smart Chain](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/bsc/)
+- [Polygon PoS](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/polygon/)
+- [Arbitrum One](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/arbitrum/)
+- [OP Mainnet](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/optimism/)
+- [Base](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/base/)
+- [Avalanche C-Chain](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/networks/avalanche/)
+
+## Platform
+
+- [Features](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/features/)
+- [Bot creator](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/bot-creator/)
+- [Live feed](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/live-feed/)
+- [Supported DEXs](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/dexes/)
+- [Security](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/security/)
+- [Status](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/status/)
+- [Changelog](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/changelog/)
+
+## Guides
+
+- [Guide index](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/)
+- [First paper bot](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/run-your-first-paper-bot/)
+- [Read a ledger](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/read-a-bot-ledger/)
+- [Gas ceiling](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/set-a-gas-ceiling/)
+- [Choose a pool](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/choose-a-pool/)
+- [Safe approvals](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/approve-a-token-safely/)
+- [Move a bot](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/move-a-bot-between-chains/)
+- [Private RPC](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/use-a-private-rpc/)
+- [Audit a route](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/guides/audit-a-route/)
+
+## Docs
+
+- [Docs index](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/)
+- [Quickstart](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/quickstart/)
+- [API reference](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/api/)
+- [SDK](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/sdk/)
+- [Webhooks](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/webhooks/)
+- [Glossary](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/docs/glossary/)
+
+## Company
+
+- [About](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/about/)
+- [How it works](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/how-it-works/)
+- [Use cases](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/use-cases/)
+- [Pricing](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/pricing/)
+- [FAQ](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/faq/)
+- [Contact](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/contact/)
+- [Editorial policy](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/editorial/)
+- [Accessibility](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/accessibility/)
+- [Rankings](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/rankings/)
+- [Search](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/search/)
+
+## Legal
+
+- [Legal centre](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/legal/)
+- [Terms](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/terms/)
+- [Privacy](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/privacy/)
+- [Risk](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/risk/)
+- [Cookies](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/cookies/)
+- [Acceptable use](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/aup/)
+- [Refunds](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/refund/)
+- [DMCA](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/dmca/)
+- [SLA](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/sla/)
+- [Abuse](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/abuse/)
+
+## Machine files
+
+- [llms.txt](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/llms.txt)
+- [llms-full.txt](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/llms-full.txt)
+- [ai.txt](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/ai.txt)
+- [pricing.txt](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/pricing.txt)
+- [openapi.json](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/openapi.json)
+- [mcp.json](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/mcp.json)
+- [agent.json](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/agent.json)
+- [robots.txt](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/robots.txt)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/sla/ -->
+# SLA
+
+This SLA applies to Scale only. It covers the bundle relay and the API — the two components a live bot depends on.
+
+## Commitment
+
+99.5% monthly availability for the relay and 99.9% for the API. Availability is measured per minute from external probes, not from internal metrics.
+
+## Credits
+
+| Availability | Credit |
+|---|---|
+| Below 99.5% (relay) or 99.9% (API) | 10% of the month's fee |
+| Below 99.0% | 25% of the month's fee |
+| Below 97.0% | 50% of the month's fee |
+
+## Claiming
+
+Claim within 30 days of the incident with the timestamps and the request ids. Credits are applied to the next invoice, not paid out.
+
+## Excluded
+
+- Chain congestion or an L1 data-fee spike.
+- A sequencer or chain outage.
+- Third-party feed failure (DexScreener).
+- Your RPC provider's failure.
+- A bot paused by its own guard or a revoked approval.
+
+- [Status](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/status/)
+- [Terms](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/terms/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/status/ -->
+# Status
+
+This page is updated by hand when something changes. The dashboard, the feed and the relay are separate components; a stale feed does not stop execution, and a relay outage degrades bundles but not plain swaps.
+
+| Component | State | Since | Note |
+|---|---|---|---|
+| Dashboard | Operational | 2026-11-12 | Static pages + API |
+| DexScreener feed | Operational | 2026-12-01 | Third-party, keyless |
+| Public RPC reads | Operational | 2026-12-01 | Fallback chain of 3 |
+| Bundle relay | Operational | 2026-11-30 | Sandwich and urgent arbs |
+| Simulator | Operational | 2026-11-12 | Replays last 2,000 blocks |
+
+## What counts as degraded
+
+- Feed older than 60 seconds.
+- Relay acceptance below 80% over 10 minutes.
+- RPC read failures above 5% over 5 minutes.
+
+## Incident history
+
+- **2026-11-30**: Relay outage, 22 minutes. Bundles queued and replayed; 41 hits missed. Root cause: upstream provider failover.
+- **2026-11-18**: Feed stale for 9 minutes after a DexScreener rate-limit. Execution unaffected.
+- **2026-11-12**: Dashboard deploy; two minutes of 502s on the API.
+
+## Reporting an outage
+
+Send the component, the time and the block range to contact. For relay problems include the bot id — it is on the bot page.
+
+**Q: Do you publish an SLA?**
+
+A: Scale has a written availability commitment for the relay and the API. See the SLA.
+
+**Q: Is the feed an ArbAI service?**
+
+A: No, it is DexScreener's. We show its state because a stale feed misleads, but we cannot fix it upstream.
+
+[Changelog](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/changelog/) — Read the changelog for recent deploys.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/strategies/ -->
+# Choose a strategy, then let the bot watch the chain
+
+ArbAI runs four kinds of bot against the same live feed: MEV sandwich, flashloan arbitrage, liquidation and autonomous arbitrage agents. Each one has a different capital profile, a different gas profile and a different failure mode. Pick the one you can actually fund and babysit.
+
+Every strategy below has a full guide, a risk section and a gas table. The short version is in the comparison: sandwiches need speed, flashloans need a route, liquidations need a health factor and agents need a goal.
+
+- [MEV sandwich](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/mev-sandwich/) — Front-run and back-run a large pending swap. Highest competition, fastest infrastructure, profit per hit measured in basis points.
+- [Flashloan arbitrage](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/flashloan-arbitrage/) — Borrow inside one transaction, buy low, sell high, repay. No collateral; a bad route simply reverts.
+- [Liquidation bots](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/liquidation-bots/) — Watch Aave, Compound and Venus health factors and close positions the block they cross the threshold.
+- [Autonomous agents](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/arbitrage-agents/) — Goal-driven agents that score triangular and cross-chain routes, then execute the best net of gas.
+
+## How the four compare
+
+| Strategy | Capital | Risk | Gas per hit | Skill floor |
+|---|---|---|---|---|
+| MEV sandwich | Medium — inventory for both legs | Medium, outbid often | 180k–260k | Low, presets do the work |
+| Flashloan arbitrage | Low — loan is uncollateralized | Low, atomic revert | 320k–520k | Low–medium, route choice matters |
+| Liquidation | High — repay the debt yourself | Low, fixed discount | 220k–400k | Medium, protocol parameters |
+| Arbitrage agents | Low–medium | Low per trade, medium in aggregate | 250k–700k | Low, goal prompts |
+
+## Same controls for every strategy
+
+Whichever strategy you pick, the bot creator asks for the same six things: chain, DEX, AMM version, strategy, gas ceiling and slippage guard. That keeps the mental model small and means a bot you learn on one chain transfers to another without relearning the dashboard.
+
+- Gas ceiling in gwei — the bot never bids above it.
+- Slippage guard in basis points — a sandwich or arb that would eat more than this is skipped.
+- Route allow-list — restrict a bot to pairs you have vetted.
+- Pause on N reverts — the bot parks itself instead of burning RPC quota.
+- Paper mode — run a live strategy with zero broadcast for a week first.
+- Profit floor in USD — ignore opportunities below the point where gas wins.
+
+## Which strategy fits you
+
+Pick liquidation if you hold stablecoins and want a fixed discount on seized collateral. Pick flashloan arbitrage if you want to start with almost no capital and accept that most routes fail. Pick sandwiches if you already run low-latency infrastructure and can afford to lose races. Pick agents if you would rather describe an outcome than tune three parameters.
+
+> Simulated first, always. Every number in the dashboard demo is simulated. Real execution needs Pro or Scale, your own wallet, and your own gas budget.
+
+## Common questions
+
+**Q: Can one wallet run several strategies at once?**
+
+A: Yes. Bots are independent: each has its own gas ceiling, slippage guard and pause rule, and their profits and gas are accounted separately. Scale lifts the bot count cap.
+
+**Q: Do strategies share liquidity?**
+
+A: No. Each bot trades the pools you give it. Two bots on the same pool can bid against each other; the simulator shows the overlap before you launch.
+
+**Q: Is any strategy risk-free?**
+
+A: None of them. Flashloan arbitrage is the closest to a bounded loss — a failed route reverts — but gas on the failed attempt is still spent off-chain, and a sandwich can be outbid for the same reason.
+
+[Compare strategies](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/compare/) — Open the comparison table and line the strategies up side by side.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/terms/ -->
+# Terms of service
+
+Last updated 2026-12-03.
+
+These terms govern your use of the ArbAI platform. By creating a bot or connecting a wallet, you accept them.
+
+## 1. What ArbAI is
+
+ArbAI is software that builds and runs trading bots against public blockchains. It is not a broker, exchange, fund or custodian. It does not hold your assets and it does not guarantee any trade.
+
+## 2. Licence
+
+You get a non-exclusive, non-transferable licence to use the platform for your own trading, within the plan limits. You may not resell access, mirror the service or reverse the hosted API in a way that materially reproduces it.
+
+## 3. Your wallet, your keys
+
+- Execution is signed by your wallet. ArbAI never holds a private key or seed phrase.
+- You are responsible for the wallet, its approvals and its gas balance.
+- A lost key, a compromised device or a wrong approval is your loss, not ours.
+
+## 4. Plans and payment
+
+Pro and Scale are paid monthly. Scale adds a 0.9% fee on realised profit, computed from the ledger row by row. Prices exclude tax. Failed payments suspend live execution while paper mode stays available.
+
+## 5. Simulated numbers
+
+The dashboard's PnL, MEV, flashloan and liquidation figures in demo mode are simulated. The live feed is real but is a third-party snapshot. A simulated result is not a forecast.
+
+## 6. Availability
+
+We aim for continuous operation but promise no specific uptime outside the SLA, which applies to Scale only. Third-party components — public RPC, DexScreener, block builders — can fail without notice.
+
+## 7. Liability
+
+To the extent permitted by law, our total liability for any claim is capped at the fees you paid in the twelve months before it. We are not liable for lost profit, lost opportunity, gas spent, or a bot doing what you configured it to do.
+
+## 8. Termination
+
+You may stop at any time. We may suspend an account for breach, abuse or non-payment. On termination your ledger stays downloadable for 90 days.
+
+## 9. Changes
+
+Material changes get 30 days' notice by email or in-product. Continuing to use the platform after the notice date accepts the new terms.
+
+## 10. Governing law
+
+These terms are governed by the law of the operator's jurisdiction. Disputes go to its courts, without prejudice to consumer rights where you live.
+
+## Related
+
+- [Privacy policy](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/privacy/)
+- [Risk disclosure](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/risk/)
+- [Refund policy](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/refund/)
+- [Acceptable use](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/aup/)
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/use-cases/ -->
+# Use cases
+
+The strategies are not interchangeable. Each suits a different wallet, a different skill and a different appetite for races.
+
+- [Stablecoin holder with depth](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/use-cases/stablecoin-holder/) — Liquidation on a deep lending book: a fixed discount, high capital, no route hunting.
+- [Starting with almost no capital](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/use-cases/no-capital-starter/) — Flashloan arbitrage: gas only, atomic failure, a ledger that tells you quickly.
+- [Operator with low latency](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/use-cases/low-latency-operator/) — Sandwiching on a cheap chain with a private relay and your own node.
+- [Goal-setter, not a tinkerer](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/use-cases/goal-setter/) — Agents: describe a target and a ceiling, let the scorer hunt the routes.
+
+## How to know which you are
+
+Three questions: can you fund the debt asset, do you run a node, and do you want to tune parameters. The answers map to liquidation, sandwich and agents respectively — or to flashloan arbitrage if you answered no to all three.
+
+## What every persona shares
+
+- A week of paper mode before anything live.
+- A gas ceiling and a profit floor.
+- A weekly ledger review.
+
+[Comparison](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/compare/) — Compare the strategies directly.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/use-cases/goal-setter/ -->
+# A goal-setter rather than a tinkerer
+
+You would rather say what you want than tune three parameters. An agent takes a goal, a ceiling and a chain budget, and searches routes against them.
+
+## Why this fits
+
+You care about the outcome, not the pool. The scorer handles discovery and you review the ledger weekly against the goal.
+
+## What you need
+
+- A goal and a capital ceiling stated plainly.
+- A chain budget and a daily loss stop.
+- A weekly review of the landed net against the goal.
+
+## Where autonomy bites
+
+An agent meeting a goal can take more risk than you meant. The ceiling and loss stop are not optional; without them you have delegated a decision you did not define.
+
+## Questions
+
+**Q: Which chain?**
+
+A: Base or Polygon for triangular routes; agents on one chain are a Pro feature.
+
+**Q: Can it span chains?**
+
+A: Yes on Scale, with per-leg bots. Cross-chain routes cannot revert as a whole.
+
+[Use cases](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/use-cases/) — All use cases, and how to tell which you are.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/use-cases/low-latency-operator/ -->
+# An operator with low latency
+
+You already run a node and can land inside a block. Sandwiching on a cheap chain with a private relay is the fit — the constraint is the race, not the parameters.
+
+## Why this fits
+
+You are not learning what a sandwich is; you are competing on infrastructure. Your edge is arrival time and bid discipline, both of which you already control.
+
+## What you need
+
+- Your own RPC with sub-100 ms p95.
+- A relay with a good inclusion record.
+- Inventory for both legs on each pool.
+- A gas ceiling tuned per pool, not per chain.
+
+## The number to watch
+
+Outbid rate. Under 40% on a pool means your latency is competitive there; above 60% means it is not, whatever the gas.
+
+## Questions
+
+**Q: Is Ethereum viable?**
+
+A: Only above about $200 of extracted value per hit. Below that the $25–$35 gas wins.
+
+**Q: Do I need inventory?**
+
+A: A flashloan can fund both legs if you prefer no inventory, at a fee and extra gas.
+
+[Use cases](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/use-cases/) — All use cases, and how to tell which you are.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/use-cases/no-capital-starter/ -->
+# Starting with almost no capital
+
+Flashloan arbitrage needs gas and a route, not a balance. A failed route reverts whole, so the learning cost is RPC time rather than capital.
+
+## Why this fits
+
+There is no inventory to fund and no debt to carry. The bot either closes the loop inside one transaction or reverts. That makes the first month cheap and honest.
+
+## What you need
+
+- Gas on a cheap chain — Polygon or Base.
+- A triangle with real depth on both legs.
+- A profit floor above gas plus fees.
+
+## Where it stops working
+
+When a route is found by every bot on the chain. That is a pool problem, not a tuning problem — move the triangle.
+
+## Questions
+
+**Q: Do I need a loan source?**
+
+A: Yes, and its fee must be in the bot — a zero fee makes a dead route look profitable.
+
+**Q: How long before a decision?**
+
+A: Two weeks of paper. If more than 60% of attempts revert on Ethereum, move chain.
+
+[Use cases](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/use-cases/) — All use cases, and how to tell which you are.
+
+
+---
+
+<!-- https://ai-mev-arbitrage.example.com/use-cases/stablecoin-holder/ -->
+# A stablecoin holder running liquidation bots
+
+You hold stables and want a fixed discount rather than a race. Liquidation is the strategy: seize collateral at 5–15% below market and manage the asset you receive.
+
+## Why this fits
+
+The bonus is fixed by the protocol, not discovered by a route hunt. The work is book-keeping: which markets, which collaterals, which gas band. It is closer to credit work than to MEV.
+
+## What you need
+
+- The debt asset on hand — USDC, USDT or the market's borrow asset.
+- A pinned market list and a collateral preference.
+- Gas in the chain's native token.
+- A health-factor watcher at 1.2 and 1.05.
+
+## The risk you carry
+
+You receive collateral, not cash. In a crash that collateral can be worth less than the repayment, and you are the one holding it.
+
+## Questions
+
+**Q: Can I liquidate with a flashloan?**
+
+A: Yes, and it removes the capital requirement at the cost of a loan fee and more gas.
+
+**Q: Which chain?**
+
+A: Venus on BSC for volume and cheap gas; Aave on Arbitrum second.
+
+[Use cases](https://ai-mev-arbitrage.example.comhttps://ai-mev-arbitrage.example.com/use-cases/) — All use cases, and how to tell which you are.

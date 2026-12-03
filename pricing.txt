@@ -1,0 +1,15 @@
+# ArbAI pricing — 2026-12-03 (USD)
+# Plans
+Simulate	$0	forever	Cross-slot bot creator|All 7 chains, read-only|Live DexScreener feed|Paper execution and PnL|Risk presets and simulator
+Pro	$49	per month	Live execution on 3 chains|Private bundle submission|Per-bot gas ceiling and slippage guard|Liquidation watcher with health-factor alerts|Email support in 24h
+Scale	$199	per month + 0.9% of realised profit	Unlimited live bots|All 7 chains, cross-chain routes|Agent SDK and webhooks|Dedicated relay endpoint and API keys|Priority support and SLA
+
+# Typical gas per execution (units, not USD)
+Sandwich bot, 1 pool, Ethereum	180k–260k	Two swaps against the victim's route. Most hits are outbid.
+Triangular flashloan arb, 3 hops	320k–520k	Three swaps plus loan open/close. Reverts are free on-chain but cost RPC calls.
+Liquidation call, Aave V3	220k–400k	Depends on collateral assets seized and debt repaid.
+
+# Notes
+- Plan prices are monthly, in USD, exclusive of gas and of any on-chain fees.
+- Scale adds 0.9% of realised profit, billed monthly.
+- Simulation is free forever and needs no wallet.

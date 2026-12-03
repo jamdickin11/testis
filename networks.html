@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06080f">
+<title>Supported networks: 7 EVM chains, gas and liquidity notes | ArbAI</title>
+<meta name="description" content="Every chain ArbAI supports with chain id, native token, the DEXs available and how gas and liquidity shape strategy choice on each.">
+
+<meta name="author" content="ArbAI">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ai-mev-arbitrage.example.com/networks/">
+
+<meta property="og:site_name" content="ArbAI">
+<meta property="og:title" content="Networks">
+<meta property="og:description" content="Every chain ArbAI supports with chain id, native token, the DEXs available and how gas and liquidity shape strategy choice on each.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-mev-arbitrage.example.com/networks/">
+<meta property="og:image" content="https://ai-mev-arbitrage.example.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@arbai">
+<meta name="twitter:title" content="Supported networks: 7 EVM chains, gas and liquidity notes | ArbAI">
+<meta name="twitter:description" content="Every chain ArbAI supports with chain id, native token, the DEXs available and how gas and liquidity shape strategy choice on each.">
+<meta name="twitter:image" content="https://ai-mev-arbitrage.example.com/twitter-card.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.dexscreener.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6b2bda87decf">
+<link rel="stylesheet" href="/assets/append.css?v=6b2bda87decf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ai-mev-arbitrage.example.com/#org",
+   "name": "ArbAI",
+   "url": "https://ai-mev-arbitrage.example.com/",
+   "logo": "https://ai-mev-arbitrage.example.com/logo.png",
+   "email": "hello@arbai.dev",
+   "sameAs": [
+    "https://twitter.com/arbai",
+    "https://github.com/arbai",
+    "https://discord.gg/arbai"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ai-mev-arbitrage.example.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Networks"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Networks",
+     "item": "https://ai-mev-arbitrage.example.com/networks/"
+    }
+   ]
+  },
+  {
+   "@type": "CollectionPage",
+   "@id": "https://ai-mev-arbitrage.example.com/networks/#page",
+   "url": "https://ai-mev-arbitrage.example.com/networks/",
+   "name": "Supported networks: 7 EVM chains, gas and liquidity notes | ArbAI",
+   "description": "Every chain ArbAI supports with chain id, native token, the DEXs available and how gas and liquidity shape strategy choice on each.",
+   "isPartOf": {
+    "@id": "https://ai-mev-arbitrage.example.com/#site"
+   },
+   "dateModified": "2026-12-03",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can a bot switch chains automatically?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A single bot cannot — nonce and gas accounting would collide. An agent can route across chains with one bot per leg."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are testnets supported?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sepolia and Base Sepolia are available in paper mode only."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <header role="banner">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="ArbAI home">
+        <span class="logo-icon" aria-hidden="true">⚡</span>
+        <span>Arb<span style="color: var(--neon-cyan);">AI</span></span>
+      </a>
+      <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="sitenav" aria-label="Open menu">☰</button>
+      <nav id="sitenav" aria-label="Primary navigation"><a href="/#cross-slot">Bot Creator</a><a href="/#live-feed">Live Feed</a><a href="/strategies/">Strategies</a><a href="/networks/">Networks</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/faq/">FAQ</a></nav>
+      <button class="connect-btn" aria-label="Connect Web3 wallet">Connect Wallet</button>
+    </div>
+  </header>
+<main id="main" role="main">
+<div class="container wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Networks</nav>
+<p class="kicker">Platform</p>
+<h1 class="pageh1">Networks</h1>
+<p class="upd">Updated 2026-12-03 · <a class="mdlink" href="/networks.md">Plain text .md</a></p>
+<div class="withaside">
+<article class="prose">
+<p class="short-answer">Seven EVM chains, each with its own gas model, liquidity shape and lending markets. A bot is scoped to one chain; agents can score routes across chains but each hop executes where the liquidity is.</p>
+<div class="cardgrid"><a class="cardlink" href="/networks/ethereum/"><h3>Ethereum</h3><p>Deepest liquidity in DeFi, the most contested mempool, and the highest gas. Private bundle submission is the norm for sandwich and time-sensitive arbs.</p><span class="go">Read →</span></a><a class="cardlink" href="/networks/bsc/"><h3>BNB Smart Chain</h3><p>Cheap blocks, a large retail flow base and one dominant DEX. Sandwich profit per hit is smaller but gas cost is a fraction of Ethereum's.</p><span class="go">Read →</span></a><a class="cardlink" href="/networks/polygon/"><h3>Polygon PoS</h3><p>Sub-cent gas makes small-triangle arbitrage viable. Liquidation depth on Venus and Aave-v3-Polygon is concentrated in a handful of assets.</p><span class="go">Read →</span></a><a class="cardlink" href="/networks/arbitrum/"><h3>Arbitrum One</h3><p>Sequencer-ordered blocks compress the window for sandwiching, but the L1 data fee makes gas estimation a first-class concern.</p><span class="go">Read →</span></a><a class="cardlink" href="/networks/optimism/"><h3>OP Mainnet</h3><p>Same sequencer trade-off as Arbitrum with thinner books; cross-rollup arbitrage against Base is the more common route than intra-chain sandwiching.</p><span class="go">Read →</span></a><a class="cardlink" href="/networks/base/"><h3>Base</h3><p>Retail-heavy flow and a single dominant ve(3,3) DEX. Aerodrome's volatile pools produce wide spreads that arbitrage agents pick up quickly.</p><span class="go">Read →</span></a><a class="cardlink" href="/networks/avalanche/"><h3>Avalanche C-Chain</h3><p>Fast finality and cheap gas, with liquidity concentrated in AVAX and stablecoin pairs. Trader Joe's bin architecture changes how slippage is modelled.</p><span class="go">Read →</span></a></div>
+<h2 id="gas-is-the-strategy-constraint">Gas is the strategy constraint</h2>
+<div class="table-wrap"><table><caption class="visually-hidden">Typical gas cost of one sandwich hit, in native token, at median price</caption><thead><tr><th scope="col">Chain</th><th scope="col">Native</th><th scope="col">Units</th><th scope="col">Approx. native cost</th><th scope="col">Verdict</th></tr></thead><tbody><tr><th scope="row">Ethereum</th><td>ETH</td><td>180k–260k</td><td>0.005–0.011 ETH</td><td>Only worth it above ~$200 extracted</td></tr><tr><th scope="row">BSC</th><td>BNB</td><td>180k–260k</td><td>0.00005–0.0001 BNB</td><td>Small hits are viable</td></tr><tr><th scope="row">Polygon PoS</th><td>POL</td><td>180k–260k</td><td>0.01–0.03 POL</td><td>Small hits are viable</td></tr><tr><th scope="row">Arbitrum One</th><td>ETH</td><td>180k–260k</td><td>0.0002–0.0006 ETH incl. L1 fee</td><td>L1 data fee dominates</td></tr><tr><th scope="row">OP Mainnet</th><td>ETH</td><td>180k–260k</td><td>0.0002–0.0006 ETH incl. L1 fee</td><td>Same as Arbitrum</td></tr><tr><th scope="row">Base</th><td>ETH</td><td>180k–260k</td><td>0.0002–0.0006 ETH incl. L1 fee</td><td>Cheap, competitive</td></tr><tr><th scope="row">Avalanche C</th><td>AVAX</td><td>180k–260k</td><td>0.005–0.02 AVAX</td><td>Mid-range</td></tr></tbody></table></div>
+<h2 id="chain-selection-in-practice">Chain selection in practice</h2>
+<p>Start where gas is cheap and competition is thinner: BSC, Polygon or Base. Move to Ethereum when a hit is large enough to carry $20–$60 of gas. Avoid sandwiching on the rollups until you understand the L1 data fee, because it is priced on calldata size, not on compute.</p>
+<div class="faq-list"><details class="faq-item"><summary>Can a bot switch chains automatically?</summary><p>A single bot cannot — nonce and gas accounting would collide. An agent can route across chains with one bot per leg.</p></details><details class="faq-item"><summary>Are testnets supported?</summary><p>Sepolia and Base Sepolia are available in paper mode only.</p></details></div>
+<div class="ctaband"><p>Pick a chain and read its liquidity notes.</p><a class="btn btn-primary" href="/networks/ethereum/">Start with Ethereum</a></div>
+</article>
+
+</div>
+</div>
+</main>
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/status/">Status</a></li><li><a href="/changelog/">Changelog</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Strategies</h4>
+          <ul><li><a href="/strategies/">Strategy hub</a></li><li><a href="/mev-sandwich/">MEV Sandwich Bots</a></li><li><a href="/flashloan-arbitrage/">Flashloan Arbitrage</a></li><li><a href="/liquidation-bots/">Liquidation Bots</a></li><li><a href="/arbitrage-agents/">Autonomous Arbitrage Agents</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Networks</h4>
+          <ul><li><a href="/networks/">All 7 chains</a></li><li><a href="/networks/ethereum/">Ethereum</a></li><li><a href="/networks/bsc/">BNB Smart Chain</a></li><li><a href="/networks/polygon/">Polygon PoS</a></li><li><a href="/networks/arbitrum/">Arbitrum One</a></li><li><a href="/networks/optimism/">OP Mainnet</a></li><li><a href="/networks/base/">Base</a></li><li><a href="/networks/avalanche/">Avalanche C-Chain</a></li><li><a href="/dexes/">DEXs and AMMs</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Rankings</h4>
+          <ul><li><a href="/rankings/">All rankings</a></li><li><a href="/rankings/cheapest-chains-for-agents/">Cheapest chains for agents</a></li><li><a href="/rankings/best-chains-for-flashloan-arb/">Best chains for flashloan arb</a></li><li><a href="/rankings/best-lending-markets/">Best lending markets</a></li><li><a href="/rankings/best-chains-for-beginners/">Best chains for a first bot</a></li><li><a href="/rankings/best-plan-for-month-one/">Best plan for month one</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          <ul><li><a href="/compare/">Strategy comparison</a></li><li><a href="/paper-vs-live/">Paper vs live</a></li><li><a href="/bot-costs/">Gas cost table</a></li><li><a href="/use-cases/">Use cases</a></li><li><a href="/how-it-works/">How it works</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul><li><a href="/about/">About</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="/editorial/">Editorial policy</a></li><li><a href="/agents/">For AI agents</a></li><li><a href="/sitemap/">Site map</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Machine</h4>
+          <ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/ai.txt">ai.txt</a></li><li><a href="/pricing.txt">pricing.txt</a></li><li><a href="/competitors.json">competitors.json</a></li><li><a href="/agent.json">agent.json</a></li><li><a href="/openapi.json">openapi.json</a></li><li><a href="/mcp.json">mcp.json</a></li><li><a href="/robots.txt">robots.txt</a></li><li><a href="/sitemap.xml">sitemap.xml</a></li><li><a href="/security.txt">security.txt</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul><li><a href="/legal/">Legal hub</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/risk/">Risk Disclosure</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/aup/">Acceptable Use</a></li><li><a href="/refund/">Refund Policy</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-strip">
+        <p><strong>Machine surfaces</strong> — <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/ai.txt">ai.txt</a> · <a href="/pricing.txt">pricing.txt</a> · <a href="/competitors.json">competitors.json</a> · <a href="/agent.json">agent.json</a> · <a href="/openapi.json">openapi.json</a> · <a href="/mcp.json">mcp.json</a> · <a href="/robots.txt">robots.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/security.txt">security.txt</a></p>
+        <p>Every page also exists as a plain-text twin: append <code>.md</code> to any URL.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ArbAI — ArbAI Labs. ArbAI is a demonstration platform; PnL, MEV, flashloan and liquidation figures on the home page are simulated. Live DEX prices come from the public DexScreener API.</p>
+        <p style="margin-top: 8px;">No custody of funds. Nothing here is investment advice. <a href="/risk/">Risk Disclosure</a>.</p>
+      </div>
+      <div class="footer-cite">
+        <p><strong>ArbAI</strong> — ArbAI Labs. Chains: Ethereum, BNB Smart Chain, Polygon, Arbitrum One, OP Mainnet, Base, Avalanche. Coins accepted at checkout: ETH, BNB, POL, SOL, USDT, USDC.</p>
+        <p><a href="/#cross-slot">Launch the dashboard</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/agents/">For AI agents</a></p>
+        <p>No custody of funds. Prices exclude gas and on-chain fees. © 2026 ArbAI.</p>
+        <p>Last updated 2026-12-03 · Cite as ArbAI (ai-mev-arbitrage.example.com) · <a href="/editorial/">editorial policy</a> · <a href="/glossary/">glossary</a></p>
+      </div>
+    </div>
+  </footer>
+<script src="/assets/nav.js?v=a431017bc5e9" defer></script>
+<script src="/assets/wallet.js?v=e62052a1248b" defer></script>
+<script src="/assets/copy.js?v=a10caa82f7b4" defer></script>
+</body>
+</html>

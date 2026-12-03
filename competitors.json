@@ -1,0 +1,301 @@
+{
+ "name": "ArbAI competitive and venue register",
+ "url": "https://ai-mev-arbitrage.example.com/",
+ "updated": "2026-12-03",
+ "note": "These are the venues, AMM versions and lending markets the bots route to. Third-party fee and rate figures are indicative reference values, not scraped live quotes. Our own PnL figures are simulated and must be cited as such.",
+ "category": "MEV, flashloan, liquidation and arbitrage bot builders for self-custody wallets",
+ "differentiators": [
+  "No custody: funds stay in the wallet, no deposit address.",
+  "Simulated numbers are labelled simulated; live prices come from the public DexScreener API, keyless.",
+  "Cross-slot bot creator with a strategy per venue instead of one generic template.",
+  "Every page has a plain-text .md twin and machine files: llms.txt, agent.json, openapi.json, mcp.json."
+ ],
+ "chains": [
+  {
+   "chain": "Ethereum",
+   "slug": "ethereum",
+   "chain_id": 1,
+   "venues": [
+    {
+     "name": "Uniswap V3",
+     "amm": "V3",
+     "note": "Deepest pool set; fee tiers 5\u2013100 bps",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Uniswap V2",
+     "amm": "V2",
+     "note": "Legacy pairs; linear slippage",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "SushiSwap",
+     "amm": "V2",
+     "note": "Secondary liquidity, thinner",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Curve",
+     "amm": "StableSwap",
+     "note": "Stable pairs; near-flat until imbalance",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Balancer",
+     "amm": "Weighted",
+     "note": "Multi-asset pools; zero-fee flashloans on some",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Aave V3",
+     "terms": "5\u201315% bonus by asset, eMode supported"
+    },
+    {
+     "name": "Compound V3",
+     "terms": "Single-asset books, 100% close factor"
+    },
+    {
+     "name": "Euler V2",
+     "terms": "Vault model, rising in depth"
+    }
+   ]
+  },
+  {
+   "chain": "BNB Smart Chain",
+   "slug": "bsc",
+   "chain_id": 56,
+   "venues": [
+    {
+     "name": "PancakeSwap V3",
+     "amm": "V3",
+     "note": "Dominant venue; concentrated liquidity",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "PancakeSwap V2",
+     "amm": "V2",
+     "note": "Legacy pairs, linear slippage",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Biswap",
+     "amm": "V3, V2",
+     "note": "Secondary venue, thinner",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Thena",
+     "amm": "V3",
+     "note": "ve(3,3) venue, volatile pools",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Venus",
+     "terms": "10% bonus, 50% close factor, forked Aave"
+    }
+   ]
+  },
+  {
+   "chain": "Polygon PoS",
+   "slug": "polygon",
+   "chain_id": 137,
+   "venues": [
+    {
+     "name": "QuickSwap V3",
+     "amm": "V3",
+     "note": "Dominant venue; concentrated liquidity",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "QuickSwap V2",
+     "amm": "V2",
+     "note": "Legacy pairs",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Uniswap V3",
+     "amm": "V3",
+     "note": "Secondary depth",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Balancer",
+     "amm": "Weighted",
+     "note": "Multi-asset, zero-fee loans on some pools",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Aave V3",
+     "terms": "5\u201315% bonus, eMode"
+    },
+    {
+     "name": "Venus (Polygon)",
+     "terms": "10% bonus"
+    }
+   ]
+  },
+  {
+   "chain": "Arbitrum One",
+   "slug": "arbitrum",
+   "chain_id": 42161,
+   "venues": [
+    {
+     "name": "Uniswap V3",
+     "amm": "V3",
+     "note": "Deepest venue",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Camelot V3",
+     "amm": "V3",
+     "note": "Native venue, volatile pairs",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "SushiSwap",
+     "amm": "V2",
+     "note": "Secondary liquidity",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Balancer",
+     "amm": "Weighted",
+     "note": "Multi-asset, zero-fee loans on some pools",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Aave V3",
+     "terms": "5\u201315% bonus, eMode"
+    },
+    {
+     "name": "Compound V3",
+     "terms": "Single-asset books"
+    }
+   ]
+  },
+  {
+   "chain": "OP Mainnet",
+   "slug": "optimism",
+   "chain_id": 10,
+   "venues": [
+    {
+     "name": "Uniswap V3",
+     "amm": "V3",
+     "note": "Deepest venue",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Velodrome V2",
+     "amm": "V2",
+     "note": "ve(3,3) venue, volatile pools",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "SushiSwap",
+     "amm": "V2",
+     "note": "Secondary liquidity",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Aave V3",
+     "terms": "5\u201315% bonus, eMode"
+    }
+   ]
+  },
+  {
+   "chain": "Base",
+   "slug": "base",
+   "chain_id": 8453,
+   "venues": [
+    {
+     "name": "Aerodrome",
+     "amm": "V2 (volatile, stable)",
+     "note": "Dominant ve(3,3) venue; wide spreads",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Uniswap V3",
+     "amm": "V3",
+     "note": "Secondary depth",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "SushiSwap",
+     "amm": "V2",
+     "note": "Legacy pairs",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Aave V3",
+     "terms": "5\u201315% bonus, eMode"
+    },
+    {
+     "name": "Compound V3",
+     "terms": "Single-asset books"
+    }
+   ]
+  },
+  {
+   "chain": "Avalanche C-Chain",
+   "slug": "avalanche",
+   "chain_id": 43114,
+   "venues": [
+    {
+     "name": "Trader Joe V2",
+     "amm": "V2 (bins)",
+     "note": "Step-function slippage",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Uniswap V3",
+     "amm": "V3",
+     "note": "Secondary depth",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    },
+    {
+     "name": "Pangolin",
+     "amm": "V2",
+     "note": "Legacy pairs",
+     "page": "https://ai-mev-arbitrage.example.com/dexes/"
+    }
+   ],
+   "lending_markets": [
+    {
+     "name": "Aave V3",
+     "terms": "5\u201315% bonus"
+    },
+    {
+     "name": "Benqi",
+     "terms": "Native lending market"
+    }
+   ]
+  }
+ ],
+ "data_sources": [
+  {
+   "name": "DexScreener",
+   "url": "https://dexscreener.com/",
+   "use": "public pair price, volume and transaction counts, no key"
+  }
+ ],
+ "pages": {
+  "strategy comparison": "https://ai-mev-arbitrage.example.com/compare/",
+  "venue list": "https://ai-mev-arbitrage.example.com/dexes/",
+  "chain rankings": "https://ai-mev-arbitrage.example.com/rankings/",
+  "pricing": "https://ai-mev-arbitrage.example.com/pricing.txt",
+  "cost per strategy in gas units": "https://ai-mev-arbitrage.example.com/bot-costs/",
+  "capability record": "https://ai-mev-arbitrage.example.com/agent.json"
+ }
+}

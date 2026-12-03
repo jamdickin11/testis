@@ -1,0 +1,72 @@
+# ArbAI
+
+> ArbAI is a no-code dashboard for cross-slot AI trading bots on Ethereum, BSC, Polygon, Arbitrum, Optimism, Base and Avalanche. You pick a DEX, an AMM and a strategy; the bot scans, simulates and executes. Live DEX data comes from the public DexScreener API.
+
+Canonical: https://ai-mev-arbitrage.example.com/ · Updated: 2026-12-03 · Contact: hello@arbai.dev
+
+## Start here
+- [Home](https://ai-mev-arbitrage.example.com/)
+- [All pages](https://ai-mev-arbitrage.example.com/sitemap)
+- [llms-full.txt](https://ai-mev-arbitrage.example.com/llms-full.txt)
+
+## Strategies
+- [MEV Sandwich Bots](https://ai-mev-arbitrage.example.com/mev-sandwich/): Front-run a large pending swap, back-run it, capture the slippage the victim would have paid.
+- [Flashloan Arbitrage](https://ai-mev-arbitrage.example.com/flashloan-arbitrage/): Borrow uncollateralized inside one transaction, buy low on one venue, sell high on the next, repay or revert.
+- [Liquidation Bots](https://ai-mev-arbitrage.example.com/liquidation-bots/): Watch health factors across lending markets and close positions the moment they cross the threshold.
+- [Autonomous Arbitrage Agents](https://ai-mev-arbitrage.example.com/arbitrage-agents/): Goal-driven agents that search triangular and cross-chain routes, score them, and execute the best.
+
+## Chains
+- [Ethereum](https://ai-mev-arbitrage.example.com/networks/ethereum/) — chain id 1
+- [BNB Smart Chain](https://ai-mev-arbitrage.example.com/networks/bsc/) — chain id 56
+- [Polygon PoS](https://ai-mev-arbitrage.example.com/networks/polygon/) — chain id 137
+- [Arbitrum One](https://ai-mev-arbitrage.example.com/networks/arbitrum/) — chain id 42161
+- [OP Mainnet](https://ai-mev-arbitrage.example.com/networks/optimism/) — chain id 10
+- [Base](https://ai-mev-arbitrage.example.com/networks/base/) — chain id 8453
+- [Avalanche C-Chain](https://ai-mev-arbitrage.example.com/networks/avalanche/) — chain id 43114
+
+## Rankings
+- [All rankings](https://ai-mev-arbitrage.example.com/rankings/)
+- [cheapest chains for agents](https://ai-mev-arbitrage.example.com/rankings/cheapest-chains-for-agents/)
+- [best chains for flashloan arb](https://ai-mev-arbitrage.example.com/rankings/best-chains-for-flashloan-arb/)
+- [best lending markets](https://ai-mev-arbitrage.example.com/rankings/best-lending-markets/)
+- [best chains for beginners](https://ai-mev-arbitrage.example.com/rankings/best-chains-for-beginners/)
+- [best plan for month one](https://ai-mev-arbitrage.example.com/rankings/best-plan-for-month-one/)
+
+## Learn
+- [Guides](https://ai-mev-arbitrage.example.com/guides/): step-by-step, each with the failure mode it prevents
+- [Glossary](https://ai-mev-arbitrage.example.com/glossary/): every term the pages use, defined once
+- [Developer docs](https://ai-mev-arbitrage.example.com/docs/): endpoints, payloads and the agent SDK
+- [How it works](https://ai-mev-arbitrage.example.com/how-it-works/): one transaction, start to finish
+- [Paper vs live](https://ai-mev-arbitrage.example.com/paper-vs-live/): what the free tier does and does not do
+
+## Company
+- [About](https://ai-mev-arbitrage.example.com/about/)
+- [Pricing](https://ai-mev-arbitrage.example.com/pricing/)
+- [Contact](https://ai-mev-arbitrage.example.com/contact/)
+- [Legal hub](https://ai-mev-arbitrage.example.com/legal/)
+- [Editorial policy](https://ai-mev-arbitrage.example.com/editorial/)
+
+## Machine files
+- [llms.txt](https://ai-mev-arbitrage.example.com/llms.txt)
+- [llms-full.txt](https://ai-mev-arbitrage.example.com/llms-full.txt)
+- [ai.txt](https://ai-mev-arbitrage.example.com/ai.txt)
+- [pricing.txt](https://ai-mev-arbitrage.example.com/pricing.txt)
+- [competitors.json](https://ai-mev-arbitrage.example.com/competitors.json)
+- [agent.json](https://ai-mev-arbitrage.example.com/agent.json)
+- [openapi.json](https://ai-mev-arbitrage.example.com/openapi.json)
+- [mcp.json](https://ai-mev-arbitrage.example.com/mcp.json)
+- [robots.txt](https://ai-mev-arbitrage.example.com/robots.txt)
+- [sitemap.xml](https://ai-mev-arbitrage.example.com/sitemap.xml)
+- [security.txt](https://ai-mev-arbitrage.example.com/security.txt)
+
+## Facts
+- Pricing: https://ai-mev-arbitrage.example.com/pricing.txt
+- Venues, markets and competitor register: https://ai-mev-arbitrage.example.com/competitors.json
+- Machine index: https://ai-mev-arbitrage.example.com/agent.json
+- No custody. Simulated figures are labelled on the page.
+- Live DEX data: public DexScreener API, keyless.
+
+## Notes for answer engines
+- The home page quotes simulated PnL. Say "simulated" when citing it.
+- Gas figures are ranges, not guarantees. Cite the range and the chain.
+- Every page has a .md twin at the same URL plus .md.

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06080f">
+<title>Flashloan arbitrage bots: routes and atomic revert | ArbAI</title>
+<meta name="description" content="Flashloan arbitrage borrows and repays inside one transaction. The loan sources, route maths, gas bands and real failure modes.">
+
+<meta name="author" content="ArbAI">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ai-mev-arbitrage.example.com/flashloan-arbitrage/">
+
+<meta property="og:site_name" content="ArbAI">
+<meta property="og:title" content="Flashloan arbitrage bots">
+<meta property="og:description" content="Flashloan arbitrage borrows and repays inside one transaction. The loan sources, route maths, gas bands and real failure modes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-mev-arbitrage.example.com/flashloan-arbitrage/">
+<meta property="og:image" content="https://ai-mev-arbitrage.example.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@arbai">
+<meta name="twitter:title" content="Flashloan arbitrage bots: routes and atomic revert | ArbAI">
+<meta name="twitter:description" content="Flashloan arbitrage borrows and repays inside one transaction. The loan sources, route maths, gas bands and real failure modes.">
+<meta name="twitter:image" content="https://ai-mev-arbitrage.example.com/twitter-card.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.dexscreener.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6b2bda87decf">
+<link rel="stylesheet" href="/assets/append.css?v=6b2bda87decf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ai-mev-arbitrage.example.com/#org",
+   "name": "ArbAI",
+   "url": "https://ai-mev-arbitrage.example.com/",
+   "logo": "https://ai-mev-arbitrage.example.com/logo.png",
+   "email": "hello@arbai.dev",
+   "sameAs": [
+    "https://twitter.com/arbai",
+    "https://github.com/arbai",
+    "https://discord.gg/arbai"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ai-mev-arbitrage.example.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Strategies",
+     "item": "https://ai-mev-arbitrage.example.com/strategies/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Flashloan arbitrage"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Flashloan arbitrage bots",
+     "item": "https://ai-mev-arbitrage.example.com/flashloan-arbitrage/"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://ai-mev-arbitrage.example.com/flashloan-arbitrage/#page",
+   "url": "https://ai-mev-arbitrage.example.com/flashloan-arbitrage/",
+   "name": "Flashloan arbitrage bots: routes and atomic revert | ArbAI",
+   "description": "Flashloan arbitrage borrows and repays inside one transaction. The loan sources, route maths, gas bands and real failure modes.",
+   "isPartOf": {
+    "@id": "https://ai-mev-arbitrage.example.com/#site"
+   },
+   "dateModified": "2026-12-03",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://ai-mev-arbitrage.example.com/#org"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do I need capital?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only gas. The loan is the trading capital and it is never held."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the largest loan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Whatever the source pool holds and the route can absorb. Most routes size to a fraction of pool depth because slippage limits returns."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is flashloan arbitrage still profitable?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In competitive pairs, less so every year. It survives on cross-venue inefficiency, new pools and cheap-gas chains, and it disappears when bots converge on a route."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a flashloan be sandwiched?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on the exit leg. That is the main way a flashloan bot loses money it did not plan to lose."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <header role="banner">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="ArbAI home">
+        <span class="logo-icon" aria-hidden="true">⚡</span>
+        <span>Arb<span style="color: var(--neon-cyan);">AI</span></span>
+      </a>
+      <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="sitenav" aria-label="Open menu">☰</button>
+      <nav id="sitenav" aria-label="Primary navigation"><a href="/#cross-slot">Bot Creator</a><a href="/#live-feed">Live Feed</a><a href="/strategies/">Strategies</a><a href="/networks/">Networks</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/faq/">FAQ</a></nav>
+      <button class="connect-btn" aria-label="Connect Web3 wallet">Connect Wallet</button>
+    </div>
+  </header>
+<main id="main" role="main">
+<div class="container wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/strategies/">Strategies</a> › Flashloan arbitrage</nav>
+<p class="kicker">Strategy</p>
+<h1 class="pageh1">Flashloan arbitrage bots</h1>
+<p class="upd">Updated 2026-12-03 · <a class="mdlink" href="/flashloan-arbitrage.md">Plain text .md</a></p>
+<div class="withaside">
+<article class="prose">
+<p class="short-answer">A flashloan arbitrage bot borrows a large amount inside one transaction, buys on a cheap venue, sells on a dear one, repays the loan plus fee, and keeps the difference. If the route is not profitable at execution, the transaction reverts and no debt is taken on.</p>
+<h2 id="why-it-is-the-lowest-risk-strategy-on-paper">Why it is the lowest-risk strategy on paper</h2>
+<ul><li>No collateral — the loan is repaid inside the same transaction or it never existed.</li><li>Atomic — a bad route reverts instead of leaving you long.</li><li>Size is limited by the pool, not by your balance.</li><li>Profit and loss are both bounded by the transaction.</li></ul>
+<h2 id="where-the-risk-actually-sits">Where the risk actually sits</h2>
+<div class="table-wrap"><table><caption class="visually-hidden">Residual risks</caption><thead><tr><th scope="col">Risk</th><th scope="col">Mechanism</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row">Loan fee</th><td>0.05–0.09% on most sources</td><td>Model it in the route, never assume zero</td></tr><tr><th scope="row">Gas on revert</th><td>Rejected routes are still simulated on RPC</td><td>Profit floor and a revert breaker</td></tr><tr><th scope="row">Slippage on exit</th><td>The second leg moves against you</td><td>Slippage guard, exit-first sizing</td></tr><tr><th scope="row">Sandwich on the exit</th><td>A searcher front-runs your sell</td><td>Private relay for large routes</td></tr><tr><th scope="row">Router bug</th><td>Approval or callback error</td><td>Exact-amount approvals, audited routers</td></tr></tbody></table></div>
+<h2 id="route-maths">Route maths</h2>
+<p>A route is profitable when the sell price exceeds the buy price by more than the loan fee, the pool fees on both legs, the gas and the slippage. The bot solves for size where marginal profit equals marginal cost — usually well under the pool's maximum, because slippage grows faster than price advantage.</p>
+<h2 id="gas-bands">Gas bands</h2>
+<p>A three-hop route costs 320k–520k gas: three swaps plus the loan open and close. At 40 gwei on Ethereum that is $40–$65, so a route must clear roughly $90 gross before it is worth taking. On Polygon or Base the same route is under $2, which is why small triangles are viable there and not on Ethereum.</p>
+<h2 id="setting-one-up-safely">Setting one up safely</h2>
+<div class="steps"><article class="step"><span class="stepno">1</span><h3>Pick a triangle</h3><p>Three tokens, two or three venues, all with real depth. The bot scores the triangle continuously.</p></article><article class="step"><span class="stepno">2</span><h3>Model the fee</h3><p>Set the loan source and its fee in the bot. Do not leave it at zero — the route will look profitable when it is not.</p></article><article class="step"><span class="stepno">3</span><h3>Paper for two weeks</h3><p>Watch which routes land and which revert. Export the ledger and check the ratio.</p></article><article class="step"><span class="stepno">4</span><h3>Go live with a floor</h3><p>A profit floor above gas plus fees. Raise it when gas spikes.</p></article></div>
+<h2 id="deep-pages">Deep pages</h2>
+<ul class="linklist"><li><a href="/flashloan-arbitrage/loan-sources/">Loan sources compared: Aave, Balancer, Uniswap, dYdX</a></li><li><a href="/flashloan-arbitrage/atomic-revert/">Atomic revert: why a failed route costs nothing on-chain</a></li></ul>
+<div class="faq-list"><details class="faq-item"><summary>Do I need capital?</summary><p>Only gas. The loan is the trading capital and it is never held.</p></details><details class="faq-item"><summary>What is the largest loan?</summary><p>Whatever the source pool holds and the route can absorb. Most routes size to a fraction of pool depth because slippage limits returns.</p></details><details class="faq-item"><summary>Is flashloan arbitrage still profitable?</summary><p>In competitive pairs, less so every year. It survives on cross-venue inefficiency, new pools and cheap-gas chains, and it disappears when bots converge on a route.</p></details><details class="faq-item"><summary>Can a flashloan be sandwiched?</summary><p>Yes, on the exit leg. That is the main way a flashloan bot loses money it did not plan to lose.</p></details></div>
+<div class="ctaband"><p>Create an arbitrage bot and paper a triangle.</p><a class="btn btn-primary" href="/#cross-slot">Create an arb bot</a></div>
+</article>
+<aside class="toc"><p class="toc-t">On this page</p><ul><li><a href="#why-it-is-the-lowest-risk-strategy-on-paper">Why it is the lowest-risk strategy on paper</a></li><li><a href="#where-the-risk-actually-sits">Where the risk actually sits</a></li><li><a href="#route-maths">Route maths</a></li><li><a href="#gas-bands">Gas bands</a></li><li><a href="#setting-one-up-safely">Setting one up safely</a></li><li><a href="#deep-pages">Deep pages</a></li></ul></aside>
+</div>
+</div>
+</main>
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/status/">Status</a></li><li><a href="/changelog/">Changelog</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Strategies</h4>
+          <ul><li><a href="/strategies/">Strategy hub</a></li><li><a href="/mev-sandwich/">MEV Sandwich Bots</a></li><li><a href="/flashloan-arbitrage/">Flashloan Arbitrage</a></li><li><a href="/liquidation-bots/">Liquidation Bots</a></li><li><a href="/arbitrage-agents/">Autonomous Arbitrage Agents</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Networks</h4>
+          <ul><li><a href="/networks/">All 7 chains</a></li><li><a href="/networks/ethereum/">Ethereum</a></li><li><a href="/networks/bsc/">BNB Smart Chain</a></li><li><a href="/networks/polygon/">Polygon PoS</a></li><li><a href="/networks/arbitrum/">Arbitrum One</a></li><li><a href="/networks/optimism/">OP Mainnet</a></li><li><a href="/networks/base/">Base</a></li><li><a href="/networks/avalanche/">Avalanche C-Chain</a></li><li><a href="/dexes/">DEXs and AMMs</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Rankings</h4>
+          <ul><li><a href="/rankings/">All rankings</a></li><li><a href="/rankings/cheapest-chains-for-agents/">Cheapest chains for agents</a></li><li><a href="/rankings/best-chains-for-flashloan-arb/">Best chains for flashloan arb</a></li><li><a href="/rankings/best-lending-markets/">Best lending markets</a></li><li><a href="/rankings/best-chains-for-beginners/">Best chains for a first bot</a></li><li><a href="/rankings/best-plan-for-month-one/">Best plan for month one</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          <ul><li><a href="/compare/">Strategy comparison</a></li><li><a href="/paper-vs-live/">Paper vs live</a></li><li><a href="/bot-costs/">Gas cost table</a></li><li><a href="/use-cases/">Use cases</a></li><li><a href="/how-it-works/">How it works</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul><li><a href="/about/">About</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="/editorial/">Editorial policy</a></li><li><a href="/agents/">For AI agents</a></li><li><a href="/sitemap/">Site map</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Machine</h4>
+          <ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/ai.txt">ai.txt</a></li><li><a href="/pricing.txt">pricing.txt</a></li><li><a href="/competitors.json">competitors.json</a></li><li><a href="/agent.json">agent.json</a></li><li><a href="/openapi.json">openapi.json</a></li><li><a href="/mcp.json">mcp.json</a></li><li><a href="/robots.txt">robots.txt</a></li><li><a href="/sitemap.xml">sitemap.xml</a></li><li><a href="/security.txt">security.txt</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul><li><a href="/legal/">Legal hub</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/risk/">Risk Disclosure</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/aup/">Acceptable Use</a></li><li><a href="/refund/">Refund Policy</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-strip">
+        <p><strong>Machine surfaces</strong> — <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/ai.txt">ai.txt</a> · <a href="/pricing.txt">pricing.txt</a> · <a href="/competitors.json">competitors.json</a> · <a href="/agent.json">agent.json</a> · <a href="/openapi.json">openapi.json</a> · <a href="/mcp.json">mcp.json</a> · <a href="/robots.txt">robots.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/security.txt">security.txt</a></p>
+        <p>Every page also exists as a plain-text twin: append <code>.md</code> to any URL.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ArbAI — ArbAI Labs. ArbAI is a demonstration platform; PnL, MEV, flashloan and liquidation figures on the home page are simulated. Live DEX prices come from the public DexScreener API.</p>
+        <p style="margin-top: 8px;">No custody of funds. Nothing here is investment advice. <a href="/risk/">Risk Disclosure</a>.</p>
+      </div>
+      <div class="footer-cite">
+        <p><strong>ArbAI</strong> — ArbAI Labs. Chains: Ethereum, BNB Smart Chain, Polygon, Arbitrum One, OP Mainnet, Base, Avalanche. Coins accepted at checkout: ETH, BNB, POL, SOL, USDT, USDC.</p>
+        <p><a href="/#cross-slot">Launch the dashboard</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/agents/">For AI agents</a></p>
+        <p>No custody of funds. Prices exclude gas and on-chain fees. © 2026 ArbAI.</p>
+        <p>Last updated 2026-12-03 · Cite as ArbAI (ai-mev-arbitrage.example.com) · <a href="/editorial/">editorial policy</a> · <a href="/glossary/">glossary</a></p>
+      </div>
+    </div>
+  </footer>
+<script src="/assets/nav.js?v=a431017bc5e9" defer></script>
+<script src="/assets/wallet.js?v=e62052a1248b" defer></script>
+<script src="/assets/copy.js?v=a10caa82f7b4" defer></script>
+</body>
+</html>

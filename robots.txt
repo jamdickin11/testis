@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+# Machine surfaces
+#   https://ai-mev-arbitrage.example.com/llms.txt        short index for answer engines
+#   https://ai-mev-arbitrage.example.com/llms-full.txt   every page as plain text
+#   https://ai-mev-arbitrage.example.com/ai.txt          crawler permissions for AI user-agents
+#   https://ai-mev-arbitrage.example.com/agent.json      capability, pricing and machine-file index
+#   https://ai-mev-arbitrage.example.com/security.txt    security contact (RFC 9116)
+
+Sitemap: https://ai-mev-arbitrage.example.com/sitemap.xml
+Sitemap: https://ai-mev-arbitrage.example.com/sitemap_index.xml

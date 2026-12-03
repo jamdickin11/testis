@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06080f">
+<title>Developer documentation: API, SDK, webhooks, quickstart | ArbAI</title>
+<meta name="description" content="Everything needed to drive ArbAI from code: authentication, the bot resource, simulation, webhooks and the SDK. Start with the quickstart.">
+
+<meta name="author" content="ArbAI">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ai-mev-arbitrage.example.com/docs/">
+
+<meta property="og:site_name" content="ArbAI">
+<meta property="og:title" content="Documentation">
+<meta property="og:description" content="Everything needed to drive ArbAI from code: authentication, the bot resource, simulation, webhooks and the SDK. Start with the quickstart.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-mev-arbitrage.example.com/docs/">
+<meta property="og:image" content="https://ai-mev-arbitrage.example.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@arbai">
+<meta name="twitter:title" content="Developer documentation: API, SDK, webhooks, quickstart | ArbAI">
+<meta name="twitter:description" content="Everything needed to drive ArbAI from code: authentication, the bot resource, simulation, webhooks and the SDK. Start with the quickstart.">
+<meta name="twitter:image" content="https://ai-mev-arbitrage.example.com/twitter-card.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.dexscreener.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6b2bda87decf">
+<link rel="stylesheet" href="/assets/append.css?v=6b2bda87decf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ai-mev-arbitrage.example.com/#org",
+   "name": "ArbAI",
+   "url": "https://ai-mev-arbitrage.example.com/",
+   "logo": "https://ai-mev-arbitrage.example.com/logo.png",
+   "email": "hello@arbai.dev",
+   "sameAs": [
+    "https://twitter.com/arbai",
+    "https://github.com/arbai",
+    "https://discord.gg/arbai"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ai-mev-arbitrage.example.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Docs"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Documentation",
+     "item": "https://ai-mev-arbitrage.example.com/docs/"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://ai-mev-arbitrage.example.com/docs/#page",
+   "url": "https://ai-mev-arbitrage.example.com/docs/",
+   "name": "Developer documentation: API, SDK, webhooks, quickstart | ArbAI",
+   "description": "Everything needed to drive ArbAI from code: authentication, the bot resource, simulation, webhooks and the SDK. Start with the quickstart.",
+   "isPartOf": {
+    "@id": "https://ai-mev-arbitrage.example.com/#site"
+   },
+   "dateModified": "2026-12-03",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://ai-mev-arbitrage.example.com/#org"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <header role="banner">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="ArbAI home">
+        <span class="logo-icon" aria-hidden="true">⚡</span>
+        <span>Arb<span style="color: var(--neon-cyan);">AI</span></span>
+      </a>
+      <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="sitenav" aria-label="Open menu">☰</button>
+      <nav id="sitenav" aria-label="Primary navigation"><a href="/#cross-slot">Bot Creator</a><a href="/#live-feed">Live Feed</a><a href="/strategies/">Strategies</a><a href="/networks/">Networks</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/faq/">FAQ</a></nav>
+      <button class="connect-btn" aria-label="Connect Web3 wallet">Connect Wallet</button>
+    </div>
+  </header>
+<main id="main" role="main">
+<div class="container wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Docs</nav>
+<p class="kicker">Docs</p>
+<h1 class="pageh1">Documentation</h1>
+<p class="upd">Updated 2026-12-03 · <a class="mdlink" href="/docs.md">Plain text .md</a></p>
+<div class="withaside">
+<article class="prose">
+<p class="short-answer">ArbAI exposes a JSON API over HTTPS for bot lifecycle, simulation and ledger reads. Authentication is a scoped API key; an SDK wraps it for TypeScript. Every endpoint is idempotent where it matters and returns a request id.</p>
+<div class="cardgrid"><a class="cardlink" href="/docs/quickstart/"><h3>Quickstart</h3><p>Create a key, create a bot, simulate it and read the ledger in under ten minutes.</p><span class="go">Read →</span></a><a class="cardlink" href="/docs/api/"><h3>REST API</h3><p>The resource map: bots, routes, simulation, ledger, keys. Status codes and error shapes.</p><span class="go">Read →</span></a><a class="cardlink" href="/docs/sdk/"><h3>SDK</h3><p>The TypeScript client: install, auth, bot lifecycle, agent strategies.</p><span class="go">Read →</span></a><a class="cardlink" href="/docs/webhooks/"><h3>Webhooks</h3><p>Event types, signature verification and at-least-once delivery.</p><span class="go">Read →</span></a><a class="cardlink" href="/docs/glossary/"><h3>Glossary</h3><p>Terms used across the platform, defined once.</p><span class="go">Read →</span></a></div>
+<h2 id="base-url-and-versioning">Base URL and versioning</h2>
+<pre class="code"><code>https://ai-mev-arbitrage.example.com/api/v1</code></pre>
+<p>The version is in the path. Anything may change inside v1 but breaking changes get a new version with 30 days' notice in the <a href="/changelog/">changelog</a>.</p>
+<h2 id="authentication">Authentication</h2>
+<p>Send <code>Authorization: Bearer &lt;key&gt;</code>. Keys are scoped: a key can be read-only, can execute, or can administer. Create keys in the dashboard; they are shown once.</p>
+<h2 id="rate-limits">Rate limits</h2>
+<div class="table-wrap"><table><caption class="visually-hidden">Rate limits by plan</caption><thead><tr><th scope="col">Plan</th><th scope="col">Read</th><th scope="col">Write</th></tr></thead><tbody><tr><th scope="row">Free</th><td>60/min</td><td>10/min</td></tr><tr><th scope="row">Pro</th><td>600/min</td><td>120/min</td></tr><tr><th scope="row">Scale</th><td>3,000/min</td><td>600/min</td></tr></tbody></table></div>
+<p>A 429 carries <code>Retry-After</code> in seconds. Read limits and write limits are counted separately.</p>
+<h2 id="errors">Errors</h2>
+<pre class="code"><code>{
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;bot_not_found&quot;,
+    &quot;message&quot;: &quot;No bot with that id on this account&quot;,
+    &quot;request_id&quot;: &quot;req_01HX...&quot;
+  }
+}</code></pre>
+<p>Codes are stable strings, not prose. The request id is in the response header and in the log; quote it in support.</p>
+<h2 id="idempotency">Idempotency</h2>
+<p>POST requests that create or execute accept <code>Idempotency-Key</code>. A repeated key returns the original response for 24 hours.</p>
+<h2 id="environments">Environments</h2>
+<p>There is one environment. Simulation is a parameter on the bot, not a separate host.</p>
+<div class="ctaband"><p>Start with the quickstart.</p><a class="btn btn-primary" href="/docs/quickstart/">Quickstart</a></div>
+</article>
+<aside class="toc"><p class="toc-t">On this page</p><ul><li><a href="#base-url-and-versioning">Base URL and versioning</a></li><li><a href="#authentication">Authentication</a></li><li><a href="#rate-limits">Rate limits</a></li><li><a href="#errors">Errors</a></li><li><a href="#idempotency">Idempotency</a></li><li><a href="#environments">Environments</a></li></ul></aside>
+</div>
+</div>
+</main>
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/status/">Status</a></li><li><a href="/changelog/">Changelog</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Strategies</h4>
+          <ul><li><a href="/strategies/">Strategy hub</a></li><li><a href="/mev-sandwich/">MEV Sandwich Bots</a></li><li><a href="/flashloan-arbitrage/">Flashloan Arbitrage</a></li><li><a href="/liquidation-bots/">Liquidation Bots</a></li><li><a href="/arbitrage-agents/">Autonomous Arbitrage Agents</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Networks</h4>
+          <ul><li><a href="/networks/">All 7 chains</a></li><li><a href="/networks/ethereum/">Ethereum</a></li><li><a href="/networks/bsc/">BNB Smart Chain</a></li><li><a href="/networks/polygon/">Polygon PoS</a></li><li><a href="/networks/arbitrum/">Arbitrum One</a></li><li><a href="/networks/optimism/">OP Mainnet</a></li><li><a href="/networks/base/">Base</a></li><li><a href="/networks/avalanche/">Avalanche C-Chain</a></li><li><a href="/dexes/">DEXs and AMMs</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Rankings</h4>
+          <ul><li><a href="/rankings/">All rankings</a></li><li><a href="/rankings/cheapest-chains-for-agents/">Cheapest chains for agents</a></li><li><a href="/rankings/best-chains-for-flashloan-arb/">Best chains for flashloan arb</a></li><li><a href="/rankings/best-lending-markets/">Best lending markets</a></li><li><a href="/rankings/best-chains-for-beginners/">Best chains for a first bot</a></li><li><a href="/rankings/best-plan-for-month-one/">Best plan for month one</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          <ul><li><a href="/compare/">Strategy comparison</a></li><li><a href="/paper-vs-live/">Paper vs live</a></li><li><a href="/bot-costs/">Gas cost table</a></li><li><a href="/use-cases/">Use cases</a></li><li><a href="/how-it-works/">How it works</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul><li><a href="/about/">About</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="/editorial/">Editorial policy</a></li><li><a href="/agents/">For AI agents</a></li><li><a href="/sitemap/">Site map</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Machine</h4>
+          <ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/ai.txt">ai.txt</a></li><li><a href="/pricing.txt">pricing.txt</a></li><li><a href="/competitors.json">competitors.json</a></li><li><a href="/agent.json">agent.json</a></li><li><a href="/openapi.json">openapi.json</a></li><li><a href="/mcp.json">mcp.json</a></li><li><a href="/robots.txt">robots.txt</a></li><li><a href="/sitemap.xml">sitemap.xml</a></li><li><a href="/security.txt">security.txt</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul><li><a href="/legal/">Legal hub</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/risk/">Risk Disclosure</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/aup/">Acceptable Use</a></li><li><a href="/refund/">Refund Policy</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-strip">
+        <p><strong>Machine surfaces</strong> — <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/ai.txt">ai.txt</a> · <a href="/pricing.txt">pricing.txt</a> · <a href="/competitors.json">competitors.json</a> · <a href="/agent.json">agent.json</a> · <a href="/openapi.json">openapi.json</a> · <a href="/mcp.json">mcp.json</a> · <a href="/robots.txt">robots.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/security.txt">security.txt</a></p>
+        <p>Every page also exists as a plain-text twin: append <code>.md</code> to any URL.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ArbAI — ArbAI Labs. ArbAI is a demonstration platform; PnL, MEV, flashloan and liquidation figures on the home page are simulated. Live DEX prices come from the public DexScreener API.</p>
+        <p style="margin-top: 8px;">No custody of funds. Nothing here is investment advice. <a href="/risk/">Risk Disclosure</a>.</p>
+      </div>
+      <div class="footer-cite">
+        <p><strong>ArbAI</strong> — ArbAI Labs. Chains: Ethereum, BNB Smart Chain, Polygon, Arbitrum One, OP Mainnet, Base, Avalanche. Coins accepted at checkout: ETH, BNB, POL, SOL, USDT, USDC.</p>
+        <p><a href="/#cross-slot">Launch the dashboard</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/agents/">For AI agents</a></p>
+        <p>No custody of funds. Prices exclude gas and on-chain fees. © 2026 ArbAI.</p>
+        <p>Last updated 2026-12-03 · Cite as ArbAI (ai-mev-arbitrage.example.com) · <a href="/editorial/">editorial policy</a> · <a href="/glossary/">glossary</a></p>
+      </div>
+    </div>
+  </footer>
+<script src="/assets/nav.js?v=a431017bc5e9" defer></script>
+<script src="/assets/wallet.js?v=e62052a1248b" defer></script>
+<script src="/assets/copy.js?v=a10caa82f7b4" defer></script>
+</body>
+</html>

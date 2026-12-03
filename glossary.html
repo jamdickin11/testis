@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06080f">
+<title>Glossary of MEV, arbitrage and gas terms | ArbAI</title>
+<meta name="description" content="Plain definitions for the terms this site uses: MEV, sandwich, back-run, flashloan, health factor, close factor, slippage, bps, gas ceiling and the rest.">
+
+<meta name="author" content="ArbAI">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ai-mev-arbitrage.example.com/glossary/">
+
+<meta property="og:site_name" content="ArbAI">
+<meta property="og:title" content="Glossary">
+<meta property="og:description" content="Plain definitions for the terms this site uses: MEV, sandwich, back-run, flashloan, health factor, close factor, slippage, bps, gas ceiling and the rest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-mev-arbitrage.example.com/glossary/">
+<meta property="og:image" content="https://ai-mev-arbitrage.example.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@arbai">
+<meta name="twitter:title" content="Glossary of MEV, arbitrage and gas terms | ArbAI">
+<meta name="twitter:description" content="Plain definitions for the terms this site uses: MEV, sandwich, back-run, flashloan, health factor, close factor, slippage, bps, gas ceiling and the rest.">
+<meta name="twitter:image" content="https://ai-mev-arbitrage.example.com/twitter-card.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.dexscreener.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6b2bda87decf">
+<link rel="stylesheet" href="/assets/append.css?v=6b2bda87decf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ai-mev-arbitrage.example.com/#org",
+   "name": "ArbAI",
+   "url": "https://ai-mev-arbitrage.example.com/",
+   "logo": "https://ai-mev-arbitrage.example.com/logo.png",
+   "email": "hello@arbai.dev",
+   "sameAs": [
+    "https://twitter.com/arbai",
+    "https://github.com/arbai",
+    "https://discord.gg/arbai"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ai-mev-arbitrage.example.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Learn"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Glossary"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Glossary",
+     "item": "https://ai-mev-arbitrage.example.com/glossary/"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://ai-mev-arbitrage.example.com/glossary/#page",
+   "url": "https://ai-mev-arbitrage.example.com/glossary/",
+   "name": "Glossary of MEV, arbitrage and gas terms | ArbAI",
+   "description": "Plain definitions for the terms this site uses: MEV, sandwich, back-run, flashloan, health factor, close factor, slippage, bps, gas ceiling and the rest.",
+   "isPartOf": {
+    "@id": "https://ai-mev-arbitrage.example.com/#site"
+   },
+   "dateModified": "2026-12-03",
+   "inLanguage": "en"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <header role="banner">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="ArbAI home">
+        <span class="logo-icon" aria-hidden="true">⚡</span>
+        <span>Arb<span style="color: var(--neon-cyan);">AI</span></span>
+      </a>
+      <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="sitenav" aria-label="Open menu">☰</button>
+      <nav id="sitenav" aria-label="Primary navigation"><a href="/#cross-slot">Bot Creator</a><a href="/#live-feed">Live Feed</a><a href="/strategies/">Strategies</a><a href="/networks/">Networks</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/faq/">FAQ</a></nav>
+      <button class="connect-btn" aria-label="Connect Web3 wallet">Connect Wallet</button>
+    </div>
+  </header>
+<main id="main" role="main">
+<div class="container wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Learn › Glossary</nav>
+<p class="kicker">Learn</p>
+<h1 class="pageh1">Glossary</h1>
+<p class="upd">Updated 2026-12-03 · <a class="mdlink" href="/glossary.md">Plain text .md</a></p>
+<div class="withaside">
+<article class="prose">
+<p class="short-answer">One definition per term, in the sense this site means it. If a term is used loosely elsewhere, the strict meaning is the one applied in the docs and the bot creator.</p>
+<h2 id="trading-and-mev">Trading and MEV</h2>
+<div class="kvtable"><div class="kvrow"><span>MEV</span><span>Maximal extractable value: profit available to whoever controls transaction ordering in a block.</span></div><div class="kvrow"><span>Front-run</span><span>A transaction placed before a known pending transaction to move the price it will pay.</span></div><div class="kvrow"><span>Back-run</span><span>A transaction placed immediately after a known one to capture the price it moved.</span></div><div class="kvrow"><span>Sandwich</span><span>A front-run and a back-run around the same victim swap, capturing the slippage the victim would have paid.</span></div><div class="kvrow"><span>Victim</span><span>The transaction being front-run. The sandwich trades against it, not alongside it.</span></div><div class="kvrow"><span>Bundle</span><span>An ordered group of transactions submitted together so they land in the same block, all or nothing.</span></div><div class="kvrow"><span>Searcher</span><span>The operator that builds bundles. ArbAI users are searchers, competing on latency and bid.</span></div><div class="kvrow"><span>Relay</span><span>A service that forwards bundles straight to block builders, skipping the public mempool.</span></div><div class="kvrow"><span>Revert</span><span>A transaction that fails after execution and costs gas while changing no state.</span></div></div>
+<h2 id="arbitrage-and-lending">Arbitrage and lending</h2>
+<div class="table-wrap"><table><caption class="visually-hidden">Terms</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">Arbitrage</th><td>Buying on one venue and selling on another for a price difference.</td></tr><tr><th scope="row">Triangle</th><td>A three-leg route (A→B→A) that returns to the start asset.</td></tr><tr><th scope="row">Flashloan</th><td>An uncollateralised loan inside one transaction, repaid before it ends or the whole call reverts.</td></tr><tr><th scope="row">Liquidation</th><td>Closing an under-collateralised borrowing position for a protocol bonus.</td></tr><tr><th scope="row">Health factor</th><td>Collateral value ÷ debt value, weighted by liquidation thresholds. Below 1 the position is liquidatable.</td></tr><tr><th scope="row">Close factor</th><td>The share of a borrower's debt one liquidation call may repay.</td></tr><tr><th scope="row">Bonus</th><td>The protocol-set reward paid to a liquidator, taken from the seized collateral.</td></tr><tr><th scope="row">Bad debt</th><td>Debt left uncovered after a liquidation in a deep price gap.</td></tr><tr><th scope="row">Slippage</th><td>The difference between expected and executed price on a swap.</td></tr><tr><th scope="row">Price impact</th><td>How far your own order moves the pool price.</td></tr></tbody></table></div>
+<h2 id="gas-and-units">Gas and units</h2>
+<div class="kvtable"><div class="kvrow"><span>Gas</span><span>The unit of computational work. Price × units = what you pay.</span></div><div class="kvrow"><span>Gas ceiling</span><span>The maximum gas price a bot will pay for a hit; above it, it skips.</span></div><div class="kvrow"><span>Gwei</span><span>A billionth of the native token; the usual gas-price unit.</span></div><div class="kvrow"><span>bps</span><span>Basis points: one hundredth of a percent. 100 bps = 1%.</span></div><div class="kvrow"><span>Profit floor</span><span>The minimum net (after gas) a bot accepts before it fires.</span></div><div class="kvrow"><span>Outbid rate</span><span>How often another searcher won the same victim. Lower is better.</span></div></div>
+<h2 id="platform-terms">Platform terms</h2>
+<div class="kvtable"><div class="kvrow"><span>Paper mode</span><span>Replays real blocks, records intended actions, broadcasts nothing.</span></div><div class="kvrow"><span>Session key</span><span>A scoped signing key the browser holds so the wallet need not approve every hit.</span></div><div class="kvrow"><span>Non-custody</span><span>Funds stay in your wallet; ArbAI never holds them.</span></div><div class="kvrow"><span>Agent</span><span>A goal-driven loop that searches, scores and executes candidate routes.</span></div><div class="kvrow"><span>Ledger</span><span>The per-bot record of every row, paper or live, exportable as CSV.</span></div></div>
+<div class="callout"><strong>Strict meanings matter.</strong> A bot configured against a loose meaning of "profit" will fire on gross and eat the gas.</div>
+<div class="ctaband"><p>See the terms used in context in the developer docs.</p><a class="btn btn-primary" href="/docs/glossary/">Docs glossary</a></div>
+</article>
+<aside class="toc"><p class="toc-t">On this page</p><ul><li><a href="#trading-and-mev">Trading and MEV</a></li><li><a href="#arbitrage-and-lending">Arbitrage and lending</a></li><li><a href="#gas-and-units">Gas and units</a></li><li><a href="#platform-terms">Platform terms</a></li></ul></aside>
+</div>
+</div>
+</main>
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/status/">Status</a></li><li><a href="/changelog/">Changelog</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Strategies</h4>
+          <ul><li><a href="/strategies/">Strategy hub</a></li><li><a href="/mev-sandwich/">MEV Sandwich Bots</a></li><li><a href="/flashloan-arbitrage/">Flashloan Arbitrage</a></li><li><a href="/liquidation-bots/">Liquidation Bots</a></li><li><a href="/arbitrage-agents/">Autonomous Arbitrage Agents</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Networks</h4>
+          <ul><li><a href="/networks/">All 7 chains</a></li><li><a href="/networks/ethereum/">Ethereum</a></li><li><a href="/networks/bsc/">BNB Smart Chain</a></li><li><a href="/networks/polygon/">Polygon PoS</a></li><li><a href="/networks/arbitrum/">Arbitrum One</a></li><li><a href="/networks/optimism/">OP Mainnet</a></li><li><a href="/networks/base/">Base</a></li><li><a href="/networks/avalanche/">Avalanche C-Chain</a></li><li><a href="/dexes/">DEXs and AMMs</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Rankings</h4>
+          <ul><li><a href="/rankings/">All rankings</a></li><li><a href="/rankings/cheapest-chains-for-agents/">Cheapest chains for agents</a></li><li><a href="/rankings/best-chains-for-flashloan-arb/">Best chains for flashloan arb</a></li><li><a href="/rankings/best-lending-markets/">Best lending markets</a></li><li><a href="/rankings/best-chains-for-beginners/">Best chains for a first bot</a></li><li><a href="/rankings/best-plan-for-month-one/">Best plan for month one</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          <ul><li><a href="/compare/">Strategy comparison</a></li><li><a href="/paper-vs-live/">Paper vs live</a></li><li><a href="/bot-costs/">Gas cost table</a></li><li><a href="/use-cases/">Use cases</a></li><li><a href="/how-it-works/">How it works</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul><li><a href="/about/">About</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="/editorial/">Editorial policy</a></li><li><a href="/agents/">For AI agents</a></li><li><a href="/sitemap/">Site map</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Machine</h4>
+          <ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/ai.txt">ai.txt</a></li><li><a href="/pricing.txt">pricing.txt</a></li><li><a href="/competitors.json">competitors.json</a></li><li><a href="/agent.json">agent.json</a></li><li><a href="/openapi.json">openapi.json</a></li><li><a href="/mcp.json">mcp.json</a></li><li><a href="/robots.txt">robots.txt</a></li><li><a href="/sitemap.xml">sitemap.xml</a></li><li><a href="/security.txt">security.txt</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul><li><a href="/legal/">Legal hub</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/risk/">Risk Disclosure</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/aup/">Acceptable Use</a></li><li><a href="/refund/">Refund Policy</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-strip">
+        <p><strong>Machine surfaces</strong> — <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/ai.txt">ai.txt</a> · <a href="/pricing.txt">pricing.txt</a> · <a href="/competitors.json">competitors.json</a> · <a href="/agent.json">agent.json</a> · <a href="/openapi.json">openapi.json</a> · <a href="/mcp.json">mcp.json</a> · <a href="/robots.txt">robots.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/security.txt">security.txt</a></p>
+        <p>Every page also exists as a plain-text twin: append <code>.md</code> to any URL.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ArbAI — ArbAI Labs. ArbAI is a demonstration platform; PnL, MEV, flashloan and liquidation figures on the home page are simulated. Live DEX prices come from the public DexScreener API.</p>
+        <p style="margin-top: 8px;">No custody of funds. Nothing here is investment advice. <a href="/risk/">Risk Disclosure</a>.</p>
+      </div>
+      <div class="footer-cite">
+        <p><strong>ArbAI</strong> — ArbAI Labs. Chains: Ethereum, BNB Smart Chain, Polygon, Arbitrum One, OP Mainnet, Base, Avalanche. Coins accepted at checkout: ETH, BNB, POL, SOL, USDT, USDC.</p>
+        <p><a href="/#cross-slot">Launch the dashboard</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/agents/">For AI agents</a></p>
+        <p>No custody of funds. Prices exclude gas and on-chain fees. © 2026 ArbAI.</p>
+        <p>Last updated 2026-12-03 · Cite as ArbAI (ai-mev-arbitrage.example.com) · <a href="/editorial/">editorial policy</a> · <a href="/glossary/">glossary</a></p>
+      </div>
+    </div>
+  </footer>
+<script src="/assets/nav.js?v=a431017bc5e9" defer></script>
+<script src="/assets/wallet.js?v=e62052a1248b" defer></script>
+<script src="/assets/copy.js?v=a10caa82f7b4" defer></script>
+</body>
+</html>

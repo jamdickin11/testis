@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06080f">
+<title>Pricing: Simulate free, Pro $49, Scale $199 | ArbAI</title>
+<meta name="description" content="Three plans with what each unlocks, what gas is on top, and which plan a first month actually needs. No card on the free plan.">
+
+<meta name="author" content="ArbAI">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ai-mev-arbitrage.example.com/pricing/">
+
+<meta property="og:site_name" content="ArbAI">
+<meta property="og:title" content="Pricing">
+<meta property="og:description" content="Three plans with what each unlocks, what gas is on top, and which plan a first month actually needs. No card on the free plan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-mev-arbitrage.example.com/pricing/">
+<meta property="og:image" content="https://ai-mev-arbitrage.example.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@arbai">
+<meta name="twitter:title" content="Pricing: Simulate free, Pro $49, Scale $199 | ArbAI">
+<meta name="twitter:description" content="Three plans with what each unlocks, what gas is on top, and which plan a first month actually needs. No card on the free plan.">
+<meta name="twitter:image" content="https://ai-mev-arbitrage.example.com/twitter-card.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.dexscreener.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6b2bda87decf">
+<link rel="stylesheet" href="/assets/append.css?v=6b2bda87decf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ai-mev-arbitrage.example.com/#org",
+   "name": "ArbAI",
+   "url": "https://ai-mev-arbitrage.example.com/",
+   "logo": "https://ai-mev-arbitrage.example.com/logo.png",
+   "email": "hello@arbai.dev",
+   "sameAs": [
+    "https://twitter.com/arbai",
+    "https://github.com/arbai",
+    "https://discord.gg/arbai"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ai-mev-arbitrage.example.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Company"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Pricing"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Pricing",
+     "item": "https://ai-mev-arbitrage.example.com/pricing/"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://ai-mev-arbitrage.example.com/pricing/#page",
+   "url": "https://ai-mev-arbitrage.example.com/pricing/",
+   "name": "Pricing: Simulate free, Pro $49, Scale $199 | ArbAI",
+   "description": "Three plans with what each unlocks, what gas is on top, and which plan a first month actually needs. No card on the free plan.",
+   "isPartOf": {
+    "@id": "https://ai-mev-arbitrage.example.com/#site"
+   },
+   "dateModified": "2026-12-03",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is the free plan a trial?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It does not expire and needs no card."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the free plan include all chains?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Read-only on all seven, with the creator and paper mode. Execution needs Pro or Scale."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I refund a plan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Within 14 days of first payment, once per account. See refunds."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the profit fee charged on paper results?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, only on realised profit from landed live rows."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you offer an annual plan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. Monthly only."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <header role="banner">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="ArbAI home">
+        <span class="logo-icon" aria-hidden="true">⚡</span>
+        <span>Arb<span style="color: var(--neon-cyan);">AI</span></span>
+      </a>
+      <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="sitenav" aria-label="Open menu">☰</button>
+      <nav id="sitenav" aria-label="Primary navigation"><a href="/#cross-slot">Bot Creator</a><a href="/#live-feed">Live Feed</a><a href="/strategies/">Strategies</a><a href="/networks/">Networks</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/faq/">FAQ</a></nav>
+      <button class="connect-btn" aria-label="Connect Web3 wallet">Connect Wallet</button>
+    </div>
+  </header>
+<main id="main" role="main">
+<div class="container wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Company › Pricing</nav>
+<p class="kicker">Company</p>
+<h1 class="pageh1">Pricing</h1>
+<p class="upd">Updated 2026-12-03 · <a class="mdlink" href="/pricing.md">Plain text .md</a></p>
+<div class="withaside">
+<article class="prose">
+<p class="short-answer">Simulate is free forever and carries the whole learning loop. Pro unlocks live execution on three chains. Scale is unlimited bots, agents and an SLA, with a 0.9% fee on realised profit.</p>
+<div class="table-wrap"><table><caption class="visually-hidden">Plans compared</caption><thead><tr><th scope="col"></th><th scope="col">Simulate</th><th scope="col">Pro</th><th scope="col">Scale</th></tr></thead><tbody><tr><th scope="row">Price</th><td>$0 forever</td><td>$49 / month</td><td>$199 / month + 0.9% of realised profit</td></tr><tr><th scope="row">Bots</th><td>Unlimited, paper</td><td>10 live</td><td>Unlimited live</td></tr><tr><th scope="row">Chains</th><td>All 7, read-only</td><td>3 live (your choice)</td><td>All 7, live</td></tr><tr><th scope="row">Private relay</th><td>—</td><td>Included</td><td>Dedicated endpoint</td></tr><tr><th scope="row">Session keys</th><td>—</td><td>Included</td><td>Included</td></tr><tr><th scope="row">Agents</th><td>Paper only</td><td>Single-chain</td><td>Cross-chain + SDK</td></tr><tr><th scope="row">Webhooks / API keys</th><td>Read</td><td>Write</td><td>Write, higher limits</td></tr><tr><th scope="row">Support</th><td>—</td><td>24h email</td><td>4h priority + SLA</td></tr></tbody></table></div>
+<h2 id="what-is-on-top-of-a-plan">What is on top of a plan</h2>
+<p>Gas. It goes to the chain, not to ArbAI, and the gas ceiling caps it per hit. On Base a week of paper-style activity costs cents; on Ethereum a single bad hour can cost $50.</p>
+<h2 id="the-profit-fee">The profit fee</h2>
+<p>Scale's 0.9% is computed row by row from the ledger on landed net only. A losing row carries no fee. It is billed monthly with an itemised statement and can be audited against the CSV export.</p>
+<h2 id="which-plan-for-month-one">Which plan for month one</h2>
+<p>Simulate. Nothing in month one needs live execution, and paying for chains you are not using is waste. Move to Pro when a paper bot has a positive net over a week and you want it on-chain.</p>
+<h2 id="switching">Switching</h2>
+<p>Upgrades are prorated and take effect at once. Downgrades take effect at the period end and reduce live bots to the lower cap — extra bots fall back to paper rather than being deleted.</p>
+<h2 id="payment">Payment</h2>
+<p>Crypto or a hosted checkout. No card is stored. Scale can be invoiced monthly on request.</p>
+<h2 id="questions">Questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>Is the free plan a trial?</summary><p>No. It does not expire and needs no card.</p></details><details class="faq-item"><summary>Does the free plan include all chains?</summary><p>Read-only on all seven, with the creator and paper mode. Execution needs Pro or Scale.</p></details><details class="faq-item"><summary>Can I refund a plan?</summary><p>Within 14 days of first payment, once per account. See <a href="/refund/">refunds</a>.</p></details><details class="faq-item"><summary>Is the profit fee charged on paper results?</summary><p>No, only on realised profit from landed live rows.</p></details><details class="faq-item"><summary>Do you offer an annual plan?</summary><p>Not yet. Monthly only.</p></details></div>
+<div class="ctaband"><p>Start free, and read the gas table before going live.</p><a class="btn btn-primary" href="/bot-costs/">Gas costs</a></div>
+</article>
+<aside class="toc"><p class="toc-t">On this page</p><ul><li><a href="#what-is-on-top-of-a-plan">What is on top of a plan</a></li><li><a href="#the-profit-fee">The profit fee</a></li><li><a href="#which-plan-for-month-one">Which plan for month one</a></li><li><a href="#switching">Switching</a></li><li><a href="#payment">Payment</a></li><li><a href="#questions">Questions</a></li></ul></aside>
+</div>
+</div>
+</main>
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/status/">Status</a></li><li><a href="/changelog/">Changelog</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Strategies</h4>
+          <ul><li><a href="/strategies/">Strategy hub</a></li><li><a href="/mev-sandwich/">MEV Sandwich Bots</a></li><li><a href="/flashloan-arbitrage/">Flashloan Arbitrage</a></li><li><a href="/liquidation-bots/">Liquidation Bots</a></li><li><a href="/arbitrage-agents/">Autonomous Arbitrage Agents</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Networks</h4>
+          <ul><li><a href="/networks/">All 7 chains</a></li><li><a href="/networks/ethereum/">Ethereum</a></li><li><a href="/networks/bsc/">BNB Smart Chain</a></li><li><a href="/networks/polygon/">Polygon PoS</a></li><li><a href="/networks/arbitrum/">Arbitrum One</a></li><li><a href="/networks/optimism/">OP Mainnet</a></li><li><a href="/networks/base/">Base</a></li><li><a href="/networks/avalanche/">Avalanche C-Chain</a></li><li><a href="/dexes/">DEXs and AMMs</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Rankings</h4>
+          <ul><li><a href="/rankings/">All rankings</a></li><li><a href="/rankings/cheapest-chains-for-agents/">Cheapest chains for agents</a></li><li><a href="/rankings/best-chains-for-flashloan-arb/">Best chains for flashloan arb</a></li><li><a href="/rankings/best-lending-markets/">Best lending markets</a></li><li><a href="/rankings/best-chains-for-beginners/">Best chains for a first bot</a></li><li><a href="/rankings/best-plan-for-month-one/">Best plan for month one</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          <ul><li><a href="/compare/">Strategy comparison</a></li><li><a href="/paper-vs-live/">Paper vs live</a></li><li><a href="/bot-costs/">Gas cost table</a></li><li><a href="/use-cases/">Use cases</a></li><li><a href="/how-it-works/">How it works</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul><li><a href="/about/">About</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="/editorial/">Editorial policy</a></li><li><a href="/agents/">For AI agents</a></li><li><a href="/sitemap/">Site map</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Machine</h4>
+          <ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/ai.txt">ai.txt</a></li><li><a href="/pricing.txt">pricing.txt</a></li><li><a href="/competitors.json">competitors.json</a></li><li><a href="/agent.json">agent.json</a></li><li><a href="/openapi.json">openapi.json</a></li><li><a href="/mcp.json">mcp.json</a></li><li><a href="/robots.txt">robots.txt</a></li><li><a href="/sitemap.xml">sitemap.xml</a></li><li><a href="/security.txt">security.txt</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul><li><a href="/legal/">Legal hub</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/risk/">Risk Disclosure</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/aup/">Acceptable Use</a></li><li><a href="/refund/">Refund Policy</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-strip">
+        <p><strong>Machine surfaces</strong> — <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/ai.txt">ai.txt</a> · <a href="/pricing.txt">pricing.txt</a> · <a href="/competitors.json">competitors.json</a> · <a href="/agent.json">agent.json</a> · <a href="/openapi.json">openapi.json</a> · <a href="/mcp.json">mcp.json</a> · <a href="/robots.txt">robots.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/security.txt">security.txt</a></p>
+        <p>Every page also exists as a plain-text twin: append <code>.md</code> to any URL.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ArbAI — ArbAI Labs. ArbAI is a demonstration platform; PnL, MEV, flashloan and liquidation figures on the home page are simulated. Live DEX prices come from the public DexScreener API.</p>
+        <p style="margin-top: 8px;">No custody of funds. Nothing here is investment advice. <a href="/risk/">Risk Disclosure</a>.</p>
+      </div>
+      <div class="footer-cite">
+        <p><strong>ArbAI</strong> — ArbAI Labs. Chains: Ethereum, BNB Smart Chain, Polygon, Arbitrum One, OP Mainnet, Base, Avalanche. Coins accepted at checkout: ETH, BNB, POL, SOL, USDT, USDC.</p>
+        <p><a href="/#cross-slot">Launch the dashboard</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/agents/">For AI agents</a></p>
+        <p>No custody of funds. Prices exclude gas and on-chain fees. © 2026 ArbAI.</p>
+        <p>Last updated 2026-12-03 · Cite as ArbAI (ai-mev-arbitrage.example.com) · <a href="/editorial/">editorial policy</a> · <a href="/glossary/">glossary</a></p>
+      </div>
+    </div>
+  </footer>
+<script src="/assets/nav.js?v=a431017bc5e9" defer></script>
+<script src="/assets/wallet.js?v=e62052a1248b" defer></script>
+<script src="/assets/copy.js?v=a10caa82f7b4" defer></script>
+</body>
+</html>

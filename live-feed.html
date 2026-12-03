@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06080f">
+<title>Live DEX feed: what it shows and how to read it | ArbAI</title>
+<meta name="description" content="The live feed streams real swaps from the public DexScreener API. Here is what each column means, why it refreshes every 15 seconds, and what it cannot tell you.">
+
+<meta name="author" content="ArbAI">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ai-mev-arbitrage.example.com/live-feed/">
+
+<meta property="og:site_name" content="ArbAI">
+<meta property="og:title" content="Reading the live feed without fooling yourself">
+<meta property="og:description" content="The live feed streams real swaps from the public DexScreener API. Here is what each column means, why it refreshes every 15 seconds, and what it cannot tell you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-mev-arbitrage.example.com/live-feed/">
+<meta property="og:image" content="https://ai-mev-arbitrage.example.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@arbai">
+<meta name="twitter:title" content="Live DEX feed: what it shows and how to read it | ArbAI">
+<meta name="twitter:description" content="The live feed streams real swaps from the public DexScreener API. Here is what each column means, why it refreshes every 15 seconds, and what it cannot tell you.">
+<meta name="twitter:image" content="https://ai-mev-arbitrage.example.com/twitter-card.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.dexscreener.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6b2bda87decf">
+<link rel="stylesheet" href="/assets/append.css?v=6b2bda87decf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ai-mev-arbitrage.example.com/#org",
+   "name": "ArbAI",
+   "url": "https://ai-mev-arbitrage.example.com/",
+   "logo": "https://ai-mev-arbitrage.example.com/logo.png",
+   "email": "hello@arbai.dev",
+   "sameAs": [
+    "https://twitter.com/arbai",
+    "https://github.com/arbai",
+    "https://discord.gg/arbai"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ai-mev-arbitrage.example.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Platform"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Live feed"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Reading the live feed without fooling yourself",
+     "item": "https://ai-mev-arbitrage.example.com/live-feed/"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://ai-mev-arbitrage.example.com/live-feed/#page",
+   "url": "https://ai-mev-arbitrage.example.com/live-feed/",
+   "name": "Live DEX feed: what it shows and how to read it | ArbAI",
+   "description": "The live feed streams real swaps from the public DexScreener API. Here is what each column means, why it refreshes every 15 seconds, and what it cannot tell you.",
+   "isPartOf": {
+    "@id": "https://ai-mev-arbitrage.example.com/#site"
+   },
+   "dateModified": "2026-12-03",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://ai-mev-arbitrage.example.com/#org"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does the feed need an API key?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It uses DexScreener's public endpoints, which need no key and set no login."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why 15 seconds and not real time?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The public endpoint is cached and rate-limited. 15 seconds is inside the limit and still fast enough to rank pools."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I add my own pair?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On Pro and above, a pair address can be pinned to a feed slot so a bot's target pool is always visible."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <header role="banner">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="ArbAI home">
+        <span class="logo-icon" aria-hidden="true">⚡</span>
+        <span>Arb<span style="color: var(--neon-cyan);">AI</span></span>
+      </a>
+      <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="sitenav" aria-label="Open menu">☰</button>
+      <nav id="sitenav" aria-label="Primary navigation"><a href="/#cross-slot">Bot Creator</a><a href="/#live-feed">Live Feed</a><a href="/strategies/">Strategies</a><a href="/networks/">Networks</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/faq/">FAQ</a></nav>
+      <button class="connect-btn" aria-label="Connect Web3 wallet">Connect Wallet</button>
+    </div>
+  </header>
+<main id="main" role="main">
+<div class="container wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Platform › Live feed</nav>
+<p class="kicker">Platform</p>
+<h1 class="pageh1">Reading the live feed without fooling yourself</h1>
+<p class="upd">Updated 2026-12-03 · <a class="mdlink" href="/live-feed.md">Plain text .md</a></p>
+<div class="withaside">
+<article class="prose">
+<p class="short-answer">The feed shows real swaps on the DEX you selected: pair, price, 24h volume and 24h transaction count, refreshed every 15 seconds from DexScreener's keyless API. It is a market snapshot, not a mempool.</p>
+<h2 id="what-each-column-means">What each column means</h2>
+<div class="table-wrap"><table><caption class="visually-hidden">Feed columns</caption><thead><tr><th scope="col">Column</th><th scope="col">Source</th><th scope="col">Read it as</th></tr></thead><tbody><tr><th scope="row">DEX</th><td>Your selection</td><td>Which venue the row belongs to</td></tr><tr><th scope="row">Pair</th><td>DexScreener base/quote</td><td>The two tokens in the pool</td></tr><tr><th scope="row">Price</th><td>DexScreener priceUsd</td><td>Pool price in USD at snapshot time</td></tr><tr><th scope="row">Volume</th><td>DexScreener volume.h24</td><td>Trailing 24h traded value</td></tr><tr><th scope="row">Txns</th><td>DexScreener txns.h24.total</td><td>Trailing 24h swap count, a rough activity gauge</td></tr></tbody></table></div>
+<h2 id="what-the-feed-cannot-tell-you">What the feed cannot tell you</h2>
+<ul><li>It is not a mempool — a pending transaction does not appear here until it lands.</li><li>It is a 15-second snapshot, so a sandwich target can be gone before the next refresh.</li><li>It is aggregated per pair, so individual swaps are not tagged by wallet or size.</li><li>It cannot price a route: the arb calculator does that against live pool state.</li></ul>
+<h2 id="reading-it-usefully">Reading it usefully</h2>
+<p>Use volume and transaction count to rank pools by activity, then price direction to see whether the pair is trending. A pool with high transactions and a flat price is being arbed to efficiency already; a pool with high transactions and a drifting price still has room.</p>
+<h2 id="feeds-that-fail">Feeds that fail</h2>
+<p>DexScreener rate-limits and sometimes returns nulls. The feed keeps the last good rows and marks the source badge with the current venue so you can see when it went stale. If the API fails entirely the panel says so instead of inventing rows.</p>
+<div class="faq-list"><details class="faq-item"><summary>Does the feed need an API key?</summary><p>No. It uses DexScreener's public endpoints, which need no key and set no login.</p></details><details class="faq-item"><summary>Why 15 seconds and not real time?</summary><p>The public endpoint is cached and rate-limited. 15 seconds is inside the limit and still fast enough to rank pools.</p></details><details class="faq-item"><summary>Can I add my own pair?</summary><p>On Pro and above, a pair address can be pinned to a feed slot so a bot's target pool is always visible.</p></details></div>
+<div class="ctaband"><p>See the feed running next to the creator on the home page.</p><a class="btn btn-primary" href="/#live-feed">Open the feed</a></div>
+</article>
+<aside class="toc"><p class="toc-t">On this page</p><ul><li><a href="#what-each-column-means">What each column means</a></li><li><a href="#what-the-feed-cannot-tell-you">What the feed cannot tell you</a></li><li><a href="#reading-it-usefully">Reading it usefully</a></li><li><a href="#feeds-that-fail">Feeds that fail</a></li></ul></aside>
+</div>
+</div>
+</main>
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/status/">Status</a></li><li><a href="/changelog/">Changelog</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Strategies</h4>
+          <ul><li><a href="/strategies/">Strategy hub</a></li><li><a href="/mev-sandwich/">MEV Sandwich Bots</a></li><li><a href="/flashloan-arbitrage/">Flashloan Arbitrage</a></li><li><a href="/liquidation-bots/">Liquidation Bots</a></li><li><a href="/arbitrage-agents/">Autonomous Arbitrage Agents</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Networks</h4>
+          <ul><li><a href="/networks/">All 7 chains</a></li><li><a href="/networks/ethereum/">Ethereum</a></li><li><a href="/networks/bsc/">BNB Smart Chain</a></li><li><a href="/networks/polygon/">Polygon PoS</a></li><li><a href="/networks/arbitrum/">Arbitrum One</a></li><li><a href="/networks/optimism/">OP Mainnet</a></li><li><a href="/networks/base/">Base</a></li><li><a href="/networks/avalanche/">Avalanche C-Chain</a></li><li><a href="/dexes/">DEXs and AMMs</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Rankings</h4>
+          <ul><li><a href="/rankings/">All rankings</a></li><li><a href="/rankings/cheapest-chains-for-agents/">Cheapest chains for agents</a></li><li><a href="/rankings/best-chains-for-flashloan-arb/">Best chains for flashloan arb</a></li><li><a href="/rankings/best-lending-markets/">Best lending markets</a></li><li><a href="/rankings/best-chains-for-beginners/">Best chains for a first bot</a></li><li><a href="/rankings/best-plan-for-month-one/">Best plan for month one</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          <ul><li><a href="/compare/">Strategy comparison</a></li><li><a href="/paper-vs-live/">Paper vs live</a></li><li><a href="/bot-costs/">Gas cost table</a></li><li><a href="/use-cases/">Use cases</a></li><li><a href="/how-it-works/">How it works</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul><li><a href="/about/">About</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="/editorial/">Editorial policy</a></li><li><a href="/agents/">For AI agents</a></li><li><a href="/sitemap/">Site map</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Machine</h4>
+          <ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/ai.txt">ai.txt</a></li><li><a href="/pricing.txt">pricing.txt</a></li><li><a href="/competitors.json">competitors.json</a></li><li><a href="/agent.json">agent.json</a></li><li><a href="/openapi.json">openapi.json</a></li><li><a href="/mcp.json">mcp.json</a></li><li><a href="/robots.txt">robots.txt</a></li><li><a href="/sitemap.xml">sitemap.xml</a></li><li><a href="/security.txt">security.txt</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul><li><a href="/legal/">Legal hub</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/risk/">Risk Disclosure</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/aup/">Acceptable Use</a></li><li><a href="/refund/">Refund Policy</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-strip">
+        <p><strong>Machine surfaces</strong> — <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/ai.txt">ai.txt</a> · <a href="/pricing.txt">pricing.txt</a> · <a href="/competitors.json">competitors.json</a> · <a href="/agent.json">agent.json</a> · <a href="/openapi.json">openapi.json</a> · <a href="/mcp.json">mcp.json</a> · <a href="/robots.txt">robots.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/security.txt">security.txt</a></p>
+        <p>Every page also exists as a plain-text twin: append <code>.md</code> to any URL.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ArbAI — ArbAI Labs. ArbAI is a demonstration platform; PnL, MEV, flashloan and liquidation figures on the home page are simulated. Live DEX prices come from the public DexScreener API.</p>
+        <p style="margin-top: 8px;">No custody of funds. Nothing here is investment advice. <a href="/risk/">Risk Disclosure</a>.</p>
+      </div>
+      <div class="footer-cite">
+        <p><strong>ArbAI</strong> — ArbAI Labs. Chains: Ethereum, BNB Smart Chain, Polygon, Arbitrum One, OP Mainnet, Base, Avalanche. Coins accepted at checkout: ETH, BNB, POL, SOL, USDT, USDC.</p>
+        <p><a href="/#cross-slot">Launch the dashboard</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/agents/">For AI agents</a></p>
+        <p>No custody of funds. Prices exclude gas and on-chain fees. © 2026 ArbAI.</p>
+        <p>Last updated 2026-12-03 · Cite as ArbAI (ai-mev-arbitrage.example.com) · <a href="/editorial/">editorial policy</a> · <a href="/glossary/">glossary</a></p>
+      </div>
+    </div>
+  </footer>
+<script src="/assets/nav.js?v=a431017bc5e9" defer></script>
+<script src="/assets/wallet.js?v=e62052a1248b" defer></script>
+<script src="/assets/copy.js?v=a10caa82f7b4" defer></script>
+</body>
+</html>

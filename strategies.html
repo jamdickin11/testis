@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06080f">
+<title>Bot strategies: MEV, flashloan, liquidation, agents | ArbAI</title>
+<meta name="description" content="Four strategies, one dashboard. Compare capital, risk, gas and complexity, then open the deep guide for the one that matches your wallet.">
+
+<meta name="author" content="ArbAI">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://ai-mev-arbitrage.example.com/strategies/">
+
+<meta property="og:site_name" content="ArbAI">
+<meta property="og:title" content="Choose a strategy, then let the bot watch the chain">
+<meta property="og:description" content="Four strategies, one dashboard. Compare capital, risk, gas and complexity, then open the deep guide for the one that matches your wallet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-mev-arbitrage.example.com/strategies/">
+<meta property="og:image" content="https://ai-mev-arbitrage.example.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@arbai">
+<meta name="twitter:title" content="Bot strategies: MEV, flashloan, liquidation, agents | ArbAI">
+<meta name="twitter:description" content="Four strategies, one dashboard. Compare capital, risk, gas and complexity, then open the deep guide for the one that matches your wallet.">
+<meta name="twitter:image" content="https://ai-mev-arbitrage.example.com/twitter-card.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.dexscreener.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6b2bda87decf">
+<link rel="stylesheet" href="/assets/append.css?v=6b2bda87decf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ai-mev-arbitrage.example.com/#org",
+   "name": "ArbAI",
+   "url": "https://ai-mev-arbitrage.example.com/",
+   "logo": "https://ai-mev-arbitrage.example.com/logo.png",
+   "email": "hello@arbai.dev",
+   "sameAs": [
+    "https://twitter.com/arbai",
+    "https://github.com/arbai",
+    "https://discord.gg/arbai"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ai-mev-arbitrage.example.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Strategies"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Choose a strategy, then let the bot watch the chain",
+     "item": "https://ai-mev-arbitrage.example.com/strategies/"
+    }
+   ]
+  },
+  {
+   "@type": "CollectionPage",
+   "@id": "https://ai-mev-arbitrage.example.com/strategies/#page",
+   "url": "https://ai-mev-arbitrage.example.com/strategies/",
+   "name": "Bot strategies: MEV, flashloan, liquidation, agents | ArbAI",
+   "description": "Four strategies, one dashboard. Compare capital, risk, gas and complexity, then open the deep guide for the one that matches your wallet.",
+   "isPartOf": {
+    "@id": "https://ai-mev-arbitrage.example.com/#site"
+   },
+   "dateModified": "2026-12-03",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can one wallet run several strategies at once?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Bots are independent: each has its own gas ceiling, slippage guard and pause rule, and their profits and gas are accounted separately. Scale lifts the bot count cap."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do strategies share liquidity?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Each bot trades the pools you give it. Two bots on the same pool can bid against each other; the simulator shows the overlap before you launch."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is any strategy risk-free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "None of them. Flashloan arbitrage is the closest to a bounded loss — a failed route reverts — but gas on the failed attempt is still spent off-chain, and a sandwich can be outbid for the same reason."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <header role="banner">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="ArbAI home">
+        <span class="logo-icon" aria-hidden="true">⚡</span>
+        <span>Arb<span style="color: var(--neon-cyan);">AI</span></span>
+      </a>
+      <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="sitenav" aria-label="Open menu">☰</button>
+      <nav id="sitenav" aria-label="Primary navigation"><a href="/#cross-slot">Bot Creator</a><a href="/#live-feed">Live Feed</a><a href="/strategies/">Strategies</a><a href="/networks/">Networks</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/faq/">FAQ</a></nav>
+      <button class="connect-btn" aria-label="Connect Web3 wallet">Connect Wallet</button>
+    </div>
+  </header>
+<main id="main" role="main">
+<div class="container wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Strategies</nav>
+<p class="kicker">Strategy hub</p>
+<h1 class="pageh1">Choose a strategy, then let the bot watch the chain</h1>
+<p class="upd">Updated 2026-12-03 · <a class="mdlink" href="/strategies.md">Plain text .md</a></p>
+<div class="withaside">
+<article class="prose">
+<p class="short-answer">ArbAI runs four kinds of bot against the same live feed: MEV sandwich, flashloan arbitrage, liquidation and autonomous arbitrage agents. Each one has a different capital profile, a different gas profile and a different failure mode. Pick the one you can actually fund and babysit.</p>
+<p>Every strategy below has a full guide, a risk section and a gas table. The short version is in the comparison: sandwiches need speed, flashloans need a route, liquidations need a health factor and agents need a goal.</p>
+<div class="cardgrid"><a class="cardlink" href="/mev-sandwich/"><h3>MEV sandwich</h3><p>Front-run and back-run a large pending swap. Highest competition, fastest infrastructure, profit per hit measured in basis points.</p><span class="go">Read →</span></a><a class="cardlink" href="/flashloan-arbitrage/"><h3>Flashloan arbitrage</h3><p>Borrow inside one transaction, buy low, sell high, repay. No collateral; a bad route simply reverts.</p><span class="go">Read →</span></a><a class="cardlink" href="/liquidation-bots/"><h3>Liquidation bots</h3><p>Watch Aave, Compound and Venus health factors and close positions the block they cross the threshold.</p><span class="go">Read →</span></a><a class="cardlink" href="/arbitrage-agents/"><h3>Autonomous agents</h3><p>Goal-driven agents that score triangular and cross-chain routes, then execute the best net of gas.</p><span class="go">Read →</span></a></div>
+<h2 id="how-the-four-compare">How the four compare</h2>
+<div class="table-wrap"><table><caption class="visually-hidden">Capital, risk, gas intensity and skill for each strategy</caption><thead><tr><th scope="col">Strategy</th><th scope="col">Capital</th><th scope="col">Risk</th><th scope="col">Gas per hit</th><th scope="col">Skill floor</th></tr></thead><tbody><tr><th scope="row">MEV sandwich</th><td>Medium — inventory for both legs</td><td>Medium, outbid often</td><td>180k–260k</td><td>Low, presets do the work</td></tr><tr><th scope="row">Flashloan arbitrage</th><td>Low — loan is uncollateralized</td><td>Low, atomic revert</td><td>320k–520k</td><td>Low–medium, route choice matters</td></tr><tr><th scope="row">Liquidation</th><td>High — repay the debt yourself</td><td>Low, fixed discount</td><td>220k–400k</td><td>Medium, protocol parameters</td></tr><tr><th scope="row">Arbitrage agents</th><td>Low–medium</td><td>Low per trade, medium in aggregate</td><td>250k–700k</td><td>Low, goal prompts</td></tr></tbody></table></div>
+<h2 id="same-controls-for-every-strategy">Same controls for every strategy</h2>
+<p>Whichever strategy you pick, the bot creator asks for the same six things: chain, DEX, AMM version, strategy, gas ceiling and slippage guard. That keeps the mental model small and means a bot you learn on one chain transfers to another without relearning the dashboard.</p>
+<ul><li>Gas ceiling in gwei — the bot never bids above it.</li><li>Slippage guard in basis points — a sandwich or arb that would eat more than this is skipped.</li><li>Route allow-list — restrict a bot to pairs you have vetted.</li><li>Pause on N reverts — the bot parks itself instead of burning RPC quota.</li><li>Paper mode — run a live strategy with zero broadcast for a week first.</li><li>Profit floor in USD — ignore opportunities below the point where gas wins.</li></ul>
+<h2 id="which-strategy-fits-you">Which strategy fits you</h2>
+<p>Pick liquidation if you hold stablecoins and want a fixed discount on seized collateral. Pick flashloan arbitrage if you want to start with almost no capital and accept that most routes fail. Pick sandwiches if you already run low-latency infrastructure and can afford to lose races. Pick agents if you would rather describe an outcome than tune three parameters.</p>
+<div class="callout"><strong>Simulated first, always.</strong> Every number in the dashboard demo is simulated. Real execution needs Pro or Scale, your own wallet, and your own gas budget.</div>
+<h2 id="common-questions">Common questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>Can one wallet run several strategies at once?</summary><p>Yes. Bots are independent: each has its own gas ceiling, slippage guard and pause rule, and their profits and gas are accounted separately. Scale lifts the bot count cap.</p></details><details class="faq-item"><summary>Do strategies share liquidity?</summary><p>No. Each bot trades the pools you give it. Two bots on the same pool can bid against each other; the simulator shows the overlap before you launch.</p></details><details class="faq-item"><summary>Is any strategy risk-free?</summary><p>None of them. Flashloan arbitrage is the closest to a bounded loss — a failed route reverts — but gas on the failed attempt is still spent off-chain, and a sandwich can be outbid for the same reason.</p></details></div>
+<div class="ctaband"><p>Open the comparison table and line the strategies up side by side.</p><a class="btn btn-primary" href="/compare/">Compare strategies</a></div>
+</article>
+<aside class="toc"><p class="toc-t">On this page</p><ul><li><a href="#how-the-four-compare">How the four compare</a></li><li><a href="#same-controls-for-every-strategy">Same controls for every strategy</a></li><li><a href="#which-strategy-fits-you">Which strategy fits you</a></li><li><a href="#common-questions">Common questions</a></li></ul></aside>
+</div>
+</div>
+</main>
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/docs/">Developer docs</a></li><li><a href="/status/">Status</a></li><li><a href="/changelog/">Changelog</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Strategies</h4>
+          <ul><li><a href="/strategies/">Strategy hub</a></li><li><a href="/mev-sandwich/">MEV Sandwich Bots</a></li><li><a href="/flashloan-arbitrage/">Flashloan Arbitrage</a></li><li><a href="/liquidation-bots/">Liquidation Bots</a></li><li><a href="/arbitrage-agents/">Autonomous Arbitrage Agents</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Networks</h4>
+          <ul><li><a href="/networks/">All 7 chains</a></li><li><a href="/networks/ethereum/">Ethereum</a></li><li><a href="/networks/bsc/">BNB Smart Chain</a></li><li><a href="/networks/polygon/">Polygon PoS</a></li><li><a href="/networks/arbitrum/">Arbitrum One</a></li><li><a href="/networks/optimism/">OP Mainnet</a></li><li><a href="/networks/base/">Base</a></li><li><a href="/networks/avalanche/">Avalanche C-Chain</a></li><li><a href="/dexes/">DEXs and AMMs</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Rankings</h4>
+          <ul><li><a href="/rankings/">All rankings</a></li><li><a href="/rankings/cheapest-chains-for-agents/">Cheapest chains for agents</a></li><li><a href="/rankings/best-chains-for-flashloan-arb/">Best chains for flashloan arb</a></li><li><a href="/rankings/best-lending-markets/">Best lending markets</a></li><li><a href="/rankings/best-chains-for-beginners/">Best chains for a first bot</a></li><li><a href="/rankings/best-plan-for-month-one/">Best plan for month one</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compare</h4>
+          <ul><li><a href="/compare/">Strategy comparison</a></li><li><a href="/paper-vs-live/">Paper vs live</a></li><li><a href="/bot-costs/">Gas cost table</a></li><li><a href="/use-cases/">Use cases</a></li><li><a href="/how-it-works/">How it works</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul><li><a href="/about/">About</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="/editorial/">Editorial policy</a></li><li><a href="/agents/">For AI agents</a></li><li><a href="/sitemap/">Site map</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Machine</h4>
+          <ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/llms-full.txt">llms-full.txt</a></li><li><a href="/ai.txt">ai.txt</a></li><li><a href="/pricing.txt">pricing.txt</a></li><li><a href="/competitors.json">competitors.json</a></li><li><a href="/agent.json">agent.json</a></li><li><a href="/openapi.json">openapi.json</a></li><li><a href="/mcp.json">mcp.json</a></li><li><a href="/robots.txt">robots.txt</a></li><li><a href="/sitemap.xml">sitemap.xml</a></li><li><a href="/security.txt">security.txt</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul><li><a href="/legal/">Legal hub</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/risk/">Risk Disclosure</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/aup/">Acceptable Use</a></li><li><a href="/refund/">Refund Policy</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-strip">
+        <p><strong>Machine surfaces</strong> — <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/ai.txt">ai.txt</a> · <a href="/pricing.txt">pricing.txt</a> · <a href="/competitors.json">competitors.json</a> · <a href="/agent.json">agent.json</a> · <a href="/openapi.json">openapi.json</a> · <a href="/mcp.json">mcp.json</a> · <a href="/robots.txt">robots.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/security.txt">security.txt</a></p>
+        <p>Every page also exists as a plain-text twin: append <code>.md</code> to any URL.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ArbAI — ArbAI Labs. ArbAI is a demonstration platform; PnL, MEV, flashloan and liquidation figures on the home page are simulated. Live DEX prices come from the public DexScreener API.</p>
+        <p style="margin-top: 8px;">No custody of funds. Nothing here is investment advice. <a href="/risk/">Risk Disclosure</a>.</p>
+      </div>
+      <div class="footer-cite">
+        <p><strong>ArbAI</strong> — ArbAI Labs. Chains: Ethereum, BNB Smart Chain, Polygon, Arbitrum One, OP Mainnet, Base, Avalanche. Coins accepted at checkout: ETH, BNB, POL, SOL, USDT, USDC.</p>
+        <p><a href="/#cross-slot">Launch the dashboard</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/agents/">For AI agents</a></p>
+        <p>No custody of funds. Prices exclude gas and on-chain fees. © 2026 ArbAI.</p>
+        <p>Last updated 2026-12-03 · Cite as ArbAI (ai-mev-arbitrage.example.com) · <a href="/editorial/">editorial policy</a> · <a href="/glossary/">glossary</a></p>
+      </div>
+    </div>
+  </footer>
+<script src="/assets/nav.js?v=a431017bc5e9" defer></script>
+<script src="/assets/wallet.js?v=e62052a1248b" defer></script>
+<script src="/assets/copy.js?v=a10caa82f7b4" defer></script>
+</body>
+</html>

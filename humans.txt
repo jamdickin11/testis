@@ -1,0 +1,9 @@
+/* TEAM */
+Site: ArbAI
+Contact: hello@arbai.dev
+Location: remote
+
+/* SITE */
+Updated: 2026-12-03
+Standards: HTML5, CSS3, ES2020
+Software: static site, no build dependencies at runtime

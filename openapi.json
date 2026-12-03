@@ -1,0 +1,154 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "ArbAI public API",
+  "version": "1.0.0",
+  "description": "Read-only reference for the ArbAI dashboard API plus the public DexScreener passthrough. Execution endpoints require a signed wallet session.",
+  "contact": {
+   "email": "hello@arbai.dev"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://ai-mev-arbitrage.example.com/api",
+   "description": "production"
+  }
+ ],
+ "tags": [
+  {
+   "name": "market"
+  },
+  {
+   "name": "bots"
+  },
+  {
+   "name": "agents"
+  }
+ ],
+ "paths": {
+  "/market/pair/{chain}/{address}": {
+   "get": {
+    "tags": [
+     "market"
+    ],
+    "summary": "Live pair snapshot",
+    "description": "Proxies the keyless DexScreener pair endpoint. Same fields, cached 10 seconds.",
+    "parameters": [
+     {
+      "name": "chain",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "ethereum",
+        "bsc",
+        "polygon",
+        "arbitrum",
+        "optimism",
+        "base",
+        "avalanche"
+       ]
+      }
+     },
+     {
+      "name": "address",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Pair price, volume and 24h transaction counts"
+     }
+    }
+   }
+  },
+  "/strategies": {
+   "get": {
+    "tags": [
+     "bots"
+    ],
+    "summary": "Supported strategies",
+    "responses": {
+     "200": {
+      "description": "Array of strategy ids and descriptions"
+     }
+    }
+   }
+  },
+  "/bots": {
+   "get": {
+    "tags": [
+     "bots"
+    ],
+    "summary": "List bots on the signed-in wallet"
+   },
+   "post": {
+    "tags": [
+     "bots"
+    ],
+    "summary": "Create a bot",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "dex",
+         "amm",
+         "strategy"
+        ],
+        "properties": {
+         "dex": {
+          "type": "string"
+         },
+         "amm": {
+          "type": "string"
+         },
+         "strategy": {
+          "type": "string",
+          "enum": [
+           "arbitrage",
+           "sandwich",
+           "liquidation",
+           "agent"
+          ]
+         },
+         "max_gas_gwei": {
+          "type": "number"
+         },
+         "slippage_bps": {
+          "type": "integer"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Bot id and first simulation"
+     }
+    }
+   }
+  },
+  "/agents/routes": {
+   "get": {
+    "tags": [
+     "agents"
+    ],
+    "summary": "Scored arbitrage routes",
+    "responses": {
+     "200": {
+      "description": "Ranked routes with expected profit, gas and hop count"
+     }
+    }
+   }
+  }
+ }
+}

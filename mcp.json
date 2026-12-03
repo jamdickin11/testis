@@ -1,0 +1,77 @@
+{
+ "name": "arbai",
+ "description": "ArbAI is a no-code dashboard for cross-slot AI trading bots on Ethereum, BSC, Polygon, Arbitrum, Optimism, Base and Avalanche. You pick a DEX, an AMM and a strategy; the bot scans, simulates and executes. Live DEX data comes from the public DexScreener API.",
+ "version": "1.0.0",
+ "transport": "http",
+ "endpoint": "https://ai-mev-arbitrage.example.com/api/mcp",
+ "tools": [
+  {
+   "name": "quote_route",
+   "description": "Score an arbitrage route across two DEXs and return expected profit net of gas.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "buy_dex",
+     "sell_dex",
+     "token"
+    ],
+    "properties": {
+     "buy_dex": {
+      "type": "string"
+     },
+     "sell_dex": {
+      "type": "string"
+     },
+     "token": {
+      "type": "string"
+     },
+     "size_usd": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  {
+   "name": "list_liquidations",
+   "description": "List positions within 5% of their liquidation threshold on a chain.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "chain"
+    ],
+    "properties": {
+     "chain": {
+      "type": "string"
+     },
+     "protocol": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "market_pair",
+   "description": "Live price, volume and transaction count for a pair.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "chain",
+     "address"
+    ],
+    "properties": {
+     "chain": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ ],
+ "resources": [
+  "https://ai-mev-arbitrage.example.com/llms.txt",
+  "https://ai-mev-arbitrage.example.com/pricing.txt",
+  "https://ai-mev-arbitrage.example.com/agent.json"
+ ]
+}
